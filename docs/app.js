@@ -70,6 +70,9 @@ function today() {
 }
 
 // ── 一覧（作品×サービスの表） ──
+const DOMAIN = { danime: 'animestore.docomo.ne.jp', unext: 'video.unext.jp', netflix: 'www.netflix.com', prime: 'www.amazon.co.jp/gp/video',
+  dmm: 'tv.dmm.com', abema: 'abema.tv', hulu: 'www.hulu.jp', tver: 'tver.jp', nico: 'anime.nicovideo.jp' };
+const logo = s => `<img class="logo" alt="${D.services[s]}" src="https://www.google.com/s2/favicons?sz=64&domain_url=https://${DOMAIN[s]}" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'${SHORT[s][0]}',style:'--c:${SHORT[s][1]}'}))">`;
 const SHORT = { danime: ['dアニメ', '#e4573d'], unext: ['U-NEXT', '#222'], netflix: ['Netflix', '#e50914'], prime: ['Prime', '#1a98ff'],
   dmm: ['DMM', '#3d6fd9'], abema: ['ABEMA', '#3a3a3a'], hulu: ['Hulu', '#0f9d58'], tver: ['TVer', '#1a6cd8'], nico: ['ニコニコ', '#555'] };
 function grid() {
@@ -77,7 +80,7 @@ function grid() {
   const cols = svcs().filter(s => day[s]);
   let rows = totalOf(st.date);
   if (st.sort && cols.includes(st.sort)) rows = rows.filter(([k]) => rankOf(st.date, st.sort, k)).sort((a, b) => rankOf(st.date, st.sort, a[0]) - rankOf(st.date, st.sort, b[0]));
-  const head = cols.map(s => `<th class="sv-h ${st.sort === s ? 'on' : ''}" data-sort="${s}" title="${D.services[s]}で並べる"><span style="--c:${SHORT[s][1]}">${SHORT[s][0]}</span></th>`).join('');
+  const head = cols.map(s => `<th class="sv-h ${st.sort === s ? 'on' : ''}" data-sort="${s}" title="${D.services[s]}で並べる">${logo(s)}</th>`).join('');
   const body = rows.map(([k, p], i) => `<tr><td class="g-n">${st.sort ? '' : i + 1}</td><td class="g-t" data-k="${esc(k)}" title="${esc(name(k))}"><span>${esc(name(k))}</span></td>` +
     cols.map(s => { const r = rankOf(st.date, s, k); return `<td class="g-r${r && r <= 3 ? ' top' : ''}">${r || ''}</td>`; }).join('') + `<td class="g-p">${p}</td></tr>`).join('');
   $('#main').innerHTML = dateBar(grid) + `<div class="gwrap"><table class="g"><thead><tr><th class="g-n">順位</th><th class="g-t">${md(st.date)}付　作品</th>${head}<th class="g-p sv-h ${st.sort ? '' : 'on'}" data-sort="">合計<br>Pt</th></tr></thead><tbody>${body || ''}</tbody></table></div>
