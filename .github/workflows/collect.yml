@@ -1,10 +1,8 @@
 name: collect
 on:
   schedule:
-    - cron: '37 3 * * *'   # 毎日 12:37（日本時間）
+    - cron: '23 12 * * *'   # 毎日 21:23（日本時間）。Chrome 側の取得と同じ時刻にそろえる
   workflow_dispatch:
-  push:
-    paths: ['scripts/collect.py', 'scripts/services.json', '.github/workflows/collect.yml']
 permissions:
   contents: write
 concurrency: { group: data-write }
