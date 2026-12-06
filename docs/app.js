@@ -26,7 +26,7 @@ function route() {
   const v = (location.hash || '#grid').slice(1);
   document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.dataset.v === v));
   if (chart) { chart.destroy(); chart = null; }
-  ({ grid, today, total, trend, about }[v] || grid)();
+  ({ grid, trend, about }[v] || grid)();   // 旧「サービス別」「総合順位」は一覧に統合
 }
 
 // ある日・あるサービスでの順位（なければ null）
