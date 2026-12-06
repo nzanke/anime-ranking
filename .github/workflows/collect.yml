@@ -1,7 +1,9 @@
 name: collect
 on:
   schedule:
-    - cron: '23 12 * * *'   # 毎日 21:23（日本時間）。Chrome 側の取得と同じ時刻にそろえる
+    # 17:07〜21:07（日本時間）に30分ごと。毎回その日の分を上書きし、最後の21:07の回が残る（途中が飛んでも空にならない）
+    - cron: '7,37 8-11 * * *'
+    - cron: '7 12 * * *'
   workflow_dispatch:
 permissions:
   contents: write
