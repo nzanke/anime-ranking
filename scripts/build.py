@@ -13,6 +13,31 @@ def key(title):
     s = re.sub(r'[\s・.。、,!?:;\'"「」『』\-ー―‐★☆♪#＃/]', '', s).lower()
     return ALIAS.get(s, s)
 
+COVERS = 'scripts/covers.json'   # {作品の鍵: 表紙URL か null}。手で直してもよい（null は「探したが見つからない」）
+def covers(works):
+    import urllib.request, time
+    cache = json.load(open(COVERS, encoding='utf-8')) if os.path.exists(COVERS) else {}
+    q = 'query($s:String){Page(perPage:5){media(search:$s,type:ANIME,sort:SEARCH_MATCH){title{native romaji}coverImage{medium}}}}'
+    asked = 0
+    for k, name in works.items():
+        if k in cache or asked >= 80: continue          # 1回あたり80件まで（AniList の回数制限に配慮）
+        try:
+            req = urllib.request.Request('https://graphql.anilist.co', method='POST',
+                data=json.dumps({'query': q, 'variables': {'s': name}}).encode(),
+                headers={'Content-Type': 'application/json', 'Accept': 'application/json',
+                         'User-Agent': 'anime-ranking/1.0 (+https://nzanke.github.io/anime-ranking/)'})
+            ms = json.load(urllib.request.urlopen(req, timeout=20))['data']['Page']['media']
+        except Exception as e:
+            print('AniList に届かない:', str(e)[:80]); break   # 作業環境など外に出られないときはやめる
+        asked += 1
+        hit = next((m for m in ms if key(m['title'].get('native') or '') == k), None) \
+           or next((m for m in ms if (key(m['title'].get('native') or '')[:6] == k[:6] and len(k) >= 6)), None)
+        cache[k] = hit['coverImage']['medium'] if hit else None
+        time.sleep(0.8)
+    json.dump(cache, open(COVERS, 'w', encoding='utf-8'), ensure_ascii=False, indent=1, sort_keys=True)
+    if asked: print(f'AniList に {asked} 件問い合わせ（見つかった表紙 {sum(1 for v in cache.values() if v)} 件）')
+    return {k: v for k, v in cache.items() if v and k in works}
+
 def main():
     recs = []
     for f in sorted(glob.glob('data/daily/*/*.json')):
@@ -45,7 +70,7 @@ def main():
     works = {}
     for k, ts in names.items():
         works[k] = min(set(ts), key=lambda t: (len(t), ts.count(t) * -1))  # 一番短い表記を代表名に
-    data = {'services': {k: v['name'] for k, v in SV.items()}, 'dates': sorted(lists), 'works': works, 'lists': lists}
+    data = {'services': {k: v['name'] for k, v in SV.items()}, 'dates': sorted(lists), 'works': works, 'lists': lists, 'covers': covers(works)}
     os.makedirs('docs', exist_ok=True)
     json.dump(data, open('docs/data.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print(f'{len(lists)}日分・{len(works)}作品')

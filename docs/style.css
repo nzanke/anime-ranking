@@ -178,3 +178,8 @@ main ul{line-height:1.9}
 @media (hover:hover){.info:hover .info-pop{opacity:1;visibility:visible;transform:none}}
 .info.open .info-pop{opacity:1;visibility:visible;transform:none}
 @media (max-width:520px){.info{top:16px;right:14px}.info-btn .lbl{display:none}.info-btn{padding:5px}.brand{padding-right:40px}}
+
+/* 上位10作品の小さな表紙（行の高さを変えない） */
+.g td.g-t:has(img.cv){display:flex;align-items:center;gap:8px}
+.g td.g-t img.cv{flex:0 0 auto;width:26px;height:36px;object-fit:cover;border-radius:4px;box-shadow:0 0 0 1px var(--line);margin:-4px 0;background:var(--line2)}
+@media (max-width:520px){.g td.g-t img.cv{width:22px;height:31px;gap:6px}}
