@@ -1,7 +1,7 @@
 // アニメ配信デイリーランキング
 let D = null;                 // data.json
 let chart = null;
-const ORDER = ['danime', 'unext', 'netflix', 'prime', 'dmm', 'abema', 'hulu', 'tver', 'nico'];
+const ORDER = ['prime', 'netflix', 'unext', 'tver', 'hulu', 'abema', 'dmm', 'danime', 'nico'];
 const COLORS = ['#1f77b4', '#d62728', '#2ca02c', '#9467bd', '#ff7f0e', '#17becf', '#8c564b', '#e377c2', '#7f7f7f', '#bcbd22'];
 const MAXPT = 30;             // 総合点：1位=30点、30位=1点
 const st = { date: null, svcs: null, picks: [], metric: 'total', span: '30' };

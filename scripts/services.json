@@ -1,13 +1,9 @@
 {
- "danime": {
-  "name": "dアニメストア",
-  "url": "https://animestore.docomo.ne.jp/animestore/CR/CR00000014?ranking_type=views&period=daily",
-  "via": "github"
- },
- "unext": {
-  "name": "U-NEXT",
-  "url": "https://video.unext.jp/browse/feature/CFETANM0002",
-  "via": "github"
+ "prime": {
+  "name": "Prime Video",
+  "url": "https://www.amazon.co.jp/gp/video/tv",
+  "via": "extension",
+  "note": "TV番組トップ10（日本）からアニメだけ"
  },
  "netflix": {
   "name": "Netflix",
@@ -15,30 +11,34 @@
   "via": "extension",
   "note": "今日のシリーズTOP10（日本）からアニメだけ"
  },
- "prime": {
-  "name": "Prime Video",
-  "url": "https://www.amazon.co.jp/gp/video/tv",
-  "via": "extension",
-  "note": "TV番組トップ10（日本）からアニメだけ"
+ "unext": {
+  "name": "U-NEXT",
+  "url": "https://video.unext.jp/browse/feature/CFETANM0002",
+  "via": "github"
  },
- "dmm": {
-  "name": "DMM TV",
-  "url": "https://tv.dmm.com/vod/ranking/?category=15",
-  "via": "extension"
- },
- "abema": {
-  "name": "ABEMA",
-  "url": "https://abema.tv/video/genre/ranking",
-  "via": "extension"
+ "tver": {
+  "name": "TVer",
+  "url": "https://tver.jp/rankings/episode/anime",
+  "via": "github"
  },
  "hulu": {
   "name": "Hulu",
   "url": "https://www.hulu.jp/Ranking/89492?period=daily",
   "via": "github"
  },
- "tver": {
-  "name": "TVer",
-  "url": "https://tver.jp/rankings/episode/anime",
+ "abema": {
+  "name": "ABEMA",
+  "url": "https://abema.tv/video/genre/ranking",
+  "via": "extension"
+ },
+ "dmm": {
+  "name": "DMM TV",
+  "url": "https://tv.dmm.com/vod/ranking/?category=15",
+  "via": "extension"
+ },
+ "danime": {
+  "name": "dアニメストア",
+  "url": "https://animestore.docomo.ne.jp/animestore/CR/CR00000014?ranking_type=views&period=daily",
   "via": "github"
  },
  "nico": {
