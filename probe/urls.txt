@@ -1,0 +1,14 @@
+danime_top https://animestore.docomo.ne.jp/animestore/tp_pc
+danime_rank https://animestore.docomo.ne.jp/animestore/rnk_list_pc
+unext_top https://video.unext.jp/
+unext_rank https://video.unext.jp/browse/ranking
+dmm_top https://tv.dmm.com/vod/
+dmm_rank https://tv.dmm.com/vod/ranking/?genre=anime
+abema_top https://abema.tv/video/genre/animation
+tver_rank https://tver.jp/ranking/anime
+tver_top https://tver.jp/
+nico_rank https://www.nicovideo.jp/ranking/genre/anime?term=24h
+nico_api https://nvapi.nicovideo.jp/v1/ranking/genre/anime?term=24h
+netflix_top10 https://www.netflix.com/tudum/top10/japan/tv
+prime_top https://www.amazon.co.jp/gp/video/storefront/
+gamebiz_tag https://gamebiz.jp/news?keyword=%E3%82%A2%E3%83%8B%E3%83%A1%E9%85%8D%E4%BF%A1%E3%83%A9%E3%83%B3%E3%82%AD%E3%83%B3%E3%82%B0
