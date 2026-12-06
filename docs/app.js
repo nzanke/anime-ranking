@@ -39,7 +39,8 @@ function dateBar(onchange) {
     $('#dprev').onclick = () => { const p = prevDate(st.date); if (p) { st.date = p; onchange(); } };
     $('#dnext').onclick = () => { const i = D.dates.indexOf(st.date); if (i < D.dates.length - 1) { st.date = D.dates[i + 1]; onchange(); } };
   });
-  return `<div class="bar"><button id="dprev">◀ 前日</button><select id="dsel">${opts}</select><button id="dnext">翌日 ▶</button></div>`;
+  const [y, m, d] = st.date.split('-'); const w = '日月火水木金土'[new Date(st.date + 'T00:00:00+09:00').getDay()];
+  return `<div class="dbar"><div class="dday"><span>${y}</span>${+m}月${+d}日<small>（${w}）</small></div><div class="dctl"><button id="dprev" aria-label="前日">‹</button><select id="dsel">${opts}</select><button id="dnext" aria-label="翌日">›</button></div></div>`;
 }
 function delta(date, svc, k, r) {
   const p = prevDate(date); if (!p || !(D.lists[p] || {})[svc]) return '<span class="d"></span>';
@@ -81,10 +82,16 @@ function grid() {
   let rows = totalOf(st.date);
   if (st.sort && cols.includes(st.sort)) rows = rows.filter(([k]) => rankOf(st.date, st.sort, k)).sort((a, b) => rankOf(st.date, st.sort, a[0]) - rankOf(st.date, st.sort, b[0]));
   const head = cols.map(s => `<th class="sv-h ${st.sort === s ? 'on' : ''}" data-sort="${s}" title="${D.services[s]}で並べる">${logo(s)}</th>`).join('');
-  const body = rows.map(([k, p], i) => `<tr><td class="g-n">${st.sort ? '' : i + 1}</td><td class="g-t" data-k="${esc(k)}" title="${esc(name(k))}"><span>${esc(name(k))}</span></td>` +
-    cols.map(s => { const r = rankOf(st.date, s, k); return `<td class="g-r${r && r <= 3 ? ' top' : ''}">${r || ''}</td>`; }).join('') + `<td class="g-p">${p}</td></tr>`).join('');
-  $('#main').innerHTML = dateBar(grid) + `<div class="gwrap"><table class="g"><thead><tr><th class="g-n">順位</th><th class="g-t">${md(st.date)}付　作品</th>${head}<th class="g-p sv-h ${st.sort ? '' : 'on'}" data-sort="">合計<br>Pt</th></tr></thead><tbody>${body || ''}</tbody></table></div>
-    <p class="muted">数字は各サービスでの順位（1〜3位は色付き）。合計Ptは各サービスで1位＝${MAXPT}点〜${MAXPT}位＝1点の合計です。列の見出しを押すとそのサービスの順位で並べ替え、作品名を押すと推移を見られます。</p>`;
+  const maxP = rows.length ? Math.max(...rows.map(r => r[1])) : 1;
+  const medal = i => st.sort || i > 2 ? `${st.sort ? '' : i + 1}` : `<b class="md md${i + 1}">${i + 1}</b>`;
+  const body = rows.map(([k, p], i) => `<tr><td class="g-n">${medal(i)}</td><td class="g-t" data-k="${esc(k)}" title="${esc(name(k))}"><span>${esc(name(k))}</span></td>` +
+    cols.map(s => { const r = rankOf(st.date, s, k); return `<td class="g-r">${r ? `<i class="${r <= 3 ? 'r' + r : ''}">${r}</i>` : ''}</td>`; }).join('') + `<td class="g-p"><span>${p}</span><u style="width:${Math.round(p / maxP * 100)}%"></u></td></tr>`).join('');
+  const top = rows[0], nNew = rows.filter(([k]) => { const p = prevDate(st.date); return p && D.lists[p] && !totalOf(p).some(x => x[0] === k); }).length;
+  const kpi = `<div class="kpi"><div><small>総合1位</small><b class="kt" data-k="${top ? esc(top[0]) : ''}">${top ? esc(name(top[0])) : '—'}</b></div>
+    <div><small>ランクイン作品</small><b>${rows.length}<em>作品</em></b></div><div><small>前日から新登場</small><b>${nNew}<em>作品</em></b></div>
+    <div><small>集計サービス</small><b>${cols.length}<em>／${svcs().length}</em></b></div></div>`;
+  $('#main').innerHTML = dateBar(grid) + kpi + `<div class="gwrap"><table class="g"><thead><tr><th class="g-n">順位</th><th class="g-t">${md(st.date)}付　作品</th>${head}<th class="g-p sv-h ${st.sort ? '' : 'on'}" data-sort="">合計<br>Pt</th></tr></thead><tbody>${body || ''}</tbody></table></div>
+    <p class="note">数字は各サービスでの順位（1〜3位は色付き）。合計Ptは各サービスで1位＝${MAXPT}点〜${MAXPT}位＝1点の合計です。列の見出しを押すとそのサービスの順位で並べ替え、作品名を押すと推移を見られます。</p>`;
   document.querySelectorAll('[data-sort]').forEach(h => h.onclick = () => { st.sort = h.dataset.sort || null; grid(); });
   bindTitles();
 }

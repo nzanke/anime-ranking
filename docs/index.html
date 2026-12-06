@@ -7,22 +7,26 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=BIZ+UDGothic:wght@400;700&text=%20%21%22%23%24%25%26%27%28%29%2A%2B%2C-./0123456789%3A%3B%3C%3D%3E%3F%40ABCDEFGHIJKLMNOPQRSTUVWXYZ%5B%5C%5D%5E_%60abcdefghijklmnopqrstuvwxyz%7B%7C%7D~%E2%86%91%E2%86%93%E2%86%92&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612070222">
+<link rel="stylesheet" href="style.css?v=202612070225">
 <script data-goatcounter="https://nzanke.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
+<header class="top">
+  <div class="top-in">
+    <div class="brand"><span class="mark">▲</span><div><h1>アニメ配信デイリーランキング</h1><p>主要配信サービスのアニメ視聴ランキングを毎日記録</p></div></div>
+    <nav class="nav" id="nav">
+      <a href="#grid" data-v="grid">一覧</a>
+      <a href="#today" data-v="today">サービス別</a>
+      <a href="#trend" data-v="trend">推移・比較</a>
+      <a href="#about" data-v="about">概要</a>
+    </nav>
+  </div>
+</header>
 <div class="wrap">
-  <h1>アニメ配信デイリーランキング</h1>
-  <p class="lead" id="lead">各配信サービスのアニメのデイリーランキングを毎日自動で記録しています。</p>
-  <nav class="nav" id="nav">
-    <a href="#grid" data-v="grid">一覧</a>
-    <a href="#today" data-v="today">サービス別</a>
-    <a href="#trend" data-v="trend">推移・比較</a>
-    <a href="#about" data-v="about">このサイトについて</a>
-  </nav>
   <main id="main"><p class="muted">読み込み中…</p></main>
 </div>
+<footer class="foot">データは各配信サービスの公開ランキングを毎日取得したものです。</footer>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
-<script src="app.js?v=202612070222"></script>
+<script src="app.js?v=202612070225"></script>
 </body>
 </html>
