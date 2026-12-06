@@ -137,3 +137,19 @@ main ul{line-height:1.9}
 .top-in,.wrap,.foot{max-width:880px}
 @media (min-width:521px){.gwrap{width:100%}table.g{width:100%}.g td.g-t span{max-width:none}}
 .g td.g-p u{left:auto;right:12px}
+
+/* 見出しまわりだけ華やかな書体に（本文・作品名は BIZ UD のまま） */
+:root{--disp:"Zen Kaku Gothic New",var(--sans);--num:"Outfit","Zen Kaku Gothic New",var(--sans)}
+.brand h1{font-family:"Dela Gothic One",var(--disp);font-weight:400;font-size:23px;letter-spacing:.04em;
+  background:linear-gradient(90deg,#fff 0%,#ffe6a8 55%,#ffd166 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand p,.nav a,.kpi small,.card h3,h2,.chip,.note,.foot{font-family:var(--disp)}
+.nav a{letter-spacing:.06em}
+.mark{background:linear-gradient(135deg,#ffd166,#ff9f43);color:var(--navy)}
+.dday{font-family:var(--num);font-weight:800;letter-spacing:.01em}
+.dday small,.dday span{font-family:var(--disp)}
+.kpi b{font-family:var(--num);font-weight:700}
+.kpi .kt{font-family:var(--disp);font-weight:700}
+.g td.g-p,.g td.g-n,.md,.g td.g-r i,.g td.g-r,.n,.d,.pt{font-family:var(--num)}
+.g td.g-p{font-weight:800}
+.g thead th{font-family:var(--disp)}
+@media (max-width:520px){.brand h1{font-size:19px}}
