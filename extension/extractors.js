@@ -50,7 +50,12 @@ const SERVICES = {
         window.scrollBy(0, 2500); await sleep(1200);
         h = find(); if (document.body.scrollHeight === last) break; last = document.body.scrollHeight;
       }
-      if (!h) return { error: '「TV番組トップ10（日本）」の列が見つからない（ログインを確認）' };
+      if (!h) {   // 原因を調べるため、見つかった列名と「トップ」を含む短い文字を返す
+        const heads = [...document.querySelectorAll('[data-testid="carousel-title"], h2')].map(e => e.textContent.trim()).filter(Boolean);
+        const tops = [...document.querySelectorAll('body *')].filter(e => e.childElementCount === 0 && /トップ|TOP|Top/.test(e.textContent) && e.textContent.length < 40).map(e => e.tagName + ':' + e.textContent.trim());
+        const imgs = [...document.querySelectorAll('img[alt]')].map(i => i.alt).filter(a => /トップ|TOP|Top/.test(a));
+        return { error: `列が見つからない\nURL：${location.href}\nログイン：${/サインイン|ログイン/.test(document.body.innerText.slice(0, 3000)) ? 'していない可能性' : 'している様子'}\n列名(${heads.length})：${heads.join(' / ')}\n「トップ」を含む文字：${[...new Set(tops)].slice(0, 15).join(' / ')}\n画像：${imgs.slice(0, 5).join(' / ')}` };
+      }
       h.scrollIntoView(); await sleep(2000);
       let c = h; for (let i = 0; i < 8 && c; i++) { if (c.querySelectorAll('a[aria-label], img[alt]').length >= 5) break; c = c.parentElement; }
       const out = [];
