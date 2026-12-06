@@ -13,11 +13,11 @@ def key(title):
     s = re.sub(r'[\s・.。、,!?:;\'"「」『』\-ー―‐★☆♪#＃/]', '', s).lower()
     return ALIAS.get(s, s)
 
-COVERS = 'scripts/covers.json'   # {作品の鍵: 表紙URL か null}。手で直してもよい（null は「探したが見つからない」）
+COVERS = 'scripts/covers.json'   # {作品の鍵: {"cover": 表紙URL, "face": 主人公の画像URL} か null}。手で直してもよい（null は「探したが見つからない」）
 def covers(works):
     import urllib.request, time
     cache = json.load(open(COVERS, encoding='utf-8')) if os.path.exists(COVERS) else {}
-    q = 'query($s:String){Page(perPage:5){media(search:$s,type:ANIME,sort:SEARCH_MATCH){title{native romaji}coverImage{medium}}}}'
+    q = 'query($s:String){Page(perPage:5){media(search:$s,type:ANIME,sort:SEARCH_MATCH){title{native romaji}coverImage{medium}characters(role:MAIN,perPage:1,sort:[ROLE,RELEVANCE,ID]){nodes{image{medium}}}}}}'
     asked = 0
     def ask(name):
         req = urllib.request.Request('https://graphql.anilist.co', method='POST',
@@ -29,7 +29,7 @@ def covers(works):
         return next((m for m in ms if key(m['title'].get('native') or '') == k), None) \
             or next((m for m in ms if len(k) >= 6 and key(m['title'].get('native') or '')[:6] == k[:6]), None)
     for k, name in works.items():
-        if k in cache or asked >= 80: continue          # 1回あたり80件まで（AniList の回数制限に配慮）
+        if (k in cache and not isinstance(cache[k], str)) or asked >= 80: continue   # 古い形（表紙URLだけ）は顔を取りに引き直す
         try:
             hit = pick(ask(name), k)
             short = name.split(' ')[0].split('　')[0]
@@ -38,11 +38,20 @@ def covers(works):
         except Exception as e:
             print('AniList に届かない:', str(e)[:80]); break   # 作業環境や回数制限で止まったら、残りは次回
         asked += 1
-        cache[k] = hit['coverImage']['medium'] if hit else None
+        if hit:
+            ch = (hit.get('characters') or {}).get('nodes') or []
+            cache[k] = {'cover': hit['coverImage']['medium'], 'face': (ch[0]['image']['medium'] if ch and ch[0].get('image') else None)}
+        else:
+            cache[k] = None
         time.sleep(0.8)
     json.dump(cache, open(COVERS, 'w', encoding='utf-8'), ensure_ascii=False, indent=1, sort_keys=True)
-    if asked: print(f'AniList に {asked} 件問い合わせ（見つかった表紙 {sum(1 for v in cache.values() if v)} 件）')
-    return {k: v for k, v in cache.items() if v and k in works}
+    if asked: print(f'AniList に {asked} 件問い合わせ（画像あり {sum(1 for v in cache.values() if v)} 件）')
+    out = {}
+    for k, v in cache.items():
+        if k not in works or not v: continue
+        if isinstance(v, str): out[k] = {'cover': v}
+        else: out[k] = {x: y for x, y in v.items() if y}
+    return out
 
 def main():
     recs = []
