@@ -91,7 +91,7 @@ function grid() {
   const chg = (k, i) => { if (st.sort || !pT) return ''; const j = pT.findIndex(x => x[0] === k); if (j < 0) return '<small class="ch new">NEW</small>';
     const d = j - i; return d > 0 ? `<small class="ch up">↑${d}</small>` : d < 0 ? `<small class="ch down">↓${-d}</small>` : ''; };
   const medal = i => st.sort || i > 2 ? `${st.sort ? '' : i + 1}` : `<b class="md md${i + 1}">${i + 1}</b>`;
-  const body = rows.map(([k, p], i) => `<tr><td class="g-n">${medal(i)}${chg(k, i)}</td><td class="g-t" data-k="${esc(k)}" title="${esc(name(k))}">${i < 10 && (D.covers || {})[k] ? (D.covers[k].banner ? `<img class="cv wide" loading="lazy" alt="" src="${D.covers[k].banner}">` : `<img class="cv" loading="lazy" alt="" src="${D.covers[k].cover}">`) : ''}<span>${esc(name(k))}</span></td>` +
+  const body = rows.map(([k, p], i) => `<tr><td class="g-n">${medal(i)}${chg(k, i)}</td><td class="g-t" data-k="${esc(k)}" title="${esc(name(k))}">${i < 10 && (D.covers || {})[k] ? (D.covers[k].banner ? `<div class="bnw"><img class="cv wide" loading="lazy" alt="" src="${D.covers[k].banner}"><span>${esc(name(k))}</span></div>` : `<img class="cv" loading="lazy" alt="" src="${D.covers[k].cover}"><span>${esc(name(k))}</span>`) : `<span>${esc(name(k))}</span>`}</td>` +
     cols.map(s => { const r = rankOf(st.date, s, k); return `<td class="g-r">${r ? `<i class="${r <= 3 ? 'r' + r : ''}">${r}</i>` : ''}</td>`; }).join('') + `<td class="g-p"><span>${Math.round(p)}</span><u style="width:${Math.round(p / maxP * 100)}%"></u></td></tr>`).join('');
   // きょうの動き（表だけでは読み取りにくいこと）
   const pd = prevDate(st.date), prevT = pd && D.lists[pd] ? totalOf(pd) : null;
