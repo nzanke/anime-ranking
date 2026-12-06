@@ -1,0 +1,16 @@
+name: probe
+on:
+  push:
+    paths: ['probe/**', '.github/workflows/probe.yml']
+permissions: { contents: write }
+concurrency: { group: data-write }
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash probe/dmm.sh
+      - run: |
+          git config user.name github-actions; git config user.email actions@github.com
+          git add probe/out; git commit -m "probe結果" || exit 0
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
