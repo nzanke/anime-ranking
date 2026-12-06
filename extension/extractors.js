@@ -34,7 +34,11 @@ const SERVICES = {
       const m = {};
       const grab = () => { const ls = document.body.innerText.split('\n').map(s => s.trim()).filter(Boolean);
         for (let i = 0; i < ls.length - 1; i++) if (/^\d{1,2}$/.test(ls[i]) && !/^\d+$/.test(ls[i + 1]) && !m[ls[i]]) m[ls[i]] = ls[i + 1]; };
-      for (let i = 0; i < 20; i++) { grab(); window.scrollBy(0, 500); await sleep(600); }
+      for (let pass = 0; pass < 3 && !m[30]; pass++) {   // 30位まで読めなければスクロールをやり直す
+        window.scrollTo(0, 0); await sleep(1500);
+        for (let i = 0; i < 25 && !m[30]; i++) { grab(); window.scrollBy(0, 400); await sleep(900); }
+        grab();
+      }
       const out = []; for (let n = 1; n <= 30 && m[n]; n++) out.push(m[n]);
       return out.length ? { items: out } : { error: '順位が読めない' };
     }
@@ -45,10 +49,13 @@ const SERVICES = {
       const sleep = ms => new Promise(r => setTimeout(r, ms));
       await sleep(4000);
       const find = () => [...document.querySelectorAll('[data-testid="carousel-title"], h2, h3, span, div')].find(e => e.childElementCount <= 2 && /トップ\s*10|TOP\s*10/i.test(e.textContent) && /日本/.test(e.textContent) && e.textContent.length < 40);
-      let h = find(), last = 0;
-      for (let i = 0; i < 40 && !h; i++) {           // 「TV番組トップ10（日本）」の列が読み込まれるまで下へ
-        window.scrollBy(0, 2500); await sleep(1200);
-        h = find(); if (document.body.scrollHeight === last) break; last = document.body.scrollHeight;
+      let h = find(), last = 0, same = 0;
+      for (let i = 0; i < 60 && !h && same < 3; i++) {   // 一番下へ→「もっと見る」があれば押す→待つ、を高さが3回続けて変わらなくなるまで
+        window.scrollTo(0, document.documentElement.scrollHeight); await sleep(2000);
+        const more = [...document.querySelectorAll('button, a')].find(b => /もっと見る|さらに読み込む/.test((b.getAttribute('aria-label') || '') + b.textContent) && b.offsetParent);
+        if (more) { more.click(); await sleep(2500); }
+        h = find();
+        const hh = document.documentElement.scrollHeight; same = hh === last ? same + 1 : 0; last = hh;
       }
       if (!h) {   // 原因を調べるため、見つかった列名と「トップ」を含む短い文字を返す
         const heads = [...document.querySelectorAll('[data-testid="carousel-title"], h2')].map(e => e.textContent.trim()).filter(Boolean);
