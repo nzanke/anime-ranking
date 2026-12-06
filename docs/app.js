@@ -29,7 +29,7 @@ function route() {
 }
 
 // ある日・あるサービスでの順位（なければ null）
-function rankOf(date, svc, k) { const l = (D.lists[date] || {})[svc]; if (!l) return null; const i = l.indexOf(k); return i < 0 ? null : i + 1; }
+function rankOf(date, svc, k) { const l = (D.lists[date] || {})[svc]; if (!l) return null; const i = k == null ? -1 : l.indexOf(k); return i < 0 ? null : i + 1; }
 function prevDate(date) { const i = D.dates.indexOf(date); return i > 0 ? D.dates[i - 1] : null; }
 
 function dateBar(onchange) {
@@ -56,9 +56,9 @@ function today() {
   const chips = svcs().map(s => `<span class="chip ${st.svcs.includes(s) ? 'on' : ''}" data-s="${s}">${D.services[s]}</span>`).join('');
   const cards = st.svcs.filter(s => svcs().includes(s)).map(s => {
     const l = day[s];
-    const body = l ? l.map((k, i) => `<li><span class="n">${i + 1}</span><span class="t" data-k="${esc(k)}">${esc(name(k))}</span>${delta(st.date, s, k, i + 1)}</li>`).join('')
+    const body = l ? l.map((k, i) => k == null ? '' : `<li><span class="n">${i + 1}</span><span class="t" data-k="${esc(k)}">${esc(name(k))}</span>${delta(st.date, s, k, i + 1)}</li>`).join('')
       : '<li><span class="t muted">この日のデータはありません</span></li>';
-    return `<div class="card"><h3>${D.services[s]}<small>${l ? l.length + '作品' : ''}</small></h3><ol class="rk">${body}</ol></div>`;
+    return `<div class="card"><h3>${D.services[s]}<small>${l ? l.filter(Boolean).length + '作品' : ''}</small></h3><ol class="rk">${body}</ol></div>`;
   }).join('');
   $('#main').innerHTML = dateBar(today) + `<div class="chips">${chips}</div><div class="grid">${cards}</div>
     <p class="muted">作品名を押すと、その作品の順位の推移を見られます。矢印は前日との比較です。</p>`;
@@ -72,7 +72,7 @@ function today() {
 // ── 総合順位 ──
 function totalOf(date) {
   const day = D.lists[date] || {}, pts = {};
-  for (const s in day) day[s].forEach((k, i) => { if (i < MAXPT) pts[k] = (pts[k] || 0) + (MAXPT - i); });
+  for (const s in day) day[s].forEach((k, i) => { if (k != null && i < MAXPT) pts[k] = (pts[k] || 0) + (MAXPT - i); });
   return Object.entries(pts).sort((a, b) => b[1] - a[1]);
 }
 function total() {

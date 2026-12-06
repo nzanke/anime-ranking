@@ -61,7 +61,7 @@ def parse_prime(t):
 
 UNEXT_JS = open('chrome/extract.js', encoding='utf-8').read().split('unext: async () => {')[1].rsplit('},', 1)[0]
 
-PAGES = {'unext': None, 'hulu': parse_hulu, 'nico': parse_nico, 'tver': parse_tver, 'prime': parse_prime}
+PAGES = {'unext': None, 'hulu': parse_hulu, 'nico': parse_nico, 'tver': parse_tver}  # prime：ログインなしでは「TV番組トップ10（日本）」が出ないので保留
 
 async def render():
     from playwright.async_api import async_playwright

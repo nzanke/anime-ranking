@@ -35,9 +35,12 @@ def main():
         out = []
         for it in r['items']:
             k = key(it['title'])
-            if r['service'] in MIXED and k not in seen: continue
+            if r['service'] in MIXED and k not in seen:
+                out.append(None); continue        # アニメ以外は空き枠にして、元の順位を保つ
             reg(it['title'])
             if k and k not in out: out.append(k)   # 同じ作品の別シーズンは上の順位だけ残す
+            elif r['service'] in MIXED: out.append(None)
+        while out and out[-1] is None: out.pop()
         lists.setdefault(r['date'], {})[r['service']] = out
     works = {}
     for k, ts in names.items():

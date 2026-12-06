@@ -15,12 +15,6 @@
   "via": "chrome",
   "note": "今日のシリーズTOP10（日本）からアニメだけ"
  },
- "prime": {
-  "name": "Prime Video",
-  "url": "https://www.amazon.co.jp/gp/video/tv",
-  "via": "github",
-  "note": "TV番組トップ10（日本）からアニメだけ"
- },
  "dmm": {
   "name": "DMM TV",
   "url": "https://tv.dmm.com/vod/ranking/?category=15",
