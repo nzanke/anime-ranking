@@ -183,3 +183,6 @@ main ul{line-height:1.9}
 .g td.g-t:has(img.cv){display:flex;align-items:center;gap:8px}
 .g td.g-t img.cv{flex:0 0 auto;width:26px;height:36px;object-fit:cover;border-radius:4px;box-shadow:0 0 0 1px var(--line);margin:-4px 0;background:var(--line2)}
 @media (max-width:520px){.g td.g-t img.cv{width:22px;height:31px;gap:6px}}
+/* 表紙を見分けられる大きさに（上位10行だけ行が少し高くなる） */
+.g td.g-t img.cv{width:44px;height:62px;margin:0;border-radius:5px}
+@media (max-width:520px){.g td.g-t img.cv{width:36px;height:50px;border-radius:4px}.g td.g-t:has(img.cv){gap:6px}}
