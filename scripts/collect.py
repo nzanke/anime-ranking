@@ -76,7 +76,8 @@ PRIME_JS = '''() => {
   return { heads, items: items.slice(0, 10) };
 }'''
 
-PAGES = {'unext': None, 'prime': 'prime', 'hulu': parse_hulu, 'nico': parse_nico, 'tver': parse_tver}
+# prime：「TV番組トップ10（日本）」はログイン時だけ表示され、ログインなしでは全列を読み込んでも出ない（2026-12確認）ので外している。
+PAGES = {'unext': None, 'hulu': parse_hulu, 'nico': parse_nico, 'tver': parse_tver}
 
 async def render():
     from playwright.async_api import async_playwright
