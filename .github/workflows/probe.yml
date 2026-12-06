@@ -10,7 +10,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: bash probe/probe.sh
+      - run: pip install playwright && python -m playwright install --with-deps chromium
+      - run: python probe/render.py
       - run: |
           git config user.name github-actions; git config user.email actions@github.com
           git add probe/out; git commit -m "probe結果" || true; git push
