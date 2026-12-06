@@ -1,0 +1,48 @@
+{
+ "service": "netflix",
+ "date": "2026-12-06",
+ "fetched_at": "2026-12-06T21:35+09:00",
+ "via": "chrome",
+ "items": [
+  {
+   "rank": 1,
+   "title": "ハニートラップ"
+  },
+  {
+   "rank": 2,
+   "title": "LOST10"
+  },
+  {
+   "rank": 3,
+   "title": "薬屋のひとりごと"
+  },
+  {
+   "rank": 4,
+   "title": "フールナイト"
+  },
+  {
+   "rank": 5,
+   "title": "ホタルの嫁入り"
+  },
+  {
+   "rank": 6,
+   "title": "南田南弁護士は天才肌"
+  },
+  {
+   "rank": 7,
+   "title": "VIVANT"
+  },
+  {
+   "rank": 8,
+   "title": "ピクチャログ～ESCAPE from 大喜利 LABYRINTH～"
+  },
+  {
+   "rank": 9,
+   "title": "スティール・ボール・ラン ジョジョの奇妙な冒険"
+  },
+  {
+   "rank": 10,
+   "title": "氷の城壁"
+  }
+ ]
+}

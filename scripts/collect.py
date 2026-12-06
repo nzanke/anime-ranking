@@ -1,0 +1,94 @@
+"""GitHub Actions で取れるサービスのランキングを取得して data/daily/日付/サービス.json に保存する"""
+import json, os, re, sys, asyncio, datetime, urllib.request
+JST = datetime.timezone(datetime.timedelta(hours=9))
+NOW = datetime.datetime.now(JST)
+DATE = NOW.strftime('%Y-%m-%d')
+SV = json.load(open('scripts/services.json', encoding='utf-8'))
+UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
+
+def save(svc, titles, extra=None):
+    titles = [t.strip() for t in titles if t and t.strip()]
+    if not titles:
+        print(f'[{svc}] 0件（保存しない）'); return
+    d = f'data/daily/{DATE}'; os.makedirs(d, exist_ok=True)
+    rec = {'service': svc, 'date': DATE, 'fetched_at': NOW.isoformat(timespec='minutes'), 'via': 'github',
+           'items': [{'rank': i + 1, 'title': t} for i, t in enumerate(titles)]}
+    if extra: rec.update(extra)
+    json.dump(rec, open(f'{d}/{svc}.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    print(f'[{svc}] {len(titles)}件  1位: {titles[0]}')
+
+def lines(text):
+    return [l.strip() for l in text.split('\n') if l.strip()]
+
+def after_numbers(ls, fmt):
+    """「1」「2」…（fmt で書式）という行の次の行を順位順に拾う"""
+    out, n = [], 1
+    for i, l in enumerate(ls[:-1]):
+        if l == fmt.format(n):
+            out.append(ls[i + 1]); n += 1
+    return out
+
+def danime():
+    url = ('https://animestore.docomo.ne.jp/animestore/rest/WS000122?rankingType=01&needScene=0'
+           '&length=30&vodTypeList=svod_tvod')
+    req = urllib.request.Request(url, headers={'User-Agent': UA})
+    d = json.load(urllib.request.urlopen(req, timeout=30))
+    save('danime', [w['workInfo']['workTitle'] for w in d['data']['workList']])
+
+def parse_hulu(t):
+    ls = lines(t)
+    if '今月の人気順' in ls: ls = ls[ls.index('今月の人気順') + 1:]
+    return after_numbers(ls, '{}')[:30]
+
+def parse_nico(t):
+    ls = lines(t)
+    if 'アニメランキング' in ls: ls = ls[ls.index('アニメランキング'):]
+    return after_numbers(ls, '{}位')[:30]
+
+def parse_tver(t):
+    ls, out = lines(t), []
+    for i, l in enumerate(ls):
+        if re.match(r'^\d{1,2}/\d{1,2}\(.\)放送', l) and i >= 1:
+            s = ls[i - 1]
+            if s not in out: out.append(s)
+    return out[:30]
+
+def parse_prime(t):
+    ls = lines(t)
+    i = next((k for k, l in enumerate(ls) if 'トップ10' in l and '日本' in l), None)
+    if i is None: return []
+    return after_numbers(ls[i:i + 80], '{}')[:10]
+
+UNEXT_JS = open('chrome/extract.js', encoding='utf-8').read().split('unext: async () => {')[1].rsplit('},', 1)[0]
+
+PAGES = {'unext': None, 'hulu': parse_hulu, 'nico': parse_nico, 'tver': parse_tver, 'prime': parse_prime}
+
+async def render():
+    from playwright.async_api import async_playwright
+    async with async_playwright() as p:
+        b = await p.chromium.launch()
+        ctx = await b.new_context(locale='ja-JP', timezone_id='Asia/Tokyo', user_agent=UA, viewport={'width': 1280, 'height': 1600})
+        os.makedirs('debug', exist_ok=True)
+        for svc, parser in PAGES.items():
+            pg = await ctx.new_page()
+            try:
+                await pg.goto(SV[svc]['url'], timeout=60000, wait_until='domcontentloaded')
+                await pg.wait_for_timeout(7000)
+                if parser is not None:
+                    for _ in range(6):
+                        await pg.mouse.wheel(0, 2500); await pg.wait_for_timeout(1200)
+                if parser is None:   # U-NEXT は見えている分だけ描くので、スクロールしながら拾う
+                    save(svc, await pg.evaluate('async () => {' + UNEXT_JS + '}'))
+                    continue
+                t = await pg.inner_text('body')
+                open(f'debug/{svc}.txt', 'w', encoding='utf-8').write(t[:60000])
+                save(svc, parser(t))
+            except Exception as e:
+                print(f'[{svc}] 失敗: {e}'[:300])
+            await pg.close()
+        await b.close()
+
+if __name__ == '__main__':
+    try: danime()
+    except Exception as e: print('[danime] 失敗:', e)
+    asyncio.run(render())

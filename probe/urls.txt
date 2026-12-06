@@ -1,9 +1,0 @@
-danime_api https://animestore.docomo.ne.jp/animestore/rest/WS000122?rankingType=01&needScene=1&mainSceneSize=6&length=20&mainKeyVisualSize=1&vodTypeList=svod_tvod
-danime https://animestore.docomo.ne.jp/animestore/CR/CR00000014?ranking_type=views&period=daily
-unext https://video.unext.jp/browse/feature/CFETANM0002
-tver https://tver.jp/rankings/episode/anime
-hulu https://www.hulu.jp/Ranking/89492?period=daily
-abema https://abema.tv/video/genre/ranking
-nico https://anime.nicovideo.jp/ranking/view-daily.html
-dmm https://tv.dmm.com/vod/ranking/?category=15
-prime https://www.amazon.co.jp/gp/video/tv
