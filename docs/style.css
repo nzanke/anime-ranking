@@ -205,3 +205,8 @@ main ul{line-height:1.9}
   .g td.g-t .bnw span{position:relative;z-index:1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:#fff;font-weight:700;padding:6px 8px 0;line-height:1.3;text-shadow:0 1px 3px rgba(0,0,0,.6)}
 }
 @media (max-width:520px){.g td.g-t:has(.bnw){display:table-cell}.g td.g-t .bnw{width:100%}}
+/* スマホは作品名を常に2行分の高さにそろえる */
+@media (max-width:520px){
+  .g td.g-t > span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.35;height:2.7em}
+  .g td.g-t .bnw span{height:2.7em}
+}
