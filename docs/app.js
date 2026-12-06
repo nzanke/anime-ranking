@@ -4,7 +4,7 @@ let chart = null;
 const ORDER = ['prime', 'netflix', 'unext', 'tver', 'hulu', 'abema', 'dmm', 'danime', 'nico'];
 const COLORS = ['#1f77b4', '#d62728', '#2ca02c', '#9467bd', '#ff7f0e', '#17becf', '#8c564b', '#e377c2', '#7f7f7f', '#bcbd22'];
 const MAXPT = 30;             // 総合点：1位=30点、30位=1点
-const WEIGHT = { prime: 2, netflix: 2, unext: 2 };   // 視聴者数が段違いのサービスは2倍
+const WEIGHT = { prime: 1.5, netflix: 1.5, unext: 1.5 };   // 視聴者数が段違いのサービスは1.5倍
 const st = { date: null, svcs: null, picks: [], metric: 'total', span: '30' };
 try { Object.assign(st, JSON.parse(localStorage.getItem('ar-state') || '{}')); } catch (e) {}
 const save = () => { try { localStorage.setItem('ar-state', JSON.stringify({ svcs: st.svcs, picks: st.picks, metric: st.metric, span: st.span })); } catch (e) {} };
@@ -89,7 +89,7 @@ function grid() {
     const d = j - i; return d > 0 ? `<small class="ch up">↑${d}</small>` : d < 0 ? `<small class="ch down">↓${-d}</small>` : ''; };
   const medal = i => st.sort || i > 2 ? `${st.sort ? '' : i + 1}` : `<b class="md md${i + 1}">${i + 1}</b>`;
   const body = rows.map(([k, p], i) => `<tr><td class="g-n">${medal(i)}${chg(k, i)}</td><td class="g-t" data-k="${esc(k)}" title="${esc(name(k))}"><span>${esc(name(k))}</span></td>` +
-    cols.map(s => { const r = rankOf(st.date, s, k); return `<td class="g-r">${r ? `<i class="${r <= 3 ? 'r' + r : ''}">${r}</i>` : ''}</td>`; }).join('') + `<td class="g-p"><span>${p}</span><u style="width:${Math.round(p / maxP * 100)}%"></u></td></tr>`).join('');
+    cols.map(s => { const r = rankOf(st.date, s, k); return `<td class="g-r">${r ? `<i class="${r <= 3 ? 'r' + r : ''}">${r}</i>` : ''}</td>`; }).join('') + `<td class="g-p"><span>${Math.round(p)}</span><u style="width:${Math.round(p / maxP * 100)}%"></u></td></tr>`).join('');
   // きょうの動き（表だけでは読み取りにくいこと）
   const pd = prevDate(st.date), prevT = pd && D.lists[pd] ? totalOf(pd) : null;
   const prevRank = k => { if (!prevT) return null; const i = prevT.findIndex(x => x[0] === k); return i < 0 ? null : i + 1; };
@@ -106,7 +106,7 @@ function grid() {
   ].filter(Boolean);
   const kpi = blocks.length ? `<div class="moves">${blocks.join('')}</div>` : '';
   $('#main').innerHTML = dateBar(grid) + kpi + `<div class="gwrap"><table class="g"><thead><tr><th class="g-n">順位</th><th class="g-t">${md(st.date)}付　作品</th>${head}<th class="g-p sv-h ${st.sort ? '' : 'on'}" data-sort="">合計<br>Pt</th></tr></thead><tbody>${body || ''}</tbody></table></div>
-    <p class="note">数字は各サービスでの順位（1〜3位は色付き）。合計Ptは各サービスで1位＝${MAXPT}点〜${MAXPT}位＝1点の合計です（Prime Video・Netflix・U-NEXT は視聴者数が多いため2倍）。列の見出しを押すとそのサービスの順位で並べ替え、作品名を押すと推移を見られます。</p>`;
+    <p class="note">数字は各サービスでの順位（1〜3位は色付き）。合計Ptは各サービスで1位＝${MAXPT}点〜${MAXPT}位＝1点の合計です（Prime Video・Netflix・U-NEXT は視聴者数が多いため1.5倍）。列の見出しを押すとそのサービスの順位で並べ替え、作品名を押すと推移を見られます。</p>`;
   document.querySelectorAll('[data-sort]').forEach(h => h.onclick = () => { st.sort = h.dataset.sort || null; grid(); });
   bindTitles();
 }
@@ -121,10 +121,10 @@ function total() {
   const day = D.lists[st.date] || {};
   const rows = totalOf(st.date).slice(0, 50).map(([k, p], i) => {
     const where = svcs().filter(s => day[s]).map(s => { const r = rankOf(st.date, s, k); return r ? `${D.services[s]} ${r}位` : null; }).filter(Boolean).join('・');
-    return `<li><span class="n">${i + 1}</span><span class="t" data-k="${esc(k)}">${esc(name(k))}<span class="sv">${where}</span></span><span class="pt">${p}点</span></li>`;
+    return `<li><span class="n">${i + 1}</span><span class="t" data-k="${esc(k)}">${esc(name(k))}<span class="sv">${where}</span></span><span class="pt">${Math.round(p)}点</span></li>`;
   }).join('');
   const n = Object.keys(day).length;
-  $('#main').innerHTML = dateBar(total) + `<p class="muted">この日にデータのあるサービス：${n}／${svcs().length}。各サービスで1位＝${MAXPT}点、${MAXPT}位＝1点（Prime Video・Netflix・U-NEXT は2倍）として合計しています（Netflixは10位まで、ABEMAは12位までしか出ないため、そのぶん点が入りにくくなります）。</p>
+  $('#main').innerHTML = dateBar(total) + `<p class="muted">この日にデータのあるサービス：${n}／${svcs().length}。各サービスで1位＝${MAXPT}点、${MAXPT}位＝1点（Prime Video・Netflix・U-NEXT は1.5倍）として合計しています（Netflixは10位まで、ABEMAは12位までしか出ないため、そのぶん点が入りにくくなります）。</p>
     <div class="card"><ol class="rk">${rows || '<li class="muted">データがありません</li>'}</ol></div>`;
   bindTitles();
 }
