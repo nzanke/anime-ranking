@@ -83,13 +83,27 @@ function grid() {
   if (st.sort && cols.includes(st.sort)) rows = rows.filter(([k]) => rankOf(st.date, st.sort, k)).sort((a, b) => rankOf(st.date, st.sort, a[0]) - rankOf(st.date, st.sort, b[0]));
   const head = cols.map(s => `<th class="sv-h ${st.sort === s ? 'on' : ''}" data-sort="${s}" title="${D.services[s]}で並べる">${logo(s)}</th>`).join('');
   const maxP = rows.length ? Math.max(...rows.map(r => r[1])) : 1;
+  const pdate = prevDate(st.date), pT = pdate && D.lists[pdate] ? totalOf(pdate) : null;
+  const chg = (k, i) => { if (st.sort || !pT) return ''; const j = pT.findIndex(x => x[0] === k); if (j < 0) return '<small class="ch new">NEW</small>';
+    const d = j - i; return d > 0 ? `<small class="ch up">↑${d}</small>` : d < 0 ? `<small class="ch down">↓${-d}</small>` : ''; };
   const medal = i => st.sort || i > 2 ? `${st.sort ? '' : i + 1}` : `<b class="md md${i + 1}">${i + 1}</b>`;
-  const body = rows.map(([k, p], i) => `<tr><td class="g-n">${medal(i)}</td><td class="g-t" data-k="${esc(k)}" title="${esc(name(k))}"><span>${esc(name(k))}</span></td>` +
+  const body = rows.map(([k, p], i) => `<tr><td class="g-n">${medal(i)}${chg(k, i)}</td><td class="g-t" data-k="${esc(k)}" title="${esc(name(k))}"><span>${esc(name(k))}</span></td>` +
     cols.map(s => { const r = rankOf(st.date, s, k); return `<td class="g-r">${r ? `<i class="${r <= 3 ? 'r' + r : ''}">${r}</i>` : ''}</td>`; }).join('') + `<td class="g-p"><span>${p}</span><u style="width:${Math.round(p / maxP * 100)}%"></u></td></tr>`).join('');
-  const top = rows[0], nNew = rows.filter(([k]) => { const p = prevDate(st.date); return p && D.lists[p] && !totalOf(p).some(x => x[0] === k); }).length;
-  const kpi = `<div class="kpi"><div><small>総合1位</small><b class="kt" data-k="${top ? esc(top[0]) : ''}">${top ? esc(name(top[0])) : '—'}</b></div>
-    <div><small>ランクイン作品</small><b>${rows.length}<em>作品</em></b></div><div><small>前日から新登場</small><b>${nNew}<em>作品</em></b></div>
-    <div><small>集計サービス</small><b>${cols.length}<em>／${svcs().length}</em></b></div></div>`;
+  // きょうの動き（表だけでは読み取りにくいこと）
+  const pd = prevDate(st.date), prevT = pd && D.lists[pd] ? totalOf(pd) : null;
+  const prevRank = k => { if (!prevT) return null; const i = prevT.findIndex(x => x[0] === k); return i < 0 ? null : i + 1; };
+  const tr = totalOf(st.date);
+  const seenBefore = new Set(); D.dates.filter(d => d < st.date).forEach(d => Object.values(D.lists[d]).forEach(l => l.forEach(k => k && seenBefore.add(k))));
+  const rise = prevT ? tr.map(([k], i) => [k, prevRank(k) == null ? null : prevRank(k) - (i + 1)]).filter(x => x[1] >= 3).sort((a, b) => b[1] - a[1]).slice(0, 3) : [];
+  const fresh = D.dates[0] < st.date ? tr.filter(([k]) => !seenBefore.has(k)).slice(0, 3) : [];
+  const solo = tr.map(([k]) => [k, cols.map(s => [s, rankOf(st.date, s, k)]).filter(x => x[1])]).filter(([, h]) => h.length === 1 && h[0][1] <= 5).slice(0, 4);
+  const pill = (k, sub) => `<span class="mv-i" data-k="${esc(k)}">${esc(name(k))}<em>${sub}</em></span>`;
+  const blocks = [
+    rise.length && `<div class="mv"><b class="mv-h up">急上昇</b>${rise.map(([k, d]) => pill(k, '↑' + d)).join('')}</div>`,
+    fresh.length && `<div class="mv"><b class="mv-h new">初登場</b>${fresh.map(([k]) => pill(k, '総合' + (tr.findIndex(x => x[0] === k) + 1) + '位')).join('')}</div>`,
+    solo.length && `<div class="mv"><b class="mv-h solo">1サービスだけ上位</b>${solo.map(([k, h]) => pill(k, D.services[h[0][0]] + ' ' + h[0][1] + '位')).join('')}</div>`
+  ].filter(Boolean);
+  const kpi = blocks.length ? `<div class="moves">${blocks.join('')}</div>` : '';
   $('#main').innerHTML = dateBar(grid) + kpi + `<div class="gwrap"><table class="g"><thead><tr><th class="g-n">順位</th><th class="g-t">${md(st.date)}付　作品</th>${head}<th class="g-p sv-h ${st.sort ? '' : 'on'}" data-sort="">合計<br>Pt</th></tr></thead><tbody>${body || ''}</tbody></table></div>
     <p class="note">数字は各サービスでの順位（1〜3位は色付き）。合計Ptは各サービスで1位＝${MAXPT}点〜${MAXPT}位＝1点の合計です。列の見出しを押すとそのサービスの順位で並べ替え、作品名を押すと推移を見られます。</p>`;
   document.querySelectorAll('[data-sort]').forEach(h => h.onclick = () => { st.sort = h.dataset.sort || null; grid(); });
