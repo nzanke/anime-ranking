@@ -19,19 +19,25 @@ def covers(works):
     cache = json.load(open(COVERS, encoding='utf-8')) if os.path.exists(COVERS) else {}
     q = 'query($s:String){Page(perPage:5){media(search:$s,type:ANIME,sort:SEARCH_MATCH){title{native romaji}coverImage{medium}}}}'
     asked = 0
+    def ask(name):
+        req = urllib.request.Request('https://graphql.anilist.co', method='POST',
+            data=json.dumps({'query': q, 'variables': {'s': name}}).encode(),
+            headers={'Content-Type': 'application/json', 'Accept': 'application/json',
+                     'User-Agent': 'anime-ranking/1.0 (+https://nzanke.github.io/anime-ranking/)'})
+        return json.load(urllib.request.urlopen(req, timeout=20))['data']['Page']['media']
+    def pick(ms, k):
+        return next((m for m in ms if key(m['title'].get('native') or '') == k), None) \
+            or next((m for m in ms if len(k) >= 6 and key(m['title'].get('native') or '')[:6] == k[:6]), None)
     for k, name in works.items():
         if k in cache or asked >= 80: continue          # 1回あたり80件まで（AniList の回数制限に配慮）
         try:
-            req = urllib.request.Request('https://graphql.anilist.co', method='POST',
-                data=json.dumps({'query': q, 'variables': {'s': name}}).encode(),
-                headers={'Content-Type': 'application/json', 'Accept': 'application/json',
-                         'User-Agent': 'anime-ranking/1.0 (+https://nzanke.github.io/anime-ranking/)'})
-            ms = json.load(urllib.request.urlopen(req, timeout=20))['data']['Page']['media']
+            hit = pick(ask(name), k)
+            short = name.split(' ')[0].split('　')[0]
+            if not hit and short != name:                 # 長い題名は空白の前だけで引き直す
+                time.sleep(0.8); hit = pick(ask(short), key(short))
         except Exception as e:
-            print('AniList に届かない:', str(e)[:80]); break   # 作業環境など外に出られないときはやめる
+            print('AniList に届かない:', str(e)[:80]); break   # 作業環境や回数制限で止まったら、残りは次回
         asked += 1
-        hit = next((m for m in ms if key(m['title'].get('native') or '') == k), None) \
-           or next((m for m in ms if (key(m['title'].get('native') or '')[:6] == k[:6] and len(k) >= 6)), None)
         cache[k] = hit['coverImage']['medium'] if hit else None
         time.sleep(0.8)
     json.dump(cache, open(COVERS, 'w', encoding='utf-8'), ensure_ascii=False, indent=1, sort_keys=True)
