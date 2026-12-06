@@ -67,3 +67,9 @@ table.g{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:
 @media (max-width:520px){.g{font-size:12.5px}.g td.g-t{padding-left:5px}.g td.g-t span{max-width:none}.g td.g-r,.g th.sv-h{width:21px;min-width:21px;padding:4px 1px}.g td.g-n{width:20px;padding:4px 2px}.g td.g-p,.g th.g-p{width:32px;padding:4px 2px}}
 .sv-h img.logo{width:22px;height:22px;border-radius:5px;display:block;margin:0 auto}
 @media (max-width:520px){.sv-h img.logo{width:18px;height:18px;border-radius:4px}}
+/* PCで表が横に引き伸ばされないよう、幅を中身に合わせる */
+.gwrap{width:fit-content;max-width:100%}
+table.g{width:auto}
+.g td.g-t span{max-width:18em}
+@media (min-width:521px){.g td.g-t{min-width:12em}.g td.g-r,.g th.sv-h{width:34px;min-width:34px}}
+@media (max-width:520px){.gwrap{width:auto}table.g{width:100%}}
