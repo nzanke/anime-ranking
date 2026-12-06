@@ -22,10 +22,10 @@ fetch('data.json?' + Date.now()).then(r => r.json()).then(d => {
 }).catch(() => { $('#main').innerHTML = '<p class="empty">データがまだありません。</p>'; });
 
 function route() {
-  const v = (location.hash || '#today').slice(1);
+  const v = (location.hash || '#grid').slice(1);
   document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.dataset.v === v));
   if (chart) { chart.destroy(); chart = null; }
-  ({ today, total, trend, about }[v] || today)();
+  ({ grid, today, total, trend, about }[v] || grid)();
 }
 
 // ある日・あるサービスでの順位（なければ null）
@@ -66,6 +66,23 @@ function today() {
     const s = c.dataset.s; st.svcs = st.svcs.includes(s) ? st.svcs.filter(x => x !== s) : svcs().filter(x => x === s || st.svcs.includes(x));
     save(); today();
   });
+  bindTitles();
+}
+
+// ── 一覧（作品×サービスの表） ──
+const SHORT = { danime: ['dアニメ', '#e4573d'], unext: ['U-NEXT', '#222'], netflix: ['Netflix', '#e50914'], prime: ['Prime', '#1a98ff'],
+  dmm: ['DMM', '#3d6fd9'], abema: ['ABEMA', '#3a3a3a'], hulu: ['Hulu', '#0f9d58'], tver: ['TVer', '#1a6cd8'], nico: ['ニコニコ', '#555'] };
+function grid() {
+  const day = D.lists[st.date] || {};
+  const cols = svcs().filter(s => day[s]);
+  let rows = totalOf(st.date);
+  if (st.sort && cols.includes(st.sort)) rows = rows.filter(([k]) => rankOf(st.date, st.sort, k)).sort((a, b) => rankOf(st.date, st.sort, a[0]) - rankOf(st.date, st.sort, b[0]));
+  const head = cols.map(s => `<th class="sv-h ${st.sort === s ? 'on' : ''}" data-sort="${s}" title="${D.services[s]}で並べる"><span style="--c:${SHORT[s][1]}">${SHORT[s][0]}</span></th>`).join('');
+  const body = rows.map(([k, p], i) => `<tr><td class="g-n">${st.sort ? '' : i + 1}</td><td class="g-t" data-k="${esc(k)}" title="${esc(name(k))}"><span>${esc(name(k))}</span></td>` +
+    cols.map(s => { const r = rankOf(st.date, s, k); return `<td class="g-r${r && r <= 3 ? ' top' : ''}">${r || ''}</td>`; }).join('') + `<td class="g-p">${p}</td></tr>`).join('');
+  $('#main').innerHTML = dateBar(grid) + `<div class="gwrap"><table class="g"><thead><tr><th class="g-n">順位</th><th class="g-t">${md(st.date)}付　作品</th>${head}<th class="g-p sv-h ${st.sort ? '' : 'on'}" data-sort="">合計<br>Pt</th></tr></thead><tbody>${body || ''}</tbody></table></div>
+    <p class="muted">数字は各サービスでの順位（1〜3位は色付き）。合計Ptは各サービスで1位＝${MAXPT}点〜${MAXPT}位＝1点の合計です。列の見出しを押すとそのサービスの順位で並べ替え、作品名を押すと推移を見られます。</p>`;
+  document.querySelectorAll('[data-sort]').forEach(h => h.onclick = () => { st.sort = h.dataset.sort || null; grid(); });
   bindTitles();
 }
 
