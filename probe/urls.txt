@@ -1,6 +1,8 @@
-danime_daily https://animestore.docomo.ne.jp/animestore/CR/CR00003005?content_category=danime&ranking_type=daily
-unext_rank https://video.unext.jp/ranking
-unext_rank_anime https://video.unext.jp/ranking/anime
-dmm_rank https://tv.dmm.com/vod/ranking/?genre=anime
-abema_rank https://abema.tv/video/ranking
-tver_top https://tver.jp/
+prime_tv https://www.amazon.co.jp/gp/video/tv
+unext_feature https://video.unext.jp/browse/feature/CFETANM0002
+tver_rank https://tver.jp/rankings/episode/anime
+hulu_rank https://www.hulu.jp/Ranking/89492?period=daily
+abema_rank https://abema.tv/video/genre/ranking
+danime_rank https://animestore.docomo.ne.jp/animestore/CR/CR00000014?ranking_type=views&period=daily
+nico_anime https://anime.nicovideo.jp/ranking/view-daily.html
+dmm_rank https://tv.dmm.com/vod/ranking/?category=15
