@@ -11,6 +11,7 @@ const save = () => { try { localStorage.setItem('ar-state', JSON.stringify({ svc
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const name = k => D.works[k] || k;
+const sname = k => (D.short || {})[k] || name(k);   // 略称があれば略称
 const svcs = () => ORDER.filter(s => D.services[s]);
 const md = d => { const [, m, dd] = d.split('-'); return `${+m}/${+dd}`; };
 
@@ -91,7 +92,7 @@ function grid() {
   const chg = (k, i) => { if (st.sort || !pT) return ''; const j = pT.findIndex(x => x[0] === k); if (j < 0) return '<small class="ch new">NEW</small>';
     const d = j - i; return d > 0 ? `<small class="ch up">↑${d}</small>` : d < 0 ? `<small class="ch down">↓${-d}</small>` : ''; };
   const medal = i => st.sort || i > 2 ? `${st.sort ? '' : i + 1}` : `<b class="md md${i + 1}">${i + 1}</b>`;
-  const body = rows.map(([k, p], i) => `<tr><td class="g-n">${medal(i)}${chg(k, i)}</td><td class="g-t" data-k="${esc(k)}" title="${esc(name(k))}">${i < 10 && (D.covers || {})[k] ? (D.covers[k].banner ? `<div class="bnw"><img class="cv wide" loading="lazy" alt="" src="${D.covers[k].banner}"><span>${esc(name(k))}</span></div>` : `<span>${esc(name(k))}</span>`) : `<span>${esc(name(k))}</span>`}</td>` +
+  const body = rows.map(([k, p], i) => `<tr><td class="g-n">${medal(i)}${chg(k, i)}</td><td class="g-t" data-k="${esc(k)}" title="${esc(name(k))}">${i < 10 && (D.covers || {})[k] ? (D.covers[k].banner ? `<div class="bnw"><img class="cv wide" loading="lazy" alt="" src="${D.covers[k].banner}"><span>${esc(sname(k))}</span></div>` : `<span>${esc(sname(k))}</span>`) : `<span>${esc(sname(k))}</span>`}</td>` +
     cols.map(s => { const r = rankOf(st.date, s, k); return `<td class="g-r">${r ? `<i class="${r <= 3 ? 'r' + r : ''}">${r}</i>` : ''}</td>`; }).join('') + `<td class="g-p"><span>${Math.round(p)}</span><u style="width:${Math.round(p / maxP * 100)}%"></u></td></tr>`).join('');
   // きょうの動き（表だけでは読み取りにくいこと）
   const pd = prevDate(st.date), prevT = pd && D.lists[pd] ? totalOf(pd) : null;
@@ -100,7 +101,7 @@ function grid() {
   const seenBefore = new Set(); D.dates.filter(d => d < st.date).forEach(d => Object.values(D.lists[d]).forEach(l => l.forEach(k => k && seenBefore.add(k))));
   const rise = prevT ? tr.map(([k], i) => [k, prevRank(k) == null ? null : prevRank(k) - (i + 1)]).filter(x => x[1] >= 3).sort((a, b) => b[1] - a[1]).slice(0, 3) : [];
   const fresh = D.dates[0] < st.date ? tr.filter(([k]) => !seenBefore.has(k)).slice(0, 3) : [];
-  const pill = (k, sub) => `<span class="mv-i" data-k="${esc(k)}">${esc(name(k))}<em>${sub}</em></span>`;
+  const pill = (k, sub) => `<span class="mv-i" data-k="${esc(k)}" title="${esc(name(k))}">${esc(sname(k))}<em>${sub}</em></span>`;
   const blocks = [
     rise.length && `<div class="mv"><b class="mv-h up">急上昇</b>${rise.map(([k, d]) => pill(k, '↑' + d)).join('')}</div>`,
     fresh.length && `<div class="mv"><b class="mv-h new">初登場</b>${fresh.map(([k]) => pill(k, '総合' + (tr.findIndex(x => x[0] === k) + 1) + '位')).join('')}</div>`,
@@ -143,7 +144,7 @@ function trend() {
   const q = $('#q'), sg = $('#sugg');
   q.oninput = () => {
     const v = q.value.trim().toLowerCase(); if (!v) { sg.style.display = 'none'; return; }
-    const hits = Object.keys(D.works).filter(k => name(k).toLowerCase().includes(v) || k.includes(v)).slice(0, 30);
+    const hits = Object.keys(D.works).filter(k => name(k).toLowerCase().includes(v) || sname(k).toLowerCase().includes(v) || k.includes(v)).slice(0, 30);
     sg.innerHTML = hits.map(k => `<div data-k="${esc(k)}">${esc(name(k))}</div>`).join('') || '<div class="muted">見つかりません</div>';
     sg.style.display = 'block';
     sg.querySelectorAll('[data-k]').forEach(e => e.onclick = () => { addPick(e.dataset.k); q.value = ''; sg.style.display = 'none'; draw(); });
