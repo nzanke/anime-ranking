@@ -2,7 +2,8 @@
 import json, os, re, sys, asyncio, datetime, urllib.request
 JST = datetime.timezone(datetime.timedelta(hours=9))
 NOW = datetime.datetime.now(JST)
-DATE = NOW.strftime('%Y-%m-%d')
+# 21時台に取る決まり。実行が遅れて日付をまたいだら（朝6時前）前日の分として記録する
+DATE = (NOW - datetime.timedelta(days=1) if NOW.hour < 6 else NOW).strftime('%Y-%m-%d')
 SV = json.load(open('scripts/services.json', encoding='utf-8'))
 UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
 
