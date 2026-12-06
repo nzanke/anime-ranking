@@ -61,7 +61,22 @@ def parse_prime(t):
 
 UNEXT_JS = open('chrome/extract.js', encoding='utf-8').read().split('unext: async () => {')[1].rsplit('},', 1)[0]
 
-PAGES = {'unext': None, 'hulu': parse_hulu, 'nico': parse_nico, 'tver': parse_tver}  # prime：ログインなしでは「TV番組トップ10（日本）」が出ないので保留
+PRIME_JS = '''() => {
+  const heads = [...document.querySelectorAll('[data-testid="carousel-title"]')].map(e => e.textContent.trim());
+  const h = [...document.querySelectorAll('[data-testid="carousel-title"]')].find(e => /トップ10|TOP10|Top 10/i.test(e.textContent));
+  let items = [];
+  if (h) {
+    let c = h; for (let i = 0; i < 8 && c; i++) { if (c.querySelectorAll('[data-testid="card"]').length >= 5) break; c = c.parentElement; }
+    c.querySelectorAll('[data-testid="card"]').forEach(card => {
+      const a = card.querySelector('a[aria-label]'); const img = card.querySelector('img[alt]');
+      const t = ((a && a.getAttribute('aria-label')) || (img && img.alt) || '').trim();
+      if (t && !items.includes(t)) items.push(t);
+    });
+  }
+  return { heads, items: items.slice(0, 10) };
+}'''
+
+PAGES = {'unext': None, 'prime': 'prime', 'hulu': parse_hulu, 'nico': parse_nico, 'tver': parse_tver}
 
 async def render():
     from playwright.async_api import async_playwright
@@ -77,6 +92,17 @@ async def render():
                 if parser is not None:
                     for _ in range(6):
                         await pg.mouse.wheel(0, 2500); await pg.wait_for_timeout(1200)
+                if parser == 'prime':   # 列が増えなくなるまでスクロールして「トップ10」の列を探す
+                    last = 0
+                    for _ in range(40):
+                        await pg.mouse.wheel(0, 3000); await pg.wait_for_timeout(1500)
+                        h = await pg.evaluate('document.body.scrollHeight')
+                        if h == last: break
+                        last = h
+                    info = await pg.evaluate(PRIME_JS)
+                    open('debug/prime_carousels.txt', 'w', encoding='utf-8').write('\n'.join(info['heads']))
+                    save(svc, info['items'])
+                    continue
                 if parser is None:   # U-NEXT は見えている分だけ描くので、スクロールしながら拾う
                     save(svc, await pg.evaluate('async () => {' + UNEXT_JS + '}'))
                     continue
