@@ -1,0 +1,18 @@
+name: build
+on:
+  push:
+    paths: ['data/daily/**', 'scripts/build.py', 'scripts/aliases.json', 'scripts/anime_extra.json']
+permissions:
+  contents: write
+concurrency: { group: data-write }
+jobs:
+  build:
+    if: github.actor != 'github-actions[bot]' && github.actor != 'github-actions'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/build.py
+      - run: |
+          git config user.name github-actions; git config user.email actions@github.com
+          git add docs/data.json; git commit -m "data.json 更新" || exit 0
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done

@@ -1,0 +1,49 @@
+{
+ "danime": {
+  "name": "dアニメストア",
+  "url": "https://animestore.docomo.ne.jp/animestore/CR/CR00000014?ranking_type=views&period=daily",
+  "via": "github"
+ },
+ "unext": {
+  "name": "U-NEXT",
+  "url": "https://video.unext.jp/browse/feature/CFETANM0002",
+  "via": "github"
+ },
+ "netflix": {
+  "name": "Netflix",
+  "url": "https://www.netflix.com/browse",
+  "via": "chrome",
+  "note": "今日のシリーズTOP10（日本）からアニメだけ"
+ },
+ "prime": {
+  "name": "Prime Video",
+  "url": "https://www.amazon.co.jp/gp/video/tv",
+  "via": "github",
+  "note": "TV番組トップ10（日本）からアニメだけ"
+ },
+ "dmm": {
+  "name": "DMM TV",
+  "url": "https://tv.dmm.com/vod/ranking/?category=15",
+  "via": "chrome"
+ },
+ "abema": {
+  "name": "ABEMA",
+  "url": "https://abema.tv/video/genre/ranking",
+  "via": "chrome"
+ },
+ "hulu": {
+  "name": "Hulu",
+  "url": "https://www.hulu.jp/Ranking/89492?period=daily",
+  "via": "github"
+ },
+ "tver": {
+  "name": "TVer",
+  "url": "https://tver.jp/rankings/episode/anime",
+  "via": "github"
+ },
+ "nico": {
+  "name": "ニコニコ",
+  "url": "https://anime.nicovideo.jp/ranking/view-daily.html",
+  "via": "github"
+ }
+}

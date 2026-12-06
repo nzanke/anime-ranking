@@ -1,0 +1,162 @@
+// アニメ配信デイリーランキング
+let D = null;                 // data.json
+let chart = null;
+const ORDER = ['danime', 'unext', 'netflix', 'prime', 'dmm', 'abema', 'hulu', 'tver', 'nico'];
+const COLORS = ['#1f77b4', '#d62728', '#2ca02c', '#9467bd', '#ff7f0e', '#17becf', '#8c564b', '#e377c2', '#7f7f7f', '#bcbd22'];
+const MAXPT = 30;             // 総合点：1位=30点、30位=1点
+const st = { date: null, svcs: null, picks: [], metric: 'total', span: '30' };
+try { Object.assign(st, JSON.parse(localStorage.getItem('ar-state') || '{}')); } catch (e) {}
+const save = () => { try { localStorage.setItem('ar-state', JSON.stringify({ svcs: st.svcs, picks: st.picks, metric: st.metric, span: st.span })); } catch (e) {} };
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const name = k => D.works[k] || k;
+const svcs = () => ORDER.filter(s => D.services[s]);
+const md = d => { const [, m, dd] = d.split('-'); return `${+m}/${+dd}`; };
+
+fetch('data.json?' + Date.now()).then(r => r.json()).then(d => {
+  D = d;
+  if (!st.svcs) st.svcs = svcs();
+  st.picks = (st.picks || []).filter(k => D.works[k]);
+  st.date = D.dates[D.dates.length - 1];
+  window.addEventListener('hashchange', route); route();
+}).catch(() => { $('#main').innerHTML = '<p class="empty">データがまだありません。</p>'; });
+
+function route() {
+  const v = (location.hash || '#today').slice(1);
+  document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.dataset.v === v));
+  if (chart) { chart.destroy(); chart = null; }
+  ({ today, total, trend, about }[v] || today)();
+}
+
+// ある日・あるサービスでの順位（なければ null）
+function rankOf(date, svc, k) { const l = (D.lists[date] || {})[svc]; if (!l) return null; const i = l.indexOf(k); return i < 0 ? null : i + 1; }
+function prevDate(date) { const i = D.dates.indexOf(date); return i > 0 ? D.dates[i - 1] : null; }
+
+function dateBar(onchange) {
+  const opts = D.dates.slice().reverse().map(d => `<option ${d === st.date ? 'selected' : ''} value="${d}">${d}</option>`).join('');
+  setTimeout(() => {
+    $('#dsel').onchange = e => { st.date = e.target.value; onchange(); };
+    $('#dprev').onclick = () => { const p = prevDate(st.date); if (p) { st.date = p; onchange(); } };
+    $('#dnext').onclick = () => { const i = D.dates.indexOf(st.date); if (i < D.dates.length - 1) { st.date = D.dates[i + 1]; onchange(); } };
+  });
+  return `<div class="bar"><button id="dprev">◀ 前日</button><select id="dsel">${opts}</select><button id="dnext">翌日 ▶</button></div>`;
+}
+function delta(date, svc, k, r) {
+  const p = prevDate(date); if (!p || !(D.lists[p] || {})[svc]) return '<span class="d"></span>';
+  const pr = rankOf(p, svc, k);
+  if (pr == null) return '<span class="d new">NEW</span>';
+  if (pr === r) return '<span class="d">→</span>';
+  return pr > r ? `<span class="d up">↑${pr - r}</span>` : `<span class="d down">↓${r - pr}</span>`;
+}
+function bindTitles() { document.querySelectorAll('[data-k]').forEach(e => e.onclick = () => { addPick(e.dataset.k); location.hash = '#trend'; }); }
+
+// ── サービス別 ──
+function today() {
+  const day = D.lists[st.date] || {};
+  const chips = svcs().map(s => `<span class="chip ${st.svcs.includes(s) ? 'on' : ''}" data-s="${s}">${D.services[s]}</span>`).join('');
+  const cards = st.svcs.filter(s => svcs().includes(s)).map(s => {
+    const l = day[s];
+    const body = l ? l.map((k, i) => `<li><span class="n">${i + 1}</span><span class="t" data-k="${esc(k)}">${esc(name(k))}</span>${delta(st.date, s, k, i + 1)}</li>`).join('')
+      : '<li><span class="t muted">この日のデータはありません</span></li>';
+    return `<div class="card"><h3>${D.services[s]}<small>${l ? l.length + '作品' : ''}</small></h3><ol class="rk">${body}</ol></div>`;
+  }).join('');
+  $('#main').innerHTML = dateBar(today) + `<div class="chips">${chips}</div><div class="grid">${cards}</div>
+    <p class="muted">作品名を押すと、その作品の順位の推移を見られます。矢印は前日との比較です。</p>`;
+  document.querySelectorAll('.chip').forEach(c => c.onclick = () => {
+    const s = c.dataset.s; st.svcs = st.svcs.includes(s) ? st.svcs.filter(x => x !== s) : svcs().filter(x => x === s || st.svcs.includes(x));
+    save(); today();
+  });
+  bindTitles();
+}
+
+// ── 総合順位 ──
+function totalOf(date) {
+  const day = D.lists[date] || {}, pts = {};
+  for (const s in day) day[s].forEach((k, i) => { if (i < MAXPT) pts[k] = (pts[k] || 0) + (MAXPT - i); });
+  return Object.entries(pts).sort((a, b) => b[1] - a[1]);
+}
+function total() {
+  const day = D.lists[st.date] || {};
+  const rows = totalOf(st.date).slice(0, 50).map(([k, p], i) => {
+    const where = svcs().filter(s => day[s]).map(s => { const r = rankOf(st.date, s, k); return r ? `${D.services[s]} ${r}位` : null; }).filter(Boolean).join('・');
+    return `<li><span class="n">${i + 1}</span><span class="t" data-k="${esc(k)}">${esc(name(k))}<span class="sv">${where}</span></span><span class="pt">${p}点</span></li>`;
+  }).join('');
+  const n = Object.keys(day).length;
+  $('#main').innerHTML = dateBar(total) + `<p class="muted">この日にデータのあるサービス：${n}／${svcs().length}。各サービスで1位＝${MAXPT}点、${MAXPT}位＝1点として合計しています（Netflixは10位まで、ABEMAは12位までしか出ないため、そのぶん点が入りにくくなります）。</p>
+    <div class="card"><ol class="rk">${rows || '<li class="muted">データがありません</li>'}</ol></div>`;
+  bindTitles();
+}
+function totalRank(date, k) { const t = totalOf(date); const i = t.findIndex(x => x[0] === k); return i < 0 ? null : i + 1; }
+
+// ── 推移・比較 ──
+function addPick(k) { if (!st.picks.includes(k)) st.picks.push(k); if (st.picks.length > 10) st.picks.shift(); save(); }
+function trend() {
+  const mopts = [['total', '総合順位'], ['all', '全サービス（1作品ずつ）'], ...svcs().map(s => [s, D.services[s]])]
+    .map(([v, t]) => `<option value="${v}" ${st.metric === v ? 'selected' : ''}>${t}</option>`).join('');
+  const sopts = [['7', '7日'], ['30', '30日'], ['90', '90日'], ['all', '全期間']].map(([v, t]) => `<option value="${v}" ${st.span === v ? 'selected' : ''}>${t}</option>`).join('');
+  $('#main').innerHTML = `<div class="bar"><div class="search"><input id="q" placeholder="作品名で探して追加（複数可）" autocomplete="off"><div class="sugg" id="sugg"></div></div>
+    <select id="metric">${mopts}</select><select id="span">${sopts}</select></div>
+    <div class="sel" id="sel"></div><div class="chart"><canvas id="cv"></canvas></div><div class="latest" id="latest"></div>`;
+  const q = $('#q'), sg = $('#sugg');
+  q.oninput = () => {
+    const v = q.value.trim().toLowerCase(); if (!v) { sg.style.display = 'none'; return; }
+    const hits = Object.keys(D.works).filter(k => name(k).toLowerCase().includes(v) || k.includes(v)).slice(0, 30);
+    sg.innerHTML = hits.map(k => `<div data-k="${esc(k)}">${esc(name(k))}</div>`).join('') || '<div class="muted">見つかりません</div>';
+    sg.style.display = 'block';
+    sg.querySelectorAll('[data-k]').forEach(e => e.onclick = () => { addPick(e.dataset.k); q.value = ''; sg.style.display = 'none'; draw(); });
+  };
+  $('#metric').onchange = e => { st.metric = e.target.value; save(); draw(); };
+  $('#span').onchange = e => { st.span = e.target.value; save(); draw(); };
+  if (!st.picks.length) totalOf(D.dates[D.dates.length - 1]).slice(0, 3).forEach(([k]) => addPick(k));
+  draw();
+}
+function draw() {
+  const allMode = st.metric === 'all';
+  if (allMode && st.picks.length > 1) st.picks = st.picks.slice(-1);
+  $('#sel').innerHTML = st.picks.map((k, i) => `<span><b style="background:${allMode ? 'var(--muted)' : COLORS[i % 10]}"></b>${esc(name(k))}<i data-x="${esc(k)}">×</i></span>`).join('')
+    || '<span class="muted" style="border:0">作品を追加してください</span>';
+  document.querySelectorAll('[data-x]').forEach(e => e.onclick = () => { st.picks = st.picks.filter(k => k !== e.dataset.x); save(); draw(); });
+  const dates = st.span === 'all' ? D.dates : D.dates.slice(-(+st.span));
+  let sets;
+  if (allMode) {
+    const k = st.picks[0];
+    sets = k ? [{ label: '総合', data: dates.map(d => totalRank(d, k)) }, ...svcs().map(s => ({ label: D.services[s], data: dates.map(d => rankOf(d, s, k)) }))] : [];
+    sets = sets.filter(s => s.data.some(v => v != null));
+  } else {
+    sets = st.picks.map(k => ({ label: name(k), data: dates.map(d => st.metric === 'total' ? totalRank(d, k) : rankOf(d, st.metric, k)) }));
+  }
+  sets.forEach((s, i) => Object.assign(s, { borderColor: COLORS[i % 10], backgroundColor: COLORS[i % 10], spanGaps: false, tension: 0, pointRadius: dates.length > 60 ? 0 : 3, borderWidth: 2 }));
+  const fg = getComputedStyle(document.body).color;
+  if (chart) chart.destroy();
+  chart = new Chart($('#cv'), {
+    type: 'line', data: { labels: dates.map(md), datasets: sets },
+    options: {
+      maintainAspectRatio: false, animation: false, interaction: { mode: 'index', intersect: false },
+      scales: { y: { reverse: true, min: 1, suggestedMax: 30, ticks: { stepSize: 5, color: fg, callback: v => v + '位' }, grid: { color: 'rgba(128,128,128,.15)' } },
+                x: { ticks: { color: fg, maxRotation: 0, autoSkipPadding: 10 }, grid: { display: false } } },
+      plugins: { legend: { labels: { color: fg, boxWidth: 12, font: { family: 'BIZ UDPGothic' } }, position: 'bottom' },
+                 tooltip: { callbacks: { label: c => `${c.dataset.label}：${c.parsed.y}位` } } }
+    }
+  });
+  // 最新日の各サービスでの順位（作品ごとに一覧）
+  const last = D.dates[D.dates.length - 1];
+  $('#latest').innerHTML = `<p class="muted">${last} の順位（ランキング外のサービスは省略）</p>` + st.picks.map(k => {
+    const t = totalRank(last, k);
+    const items = svcs().map(s => { const r = rankOf(last, s, k); return r ? `<li>${D.services[s]} ${r}位</li>` : ''; }).join('');
+    return `<h3>${esc(name(k))}${t ? `（総合 ${t}位）` : ''}</h3><ul>${items || '<li class="muted">ランキング外</li>'}</ul>`;
+  }).join('');
+}
+
+// ── このサイトについて ──
+function about() {
+  const src = { danime: 'https://animestore.docomo.ne.jp/animestore/CR/CR00000014?ranking_type=views&period=daily', unext: 'https://video.unext.jp/browse/feature/CFETANM0002',
+    netflix: 'https://www.netflix.com/browse', prime: 'https://www.amazon.co.jp/gp/video/tv', dmm: 'https://tv.dmm.com/vod/ranking/?category=15', abema: 'https://abema.tv/video/genre/ranking',
+    hulu: 'https://www.hulu.jp/Ranking/89492?period=daily', tver: 'https://tver.jp/rankings/episode/anime', nico: 'https://anime.nicovideo.jp/ranking/view-daily.html' };
+  $('#main').innerHTML = `<h2>取得元</h2><ul>${svcs().map(s => `<li><a href="${src[s]}" target="_blank" rel="noopener">${D.services[s]}</a></li>`).join('')}</ul>
+  <h2>決まりごと</h2><ul class="muted">
+  <li>毎日1回取得し、取得した日（日本時間）の日付で記録しています。</li>
+  <li>同じ作品の別シーズン・別表記（「第3期」「Season 2」「【規制解除版】」など）は1つの作品にまとめ、そのサービスで一番上の順位を残しています。</li>
+  <li>Netflix と Prime Video はアニメ以外も含むランキングなので、ほかのアニメ配信ランキングに一度でも出た作品だけを残しています。</li>
+  <li>TVer は話数ごとのランキングなので、作品ごとに最初に出た順位を使っています。</li>
+  <li>記録：${D.dates[0]} 〜 ${D.dates[D.dates.length - 1]}（${D.dates.length}日分・${Object.keys(D.works).length}作品）</li></ul>`;
+}
