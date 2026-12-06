@@ -34,7 +34,7 @@
  "dmm": {
   "name": "DMM TV",
   "url": "https://tv.dmm.com/vod/ranking/?category=15",
-  "via": "extension"
+  "via": "github"
  },
  "danime": {
   "name": "dアニメストア",

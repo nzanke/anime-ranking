@@ -1,6 +1,6 @@
 importScripts('extractors.js');
 const REPO = 'nzanke/anime-ranking';
-const ORDER = ['netflix', 'abema', 'dmm', 'prime'];
+const ORDER = ['netflix', 'abema', 'prime'];   // DMM TV は GitHub 側で取る
 const TIMES = [[21, 10], [21, 40], [22, 10], [22, 40]];   // 21:10 本番、以降は取れなかった分のやり直し
 
 function jstNow() { return new Date(Date.now() + 9 * 3600e3); }   // UTCの値として読むと日本時間

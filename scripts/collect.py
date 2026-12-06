@@ -38,6 +38,22 @@ def danime():
     d = json.load(urllib.request.urlopen(req, timeout=30))
     save('danime', [w['workInfo']['workTitle'] for w in d['data']['workList']])
 
+def dmm():
+    # ページは海外から締め出されるが、ページが使うデータ窓口（GraphQL）には届く。アニメはカテゴリ15
+    q = {'operationName': 'FetchVideoRankings',
+         'variables': {'device': 'BROWSER', 'rankingType': 'VIEW_COUNT', 'term': 'DAILY', 'category': '15', 'first': 30},
+         'query': 'query FetchVideoRankings($device: Device!, $term: VideoRankingTerm!, $rankingType: VideoRankingType, $category: ID, $first: Int) '
+                  '{ videoRankings(device: $device, term: $term, rankingType: $rankingType, category: $category, first: $first) '
+                  '{ edges { node { rank video { titleName seasonName } } } } }'}
+    req = urllib.request.Request('https://api.tv.dmm.com/graphql', data=json.dumps(q).encode(), method='POST',
+                                 headers={'User-Agent': UA, 'Content-Type': 'application/json', 'Origin': 'https://tv.dmm.com'})
+    d = json.load(urllib.request.urlopen(req, timeout=30))
+    edges = sorted(d['data']['videoRankings']['edges'], key=lambda e: e['node']['rank'])
+    def title(v):
+        t, sn = v['titleName'], (v.get('seasonName') or '')
+        return t if not sn or sn == t else f'{t} {sn}'
+    save('dmm', [title(e['node']['video']) for e in edges])
+
 def parse_hulu(t):
     ls = lines(t)
     if '今月の人気順' in ls: ls = ls[ls.index('今月の人気順') + 1:]
@@ -119,6 +135,7 @@ async def render():
         await b.close()
 
 if __name__ == '__main__':
-    try: danime()
-    except Exception as e: print('[danime] 失敗:', e)
+    for f in (danime, dmm):
+        try: f()
+        except Exception as e: print(f'[{f.__name__}] 失敗:', e)
     asyncio.run(render())
