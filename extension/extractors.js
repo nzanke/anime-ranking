@@ -44,7 +44,7 @@ const SERVICES = {
     fn: async () => {
       const sleep = ms => new Promise(r => setTimeout(r, ms));
       await sleep(4000);
-      const find = () => [...document.querySelectorAll('[data-testid="carousel-title"], h2, h3')].find(e => /トップ10/.test(e.textContent) && /日本/.test(e.textContent));
+      const find = () => [...document.querySelectorAll('[data-testid="carousel-title"], h2, h3, span, div')].find(e => e.childElementCount <= 2 && /トップ\s*10|TOP\s*10/i.test(e.textContent) && /日本/.test(e.textContent) && e.textContent.length < 40);
       let h = find(), last = 0;
       for (let i = 0; i < 40 && !h; i++) {           // 「TV番組トップ10（日本）」の列が読み込まれるまで下へ
         window.scrollBy(0, 2500); await sleep(1200);
