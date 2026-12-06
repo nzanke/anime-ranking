@@ -63,16 +63,30 @@ const SERVICES = {
         const imgs = [...document.querySelectorAll('img[alt]')].map(i => i.alt).filter(a => /トップ|TOP|Top/.test(a));
         return { error: `列が見つからない\nURL：${location.href}\nログイン：${/サインイン|ログイン/.test(document.body.innerText.slice(0, 3000)) ? 'していない可能性' : 'している様子'}\n列名(${heads.length})：${heads.join(' / ')}\n「トップ」を含む文字：${[...new Set(tops)].slice(0, 15).join(' / ')}\n画像：${imgs.slice(0, 5).join(' / ')}` };
       }
-      h.scrollIntoView(); await sleep(2000);
-      let c = h; for (let i = 0; i < 8 && c; i++) { if (c.querySelectorAll('a[aria-label], img[alt]').length >= 5) break; c = c.parentElement; }
-      const out = [];
-      c.querySelectorAll('[data-testid="card"], li, article').forEach(card => {
-        const a = card.querySelector('a[aria-label]'), img = card.querySelector('img[alt]');
-        const t = ((a && a.getAttribute('aria-label')) || (img && img.alt) || '').trim();
-        if (t && !out.includes(t)) out.push(t);
-      });
-      if (!out.length) c.querySelectorAll('a[aria-label]').forEach(a => { const t = a.getAttribute('aria-label').trim(); if (t && !out.includes(t)) out.push(t); });
-      return out.length ? { items: out.slice(0, 10), head: h.textContent.trim() } : { error: 'トップ10の列は見つかったが作品名が読めない' };
+      h.scrollIntoView({ block: 'center' }); await sleep(2500);
+      const links = el => [...el.querySelectorAll('a[href*="/detail/"]')];
+      let c = h; for (let i = 0; i < 10 && c; i++) { if (new Set(links(c).map(a => a.getAttribute('href').split('?')[0].split('/ref=')[0])).size >= 5) break; c = c.parentElement; }
+      if (!c) return { error: 'トップ10の列の作品リンクが見つからない' };
+      const nameOf = a => {
+        const card = a.closest('[data-testid="card"], li, article') || a;
+        const cands = [a.getAttribute('aria-label'), a.getAttribute('title'),
+          (card.querySelector('[data-card-title]') || {}).dataset?.cardTitle,
+          ...[...card.querySelectorAll('img[alt]')].map(i => i.alt),
+          ...[...card.querySelectorAll('[aria-label]')].map(e => e.getAttribute('aria-label')),
+          ...(card.innerText || '').split('\n')];
+        return (cands.map(t => (t || '').trim()).find(t => t && !/^\d+$/.test(t) && !/^(再生|詳細|ウォッチリスト|プライム|見放題|新エピソード|トップ10)/.test(t)) || '');
+      };
+      const out = [], seen = new Set();
+      for (const a of links(c)) {
+        const key = a.getAttribute('href').split('?')[0].split('/ref=')[0];
+        if (seen.has(key)) continue; seen.add(key);
+        const t = nameOf(a); if (t && !out.includes(t)) out.push(t);
+      }
+      if (!out.length) {
+        const sample = links(c).slice(0, 2).map(a => (a.closest('[data-testid="card"], li, article') || a).outerHTML.replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/\s(class|style|srcset|src)="[^"]*"/g, '').slice(0, 700));
+        return { error: 'トップ10の列は見つかったが作品名が読めない\n' + sample.join('\n---\n') };
+      }
+      return { items: out.slice(0, 10), head: h.textContent.trim() };
     }
   }
 };
