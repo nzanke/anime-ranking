@@ -1,0 +1,9 @@
+== POST https://api.tv.dmm.com/graphql
+{"data":{"__typename":"Query"}}
+HTTP 200
+== POST https://api.tv.dmm.com/
+404 page not found
+
+HTTP 404
+== GET page
+HTTP 200 https://tv.dmm.com/vod/ranking/?category=15
