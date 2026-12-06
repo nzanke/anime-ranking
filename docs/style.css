@@ -190,3 +190,7 @@ main ul{line-height:1.9}
 /* 主人公の顔：上寄りで切り抜いた角丸の正方形 */
 .g td.g-t img.cv.face{width:52px;height:52px;border-radius:12px;object-position:50% 18%}
 @media (max-width:520px){.g td.g-t img.cv.face{width:42px;height:42px;border-radius:10px}}
+
+/* 横長のバナー画像 */
+.g td.g-t img.cv.wide{width:110px;height:46px;border-radius:6px;object-fit:cover;object-position:50% 35%}
+@media (max-width:520px){.g td.g-t img.cv.wide{width:64px;height:36px;border-radius:5px}}
