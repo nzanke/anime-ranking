@@ -186,3 +186,7 @@ main ul{line-height:1.9}
 /* 表紙を見分けられる大きさに（上位10行だけ行が少し高くなる） */
 .g td.g-t img.cv{width:44px;height:62px;margin:0;border-radius:5px}
 @media (max-width:520px){.g td.g-t img.cv{width:36px;height:50px;border-radius:4px}.g td.g-t:has(img.cv){gap:6px}}
+
+/* 主人公の顔：上寄りで切り抜いた角丸の正方形 */
+.g td.g-t img.cv.face{width:52px;height:52px;border-radius:12px;object-position:50% 18%}
+@media (max-width:520px){.g td.g-t img.cv.face{width:42px;height:42px;border-radius:10px}}
