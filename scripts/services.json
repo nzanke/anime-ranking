@@ -39,11 +39,5 @@
   "name": "ニコニコ",
   "url": "https://anime.nicovideo.jp/ranking/view-daily.html",
   "via": "github"
- },
- "prime": {
-  "name": "Prime Video",
-  "url": "https://www.amazon.co.jp/gp/video/tv",
-  "via": "github",
-  "note": "TV番組トップ10（日本）からアニメだけ"
  }
 }
