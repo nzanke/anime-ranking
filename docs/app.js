@@ -4,6 +4,7 @@ let chart = null;
 const ORDER = ['prime', 'netflix', 'unext', 'tver', 'hulu', 'abema', 'dmm', 'danime', 'nico'];
 const COLORS = ['#1f77b4', '#d62728', '#2ca02c', '#9467bd', '#ff7f0e', '#17becf', '#8c564b', '#e377c2', '#7f7f7f', '#bcbd22'];
 const MAXPT = 30;             // 総合点：1位=30点、30位=1点
+const WEIGHT = { prime: 2, netflix: 2, unext: 2 };   // 視聴者数が段違いのサービスは2倍
 const st = { date: null, svcs: null, picks: [], metric: 'total', span: '30' };
 try { Object.assign(st, JSON.parse(localStorage.getItem('ar-state') || '{}')); } catch (e) {}
 const save = () => { try { localStorage.setItem('ar-state', JSON.stringify({ svcs: st.svcs, picks: st.picks, metric: st.metric, span: st.span })); } catch (e) {} };
@@ -105,7 +106,7 @@ function grid() {
   ].filter(Boolean);
   const kpi = blocks.length ? `<div class="moves">${blocks.join('')}</div>` : '';
   $('#main').innerHTML = dateBar(grid) + kpi + `<div class="gwrap"><table class="g"><thead><tr><th class="g-n">順位</th><th class="g-t">${md(st.date)}付　作品</th>${head}<th class="g-p sv-h ${st.sort ? '' : 'on'}" data-sort="">合計<br>Pt</th></tr></thead><tbody>${body || ''}</tbody></table></div>
-    <p class="note">数字は各サービスでの順位（1〜3位は色付き）。合計Ptは各サービスで1位＝${MAXPT}点〜${MAXPT}位＝1点の合計です。列の見出しを押すとそのサービスの順位で並べ替え、作品名を押すと推移を見られます。</p>`;
+    <p class="note">数字は各サービスでの順位（1〜3位は色付き）。合計Ptは各サービスで1位＝${MAXPT}点〜${MAXPT}位＝1点の合計です（Prime Video・Netflix・U-NEXT は視聴者数が多いため2倍）。列の見出しを押すとそのサービスの順位で並べ替え、作品名を押すと推移を見られます。</p>`;
   document.querySelectorAll('[data-sort]').forEach(h => h.onclick = () => { st.sort = h.dataset.sort || null; grid(); });
   bindTitles();
 }
@@ -113,7 +114,7 @@ function grid() {
 // ── 総合順位 ──
 function totalOf(date) {
   const day = D.lists[date] || {}, pts = {};
-  for (const s in day) day[s].forEach((k, i) => { if (k != null && i < MAXPT) pts[k] = (pts[k] || 0) + (MAXPT - i); });
+  for (const s in day) day[s].forEach((k, i) => { if (k != null && i < MAXPT) pts[k] = (pts[k] || 0) + (MAXPT - i) * (WEIGHT[s] || 1); });
   return Object.entries(pts).sort((a, b) => b[1] - a[1]);
 }
 function total() {
@@ -123,7 +124,7 @@ function total() {
     return `<li><span class="n">${i + 1}</span><span class="t" data-k="${esc(k)}">${esc(name(k))}<span class="sv">${where}</span></span><span class="pt">${p}点</span></li>`;
   }).join('');
   const n = Object.keys(day).length;
-  $('#main').innerHTML = dateBar(total) + `<p class="muted">この日にデータのあるサービス：${n}／${svcs().length}。各サービスで1位＝${MAXPT}点、${MAXPT}位＝1点として合計しています（Netflixは10位まで、ABEMAは12位までしか出ないため、そのぶん点が入りにくくなります）。</p>
+  $('#main').innerHTML = dateBar(total) + `<p class="muted">この日にデータのあるサービス：${n}／${svcs().length}。各サービスで1位＝${MAXPT}点、${MAXPT}位＝1点（Prime Video・Netflix・U-NEXT は2倍）として合計しています（Netflixは10位まで、ABEMAは12位までしか出ないため、そのぶん点が入りにくくなります）。</p>
     <div class="card"><ol class="rk">${rows || '<li class="muted">データがありません</li>'}</ol></div>`;
   bindTitles();
 }
