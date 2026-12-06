@@ -1,0 +1,66 @@
+// 各サービスのページで実行する読み取り関数（ページの中で動くので、外の変数は使わない）。戻り値は作品名の配列（順位順）。
+const SERVICES = {
+  netflix: {
+    url: 'https://www.netflix.com/browse',
+    fn: async (profile) => {
+      const sleep = ms => new Promise(r => setTimeout(r, ms));
+      const clean = s => (s || '').replace(/[​-‍﻿]/g, '').trim();
+      await sleep(4000);
+      const pick = [...document.querySelectorAll('a,button,[role=link]')].find(e => clean(e.innerText) === profile);
+      if (pick) { pick.click(); await sleep(7000); }
+      for (let i = 0; i < 8; i++) { window.scrollBy(0, 1500); await sleep(800); }
+      const h = [...document.querySelectorAll('h2')].find(h => /シリーズTOP10/.test(clean(h.innerText)));
+      if (!h) return { error: '「今日のシリーズTOP10」が見つからない（ログインやプロフィールを確認）' };
+      let s = h; for (let i = 0; i < 6 && s; i++) { if (s.querySelectorAll('a[aria-label]').length >= 5) break; s = s.parentElement; }
+      const out = []; s.querySelectorAll('a[aria-label]').forEach(a => { const t = clean(a.getAttribute('aria-label')); if (t && !out.includes(t)) out.push(t); });
+      return { items: out.slice(0, 10) };
+    }
+  },
+  abema: {
+    url: 'https://abema.tv/video/genre/ranking',
+    fn: async () => {
+      await new Promise(r => setTimeout(r, 5000));
+      const h = [...document.querySelectorAll('body *')].find(e => e.childElementCount === 0 && (e.textContent || '').trim() === 'アニメランキング');
+      if (!h) return { error: '「アニメランキング」が見つからない' };
+      let s = h; for (let i = 0; i < 8 && s; i++) { if (s.querySelectorAll('a[href*="/video/title/"]').length >= 5) break; s = s.parentElement; }
+      return { items: [...s.querySelectorAll('a[href*="/video/title/"]')].map(a => (a.querySelector('img') || {}).alt || a.getAttribute('aria-label') || '').filter(Boolean) };
+    }
+  },
+  dmm: {
+    url: 'https://tv.dmm.com/vod/ranking/?category=15',
+    fn: async () => {
+      const sleep = ms => new Promise(r => setTimeout(r, ms));
+      await sleep(4000); window.scrollTo(0, 0); await sleep(1000);
+      const m = {};
+      const grab = () => { const ls = document.body.innerText.split('\n').map(s => s.trim()).filter(Boolean);
+        for (let i = 0; i < ls.length - 1; i++) if (/^\d{1,2}$/.test(ls[i]) && !/^\d+$/.test(ls[i + 1]) && !m[ls[i]]) m[ls[i]] = ls[i + 1]; };
+      for (let i = 0; i < 20; i++) { grab(); window.scrollBy(0, 500); await sleep(600); }
+      const out = []; for (let n = 1; n <= 30 && m[n]; n++) out.push(m[n]);
+      return out.length ? { items: out } : { error: '順位が読めない' };
+    }
+  },
+  prime: {
+    url: 'https://www.amazon.co.jp/gp/video/tv',
+    fn: async () => {
+      const sleep = ms => new Promise(r => setTimeout(r, ms));
+      await sleep(4000);
+      const find = () => [...document.querySelectorAll('[data-testid="carousel-title"], h2, h3')].find(e => /トップ10/.test(e.textContent) && /日本/.test(e.textContent));
+      let h = find(), last = 0;
+      for (let i = 0; i < 40 && !h; i++) {           // 「TV番組トップ10（日本）」の列が読み込まれるまで下へ
+        window.scrollBy(0, 2500); await sleep(1200);
+        h = find(); if (document.body.scrollHeight === last) break; last = document.body.scrollHeight;
+      }
+      if (!h) return { error: '「TV番組トップ10（日本）」の列が見つからない（ログインを確認）' };
+      h.scrollIntoView(); await sleep(2000);
+      let c = h; for (let i = 0; i < 8 && c; i++) { if (c.querySelectorAll('a[aria-label], img[alt]').length >= 5) break; c = c.parentElement; }
+      const out = [];
+      c.querySelectorAll('[data-testid="card"], li, article').forEach(card => {
+        const a = card.querySelector('a[aria-label]'), img = card.querySelector('img[alt]');
+        const t = ((a && a.getAttribute('aria-label')) || (img && img.alt) || '').trim();
+        if (t && !out.includes(t)) out.push(t);
+      });
+      if (!out.length) c.querySelectorAll('a[aria-label]').forEach(a => { const t = a.getAttribute('aria-label').trim(); if (t && !out.includes(t)) out.push(t); });
+      return out.length ? { items: out.slice(0, 10), head: h.textContent.trim() } : { error: 'トップ10の列は見つかったが作品名が読めない' };
+    }
+  }
+};
