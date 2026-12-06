@@ -100,12 +100,10 @@ function grid() {
   const seenBefore = new Set(); D.dates.filter(d => d < st.date).forEach(d => Object.values(D.lists[d]).forEach(l => l.forEach(k => k && seenBefore.add(k))));
   const rise = prevT ? tr.map(([k], i) => [k, prevRank(k) == null ? null : prevRank(k) - (i + 1)]).filter(x => x[1] >= 3).sort((a, b) => b[1] - a[1]).slice(0, 3) : [];
   const fresh = D.dates[0] < st.date ? tr.filter(([k]) => !seenBefore.has(k)).slice(0, 3) : [];
-  const solo = tr.map(([k]) => [k, cols.map(s => [s, rankOf(st.date, s, k)]).filter(x => x[1])]).filter(([, h]) => h.length === 1 && h[0][1] <= 5).slice(0, 4);
   const pill = (k, sub) => `<span class="mv-i" data-k="${esc(k)}">${esc(name(k))}<em>${sub}</em></span>`;
   const blocks = [
     rise.length && `<div class="mv"><b class="mv-h up">急上昇</b>${rise.map(([k, d]) => pill(k, '↑' + d)).join('')}</div>`,
     fresh.length && `<div class="mv"><b class="mv-h new">初登場</b>${fresh.map(([k]) => pill(k, '総合' + (tr.findIndex(x => x[0] === k) + 1) + '位')).join('')}</div>`,
-    solo.length && `<div class="mv"><b class="mv-h solo">1サービスだけ上位</b>${solo.map(([k, h]) => pill(k, D.services[h[0][0]] + ' ' + h[0][1] + '位')).join('')}</div>`
   ].filter(Boolean);
   const kpi = blocks.length ? `<div class="moves">${blocks.join('')}</div>` : '';
   $('#main').innerHTML = dateBar(grid) + kpi + `<div class="gwrap"><table class="g"><thead><tr><th class="g-n">順位</th><th class="g-t">${md(st.date)}付　作品</th>${head}<th class="g-p sv-h ${st.sort ? '' : 'on'}" data-sort="">合計<br>Pt</th></tr></thead><tbody>${body || ''}</tbody></table></div>
