@@ -12,6 +12,8 @@ def save(svc, titles, extra=None):
     if not titles:
         print(f'[{svc}] 0件（保存しない）'); return
     d = f'data/daily/{DATE}'; os.makedirs(d, exist_ok=True)
+    if NOW.hour < 6 and os.path.exists(f'{d}/{svc}.json'):   # 0時を過ぎた回は、前の回（24時前）の記録を残す
+        print(f'[{svc}] 0時を過ぎた回なので、24時前の記録を残して上書きしない'); return
     rec = {'service': svc, 'date': DATE, 'fetched_at': NOW.isoformat(timespec='minutes'), 'via': 'github',
            'items': [{'rank': i + 1, 'title': t} for i, t in enumerate(titles)]}
     if extra: rec.update(extra)
