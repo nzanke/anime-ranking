@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "アニメ配信ランキング取得",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Netflix・ABEMA・DMM TV・Prime Video のアニメランキングを毎日21時台に読み取り、GitHub（nzanke/anime-ranking）に保存します。",
   "permissions": ["alarms", "storage", "scripting", "tabs"],
   "host_permissions": [
