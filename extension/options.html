@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><title>アニメ配信ランキング取得</title>
+<style>
+body{font-family:"BIZ UDGothic","BIZ UDPGothic","Hiragino Sans","Yu Gothic",sans-serif;max-width:680px;margin:32px auto;padding:0 20px;color:#16181d;line-height:1.7;background:#f5f6f9}
+h1{font-size:20px;margin:0 0 4px}p.s{color:#5b6170;font-size:13px;margin:0 0 20px}
+.card{background:#fff;border-radius:14px;padding:16px 18px;margin:0 0 16px;box-shadow:0 1px 2px rgba(20,33,61,.06),0 4px 16px rgba(20,33,61,.06)}
+label{display:block;font-size:13px;font-weight:700;margin:10px 0 4px}
+input{width:100%;font:inherit;padding:8px 10px;border:1px solid #d9dce5;border-radius:8px;box-sizing:border-box}
+button{font:inherit;padding:8px 16px;border-radius:999px;border:0;background:#2f6fed;color:#fff;cursor:pointer;margin:12px 8px 0 0}
+button.sub{background:#e8f0ff;color:#2f6fed}
+pre{white-space:pre-wrap;font-size:12.5px;background:#f1f2f6;border-radius:8px;padding:10px;margin:8px 0 0}
+small{color:#8a90a0}
+</style></head><body>
+<h1>アニメ配信ランキング取得</h1>
+<p class="s">毎日21:10に Netflix・ABEMA・DMM TV・Prime Video のアニメランキングを読み取り、GitHub の nzanke/anime-ranking に保存します（取れなかった分は 21:40・22:10・22:40 にやり直し）。Chrome が開いている必要があります。</p>
+<div class="card">
+  <label>GitHub の鍵（Fine-grained personal access token）</label>
+  <input id="token" type="password" placeholder="github_pat_…">
+  <small>対象リポジトリを nzanke/anime-ranking だけにし、権限は Contents の Read and write だけで作ってください。鍵はこのPCの Chrome の中にだけ保存されます。</small>
+  <label>Netflix のプロフィール名</label>
+  <input id="profile" value="kenzanyu1">
+  <button id="save">保存</button><span id="msg"></span>
+</div>
+<div class="card">
+  <button id="dry" class="sub">試しに読む（保存しない）</button><button id="run">今すぐ取得して保存</button>
+  <pre id="out">（結果はここに出ます。数分かかります）</pre>
+</div>
+<div class="card"><b>これまでの実行</b><pre id="hist"></pre></div>
+<script src="options.js"></script>
+</body></html>

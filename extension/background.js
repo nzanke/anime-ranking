@@ -1,0 +1,79 @@
+importScripts('extractors.js');
+const REPO = 'nzanke/anime-ranking';
+const ORDER = ['netflix', 'abema', 'dmm', 'prime'];
+const TIMES = [[21, 10], [21, 40], [22, 10], [22, 40]];   // 21:10 本番、以降は取れなかった分のやり直し
+
+function jstNow() { return new Date(Date.now() + 9 * 3600e3); }   // UTCの値として読むと日本時間
+function recordDate() {                                           // 21時台に取る決まり。0時〜6時前は前日分
+  const n = jstNow(); if (n.getUTCHours() < 6) n.setUTCDate(n.getUTCDate() - 1);
+  return { date: n.toISOString().slice(0, 10), late: jstNow().getUTCHours() < 6 };
+}
+function setAlarms() {
+  TIMES.forEach(([h, m], i) => {
+    const t = new Date(); t.setHours(h, m, 0, 0); if (t <= new Date()) t.setDate(t.getDate() + 1);
+    chrome.alarms.create('run' + i, { when: t.getTime(), periodInMinutes: 1440 });
+  });
+}
+chrome.runtime.onInstalled.addListener(setAlarms);
+chrome.runtime.onStartup.addListener(setAlarms);
+chrome.alarms.onAlarm.addListener(a => { if (a.name.startsWith('run')) run({ onlyMissing: a.name !== 'run0' }); });
+chrome.action.onClicked.addListener(() => chrome.runtime.openOptionsPage());
+chrome.runtime.onMessage.addListener((msg, _, reply) => { if (msg.type === 'run') { run({ dry: msg.dry, force: true }).then(reply); return true; } });
+
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+function waitLoad(tabId) {
+  return new Promise(res => {
+    const f = (id, info) => { if (id === tabId && info.status === 'complete') { chrome.tabs.onUpdated.removeListener(f); res(); } };
+    chrome.tabs.onUpdated.addListener(f); setTimeout(() => { chrome.tabs.onUpdated.removeListener(f); res(); }, 45000);
+  });
+}
+const b64 = s => btoa(String.fromCharCode(...new TextEncoder().encode(s)));
+
+async function gh(token, path, opt = {}) {
+  const r = await fetch(`https://api.github.com/repos/${REPO}/contents/${path}`, {
+    ...opt, headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json', ...(opt.headers || {}) } });
+  return { status: r.status, body: await r.json().catch(() => ({})) };
+}
+
+let running = false;
+async function run({ dry = false, force = false, onlyMissing = false } = {}) {
+  if (running) return { log: ['実行中のためスキップ'] };
+  running = true;
+  const keep = setInterval(() => chrome.runtime.getPlatformInfo(() => {}), 20000);   // 長い処理の途中で止まらないように
+  const { token = '', profile = 'kenzanyu1', done = {} } = await chrome.storage.local.get(['token', 'profile', 'done']);
+  const { date, late } = recordDate();
+  const log = [`${new Date().toLocaleString('ja-JP')} 開始（${date}分${dry ? '・保存しない試し' : ''}）`];
+  let win;
+  try {
+    const todo = ORDER.filter(s => force || !onlyMissing || !(done[date] || []).includes(s));
+    if (!todo.length) { log.push('全サービス取得済み'); return { log }; }
+    if (!token && !dry) { log.push('GitHubの鍵が未設定'); return { log }; }
+    win = await chrome.windows.create({ url: 'about:blank', focused: false, width: 1280, height: 1000 });
+    const tabId = win.tabs[0].id;
+    for (const s of todo) {
+      try {
+        await chrome.tabs.update(tabId, { url: SERVICES[s].url }); await waitLoad(tabId); await sleep(1500);
+        const [{ result }] = await chrome.scripting.executeScript({ target: { tabId }, func: SERVICES[s].fn, args: [profile] });
+        if (!result || result.error || !result.items?.length) { log.push(`× ${s}：${result?.error || '0件'}`); continue; }
+        log.push(`○ ${s}：${result.items.length}件　1位 ${result.items[0]}`);
+        if (dry) continue;
+        const path = `data/daily/${date}/${s}.json`;
+        const cur = await gh(token, path);
+        if (cur.status === 200 && late) { log.push(`　${s}：0時を過ぎたので24時前の記録を残す`); continue; }
+        const rec = { service: s, date, fetched_at: new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 16) + '+09:00', via: 'extension',
+          items: result.items.map((t, i) => ({ rank: i + 1, title: t })) };
+        const put = await gh(token, path, { method: 'PUT', body: JSON.stringify({
+          message: `拡張機能で取得 ${s} ${date}`, content: b64(JSON.stringify(rec, null, 1)), ...(cur.status === 200 ? { sha: cur.body.sha } : {}) }) });
+        if (put.status === 200 || put.status === 201) { (done[date] = done[date] || []).includes(s) || done[date].push(s); }
+        else log.push(`　${s}：GitHubへの保存に失敗（${put.status} ${put.body.message || ''}）`);
+      } catch (e) { log.push(`× ${s}：${e.message}`); }
+    }
+  } finally {
+    if (win) chrome.windows.remove(win.id).catch(() => {});
+    clearInterval(keep); running = false;
+    Object.keys(done).filter(d => d < date).forEach(d => delete done[d]);
+    const { history = [] } = await chrome.storage.local.get('history');
+    await chrome.storage.local.set({ done, history: [log.join('\n'), ...history].slice(0, 20) });
+  }
+  return { log };
+}

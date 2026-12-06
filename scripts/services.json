@@ -12,18 +12,24 @@
  "netflix": {
   "name": "Netflix",
   "url": "https://www.netflix.com/browse",
-  "via": "chrome",
+  "via": "extension",
   "note": "今日のシリーズTOP10（日本）からアニメだけ"
+ },
+ "prime": {
+  "name": "Prime Video",
+  "url": "https://www.amazon.co.jp/gp/video/tv",
+  "via": "extension",
+  "note": "TV番組トップ10（日本）からアニメだけ"
  },
  "dmm": {
   "name": "DMM TV",
   "url": "https://tv.dmm.com/vod/ranking/?category=15",
-  "via": "chrome"
+  "via": "extension"
  },
  "abema": {
   "name": "ABEMA",
   "url": "https://abema.tv/video/genre/ranking",
-  "via": "chrome"
+  "via": "extension"
  },
  "hulu": {
   "name": "Hulu",
