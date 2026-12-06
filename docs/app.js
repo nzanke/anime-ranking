@@ -19,6 +19,9 @@ fetch('data.json?' + Date.now()).then(r => r.json()).then(d => {
   if (!st.svcs) st.svcs = svcs();
   st.picks = (st.picks || []).filter(k => D.works[k]);
   st.date = D.dates[D.dates.length - 1];
+  about();
+  const info = $('#info'); $('#infoBtn').onclick = e => { e.stopPropagation(); info.classList.toggle('open'); $('#infoBtn').setAttribute('aria-expanded', info.classList.contains('open')); };
+  document.addEventListener('click', e => { if (!info.contains(e.target)) info.classList.remove('open'); });
   window.addEventListener('hashchange', route); route();
 }).catch(() => { $('#main').innerHTML = '<p class="empty">データがまだありません。</p>'; });
 
@@ -26,7 +29,7 @@ function route() {
   const v = (location.hash || '#grid').slice(1);
   document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.dataset.v === v));
   if (chart) { chart.destroy(); chart = null; }
-  ({ grid, trend, about }[v] || grid)();   // 旧「サービス別」「総合順位」は一覧に統合
+  ({ grid, trend }[v] || grid)();   // 旧「サービス別」「総合順位」は一覧に統合
 }
 
 // ある日・あるサービスでの順位（なければ null）
@@ -190,15 +193,16 @@ function draw() {
 }
 
 // ── このサイトについて ──
-function about() {
+function about() {   // 右上の「このサイトについて」の小窓の中身
   const src = { danime: 'https://animestore.docomo.ne.jp/animestore/CR/CR00000014?ranking_type=views&period=daily', unext: 'https://video.unext.jp/browse/feature/CFETANM0002',
     netflix: 'https://www.netflix.com/browse', prime: 'https://www.amazon.co.jp/gp/video/tv', dmm: 'https://tv.dmm.com/vod/ranking/?category=15', abema: 'https://abema.tv/video/genre/ranking',
     hulu: 'https://www.hulu.jp/Ranking/89492?period=daily', tver: 'https://tver.jp/rankings/episode/anime', nico: 'https://anime.nicovideo.jp/ranking/view-daily.html' };
-  $('#main').innerHTML = `<h2>取得元</h2><ul>${svcs().map(s => `<li><a href="${src[s]}" target="_blank" rel="noopener">${D.services[s]}</a></li>`).join('')}</ul>
+  $('#infoPop').innerHTML = `<h2>取得元</h2><ul>${svcs().map(s => `<li><a href="${src[s]}" target="_blank" rel="noopener">${D.services[s]}</a></li>`).join('')}</ul>
   <h2>決まりごと</h2><ul class="muted">
-  <li>毎日1回取得し、取得した日（日本時間）の日付で記録しています。</li>
+  <li>毎日21時台の順位を、その日の記録にしています（遅れて0時を過ぎた取得は使いません）。</li>
+  <li>合計Ptは各サービスで1位＝30点〜30位＝1点の合計です。Prime Video・Netflix・U-NEXT は視聴者数が多いため1.5倍にしています。</li>
   <li>同じ作品の別シーズン・別表記（「第3期」「Season 2」「【規制解除版】」など）は1つの作品にまとめ、そのサービスで一番上の順位を残しています。</li>
-  <li>Netflix と Prime Video はアニメ以外も含むランキングなので、ほかのアニメ配信ランキングに一度でも出た作品だけを残しています。</li>
+  <li>Netflix と Prime Video はアニメ以外も含むランキングなので、ほかのアニメ配信ランキングに出た作品だけを残し、元の順位のまま載せています。</li>
   <li>TVer は話数ごとのランキングなので、作品ごとに最初に出た順位を使っています。</li>
   <li>記録：${D.dates[0]} 〜 ${D.dates[D.dates.length - 1]}（${D.dates.length}日分・${Object.keys(D.works).length}作品）</li></ul>`;
 }
