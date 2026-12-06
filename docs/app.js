@@ -73,7 +73,7 @@ function today() {
 
 // ── 一覧（作品×サービスの表） ──
 const DOMAIN = { danime: 'animestore.docomo.ne.jp', unext: 'video.unext.jp', netflix: 'www.netflix.com', prime: 'www.primevideo.com',
-  dmm: 'tv.dmm.com', abema: 'abema.tv', hulu: 'www.hulu.jp', tver: 'tver.jp', nico: 'anime.nicovideo.jp' };
+  dmm: 'tv.dmm.com', abema: 'abema.tv', hulu: 'www.hulu.jp', tver: 'tver.jp', nico: 'www.nicovideo.jp' };
 const logo = s => `<img class="logo" alt="${D.services[s]}" src="https://www.google.com/s2/favicons?sz=64&domain_url=https://${DOMAIN[s]}" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'${SHORT[s][0]}',style:'--c:${SHORT[s][1]}'}))">`;
 const SHORT = { danime: ['dアニメ', '#e4573d'], unext: ['U-NEXT', '#222'], netflix: ['Netflix', '#e50914'], prime: ['Prime', '#1a98ff'],
   dmm: ['DMM', '#3d6fd9'], abema: ['ABEMA', '#3a3a3a'], hulu: ['Hulu', '#0f9d58'], tver: ['TVer', '#1a6cd8'], nico: ['ニコニコ', '#555'] };
