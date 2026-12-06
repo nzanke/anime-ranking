@@ -48,11 +48,13 @@ async function run({ dry = false, force = false, onlyMissing = false } = {}) {
     const todo = ORDER.filter(s => force || !onlyMissing || !(done[date] || []).includes(s));
     if (!todo.length) { log.push('全サービス取得済み'); return { log }; }
     if (!token && !dry) { log.push('GitHubの鍵が未設定'); return { log }; }
-    win = await chrome.windows.create({ url: 'about:blank', focused: false, width: 1280, height: 1000 });
+    // 裏のウィンドウでは描画が休まり続きが読み込まれないので、動くあいだだけ手前に出す
+    win = await chrome.windows.create({ url: 'about:blank', focused: true, state: 'normal', width: 1280, height: 1000 });
     const tabId = win.tabs[0].id;
     for (const s of todo) {
       try {
-        await chrome.tabs.update(tabId, { url: SERVICES[s].url }); await waitLoad(tabId); await sleep(1500);
+        await chrome.windows.update(win.id, { focused: true });
+        await chrome.tabs.update(tabId, { url: SERVICES[s].url, active: true }); await waitLoad(tabId); await sleep(1500);
         const [{ result }] = await chrome.scripting.executeScript({ target: { tabId }, func: SERVICES[s].fn, args: [profile] });
         if (!result || result.error || !result.items?.length) { log.push(`× ${s}：${result?.error || '0件'}`); continue; }
         log.push(`○ ${s}：${result.items.length}件　1位 ${result.items[0]}`);
