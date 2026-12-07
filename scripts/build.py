@@ -53,30 +53,10 @@ def covers(works):
         else: out[k] = {x: y for x, y in v.items() if y}
     return out
 
-SHORT_AUTO = 'scripts/short_names_auto.json'   # ウィキペディアから自動で拾った略称（null は見つからない）
-SHORT_MANUAL = 'scripts/short_names.json'      # 手で決めた略称 {作品名か鍵: 略称}。こちらが優先
+SHORT_MANUAL = 'scripts/short_names.json'      # 略称は手で決める {正式名: 略称}（自動取得はしない）
 def short_names(works):
-    import urllib.request, urllib.parse, time
-    auto = json.load(open(SHORT_AUTO, encoding='utf-8')) if os.path.exists(SHORT_AUTO) else {}
     manual = json.load(open(SHORT_MANUAL, encoding='utf-8')) if os.path.exists(SHORT_MANUAL) else {}
-    asked = 0
-    for k, name in works.items():
-        if k in auto or asked >= 100: continue
-        url = 'https://ja.wikipedia.org/w/api.php?' + urllib.parse.urlencode({'action': 'query', 'prop': 'extracts', 'exintro': 1,
-              'explaintext': 1, 'redirects': 1, 'format': 'json', 'titles': name})
-        try:
-            req = urllib.request.Request(url, headers={'User-Agent': 'anime-ranking/1.0 (+https://nzanke.github.io/anime-ranking/)'})
-            pages = json.load(urllib.request.urlopen(req, timeout=20))['query']['pages']
-        except Exception as e:
-            print('ウィキペディアに届かない:', str(e)[:80]); break
-        asked += 1
-        text = ' '.join((p.get('extract') or '') for p in pages.values())
-        m = re.search(r'(?:略称|通称|略して)(?:は|として)?[「『]([^」』]{1,15})[」』]', text)
-        auto[k] = m.group(1).strip() if m else None
-        time.sleep(0.3)
-    json.dump(auto, open(SHORT_AUTO, 'w', encoding='utf-8'), ensure_ascii=False, indent=1, sort_keys=True)
-    if asked: print(f'ウィキペディアに {asked} 件問い合わせ（略称あり {sum(1 for v in auto.values() if v)} 件）')
-    out = {k: v for k, v in auto.items() if v and k in works}
+    out = {}
     for n, v in manual.items():
         k = n if n in works else key(n)
         if k in works: out[k] = v

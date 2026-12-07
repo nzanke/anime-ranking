@@ -20,6 +20,6 @@ jobs:
       - run: python scripts/build.py
       - run: |
           git config user.name github-actions; git config user.email actions@github.com
-          git add data docs/data.json debug scripts/covers.json scripts/short_names_auto.json
+          git add data docs/data.json debug scripts/covers.json
           git commit -m "ランキング取得 $(TZ=Asia/Tokyo date +%F)" || exit 0
           for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
