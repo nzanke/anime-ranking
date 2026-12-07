@@ -5,8 +5,8 @@ on:
     - cron: '7,37 8-11 * * *'
     - cron: '7 12 * * *'
   workflow_dispatch:
-  push:   # この設定ファイルを直したときだけ1回動く（定時の予約を登録し直すため）
-    paths: ['.github/workflows/collect.yml']
+  push:   # 拡張機能が21:10に trigger/collect.txt を書き換えたら動く（定時の予約が動かない日の保険）
+    paths: ['trigger/collect.txt', '.github/workflows/collect.yml']
 permissions:
   contents: write
 concurrency: { group: data-write }

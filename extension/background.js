@@ -35,6 +35,18 @@ async function gh(token, path, opt = {}) {
   return { status: r.status, body: await r.json().catch(() => ({})) };
 }
 
+// GitHub 側の取得（dアニメ・U-NEXT・DMM・Hulu・TVer・ニコニコ）を起こす合図。21:10の回は必ず、やり直しの回は今日の分がまだないときだけ送る
+async function kickGitHub(token, date, always, log) {
+  try {
+    if (!always) { const have = await gh(token, `data/daily/${date}/danime.json`); if (have.status === 200) return; }
+    const cur = await gh(token, 'trigger/collect.txt');
+    const body = { message: `拡張機能から GitHub 側の取得を起動 ${date}`, content: b64(`拡張機能がこのファイルを書き換えると GitHub 側の取得（collect）が動く\n${new Date().toISOString()}\n`) };
+    if (cur.status === 200) body.sha = cur.body.sha;
+    const r = await gh(token, 'trigger/collect.txt', { method: 'PUT', body: JSON.stringify(body) });
+    log.push(r.status < 300 ? '○ GitHub 側の取得を起動' : `× GitHub 側の取得を起動できない（${r.status} ${r.body.message || ''}）`);
+  } catch (e) { log.push('× GitHub 側の取得を起動できない：' + e.message); }
+}
+
 let running = false;
 async function run({ dry = false, force = false, onlyMissing = false } = {}) {
   if (running) return { log: ['実行中のためスキップ'] };
@@ -45,6 +57,7 @@ async function run({ dry = false, force = false, onlyMissing = false } = {}) {
   const log = [`${new Date().toLocaleString('ja-JP')} 開始（${date}分${dry ? '・保存しない試し' : ''}）`];
   let win;
   try {
+    if (token && !dry && !late) await kickGitHub(token, date, !onlyMissing, log);
     const todo = ORDER.filter(s => force || !onlyMissing || !(done[date] || []).includes(s));
     if (!todo.length) { log.push('全サービス取得済み'); return { log }; }
     if (!token && !dry) { log.push('GitHubの鍵が未設定'); return { log }; }
