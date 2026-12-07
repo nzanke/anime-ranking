@@ -4,6 +4,11 @@
   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx206401-8cAebkI0i8BA.png",
   "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b387339-0fOrbizSkzGH.jpg"
  },
+ "narutoナルト疾風伝": {
+  "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/1735.jpg",
+  "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx1735-kGfVm0YqCPcu.png",
+  "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b17-phjcWCkRuIhu.png"
+ },
  "sealook": null,
  "tvアニメ新テニスの王子様u17worldcup決勝メンバ決定戦": null,
  "うちの弟どもがすみません": {
@@ -20,6 +25,11 @@
   "banner": null,
   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/9446.jpg",
   "face": null
+ },
+ "ちいかわ": {
+  "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/140842-kXw5xtsCy8QT.jpg",
+  "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx140842-T0geOCa3zS0A.jpg",
+  "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b288499-BR8llXagiDBS.png"
  },
  "ちびまる子ちゃん": {
   "banner": null,
@@ -46,12 +56,14 @@
   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx134732-OXKSrOhF9pCM.jpg",
   "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b133818-esSz80xzp25D.png"
  },
+ "アニもり": null,
  "アニメ化55周年特別企画ルパン三世傑作選": null,
  "アンシャリ": {
   "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/184639-fXvQzDPP4bHL.jpg",
   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx184639-tmj8NbTroNeI.jpg",
   "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b16661-nK6RNy5RTfDF.png"
  },
+ "アンパンマンチャンネル": null,
  "ウルトラマンテオ": null,
  "ガルズ&パンツァもっとらぶらぶ作戦です": {
   "banner": null,
@@ -67,6 +79,11 @@
   "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/166910-hmc3ZVLcnv9x.jpg",
   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx166910-wI4LacRXICtI.png",
   "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b173771-wgOorCDjqQhR.png"
+ },
+ "スティルボルランジョジョの奇妙な冒険": {
+  "banner": null,
+  "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx220622-hndO4F9uiIRV.jpg",
+  "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b11772-p7MO37Mk0f5g.png"
  },
  "ゾンビさがしてます": {
   "banner": null,
@@ -104,6 +121,17 @@
   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx209562-kQQbTKDuql9p.jpg",
   "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b404762-CQdyAqmSSkue.png"
  },
+ "パウパトロル": null,
+ "パンどろぼう": {
+  "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/194207-6yQitDZ3uOi5.jpg",
+  "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx194207-7n4M6jOwLdcF.jpg",
+  "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b366490-aCWaroWa1Ggt.png"
+ },
+ "フルナイト": {
+  "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/213457-5Y8ybSHL7utP.jpg",
+  "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx213457-gN5p1GZjK3zi.jpg",
+  "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b305110-5RzUuMq295FD.png"
+ },
  "ブラッククロバ": {
   "banner": null,
   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx87528-parADBBGJOVP.png",
@@ -124,6 +152,11 @@
   "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/169581-cdooqY7Jqy3x.jpg",
   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx169581-UlAviVH36Hxi.png",
   "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b394698-Rcnh3Uv1nRFs.jpg"
+ },
+ "ロメリア戦記": {
+  "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/180894-msSUHJ5Qejvf.jpg",
+  "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx180894-o3pz4DWFm3je.png",
+  "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b344617-U8k4usaDs8rR.png"
  },
  "世界最強の魔女始めました": {
   "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/211778-ZbXEhqfFkj62.jpg",
