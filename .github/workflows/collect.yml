@@ -1,10 +1,12 @@
 name: collect
 on:
   schedule:
-    # 17:07〜21:07（日本時間）に30分ごと。毎回その日の分を上書きし、最後の21:07の回が残る（途中が飛んでも空にならない）
+    # 17:07〜21:07（日本時間）に30分ごと（2026-12-07 予約を登録し直し）。毎回その日の分を上書きし、最後の21:07の回が残る（途中が飛んでも空にならない）
     - cron: '7,37 8-11 * * *'
     - cron: '7 12 * * *'
   workflow_dispatch:
+  push:   # この設定ファイルを直したときだけ1回動く（定時の予約を登録し直すため）
+    paths: ['.github/workflows/collect.yml']
 permissions:
   contents: write
 concurrency: { group: data-write }
