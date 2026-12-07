@@ -1,4 +1,9 @@
 {
+ "dreamland": {
+  "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/114466-b7gWJOZxyPyB.jpg",
+  "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/b114466-Em9HW2bfLpBm.png",
+  "face": null
+ },
  "fx戦士くるみちゃん": {
   "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/206401-sKPZQks8FxNL.jpg",
   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx206401-8cAebkI0i8BA.png",
@@ -35,6 +40,11 @@
   "banner": null,
   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/b6149-w9IRcMlFkn4i.jpg",
   "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b9528-xuyYVuL39wvf.png"
+ },
+ "てつりょmeetwith鉄道むすめ": {
+  "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/199594-iw8KRAiBp3sO.jpg",
+  "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx199594-moYKzlfIH03U.jpg",
+  "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b376283-dIHJkWaCqQko.png"
  },
  "とある暗部の少女共棲": {
   "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/186742-nZP1PcuUpcGg.jpg",
@@ -137,10 +147,20 @@
   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx87528-parADBBGJOVP.png",
   "face": null
  },
+ "ブラッククロバブラッククロバ": {
+  "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/195604-lQpCzTziSA17.jpg",
+  "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx195604-tSZcfKbVqSEG.jpg",
+  "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b123283-7nJHtKha0LSm.png"
+ },
  "ホタルの嫁入り": {
   "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/205909-hGeuFYrdhf9S.jpg",
   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx205909-DM0fAzNQulod.jpg",
   "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b298761-EU6Qgcu9AMQc.png"
+ },
+ "ホテルインヒュマンズホテルインヒュマンズ": {
+  "banner": null,
+  "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx199426-0nBgTV9BrcJn.jpg",
+  "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b357118-D6aj9DxtZboz.png"
  },
  "ポケットモンスタ": {
   "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/527-69bO9vmmewWm.jpg",
@@ -164,6 +184,11 @@
   "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b330951-EUwG9NpLJceL.png"
  },
  "仮面ライダマイス": null,
+ "佐々木とピちゃん": {
+  "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/152682-5Lr6NRpiWh43.jpg",
+  "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx152682-p91VzQq75uZV.jpg",
+  "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b283234-3yiEgK1AlkMS.jpg"
+ },
  "信者ゼロの女神サマと始める異世界攻略": {
   "banner": null,
   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx205896-ElrV8oVAsuax.jpg",
@@ -198,6 +223,11 @@
   "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/202957-B9U0hNv2Dqap.jpg",
   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx202957-fxZGgJTvwXzP.jpg",
   "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b386323-I8fFuWVtilK5.png"
+ },
+ "塩対応の佐藤さんが俺にだけ甘い": {
+  "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/209502-TATgyznMxQOe.jpg",
+  "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx209502-C81oN8M4Smlo.jpg",
+  "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b322347-SP24d5GRmiBD.jpg"
  },
  "夜桜さんちの大作戦": {
   "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/158898-5yUfRg9D8Fs5.jpg",
@@ -238,6 +268,11 @@
   "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/186497-naXtQFMHJaR1.jpg",
   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx186497-uwPrNPphXvjP.jpg",
   "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b354440-baufwO1gkKDE.jpg"
+ },
+ "獣王武神ダンデヴァイン": {
+  "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/213068-EQba2gbIKAy5.jpg",
+  "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx213068-aFSedkY5bQ4m.png",
+  "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b400747-6YTjQRt0ZOrO.png"
  },
  "生徒会にも穴はある": {
   "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/191656-JQILdzh3FQxN.jpg",
@@ -304,6 +339,11 @@
   "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/180523-ddHpvzlj9RlP.jpg",
   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx180523-FjvW1XByUNMK.jpg",
   "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b161623-TzQnL3HussOW.jpg"
+ },
+ "魔法の姉妹ルルットリリィ": {
+  "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/178749-55kXPhUDKYvQ.jpg",
+  "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx178749-2TRwfr1T7jzI.jpg",
+  "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b377806-dFQvp3BYeYqJ.png"
  },
  "魔法少女育成計画restart": {
   "banner": null,
