@@ -4,6 +4,7 @@ on:
     # 17:07〜21:07（日本時間）に30分ごと（2026-12-07 予約を登録し直し）。毎回その日の分を上書きし、最後の21:07の回が残る（途中が飛んでも空にならない）
     - cron: '7,37 8-11 * * *'
     - cron: '7 12 * * *'
+    - cron: '47 14 * * *'   # 確認用（2026-12-07 23:47 JST に予約が動くかを見る）。確認後に外す
   workflow_dispatch:
   push:   # 拡張機能が21:10に trigger/collect.txt を書き換えたら動く（定時の予約が動かない日の保険）
     paths: ['trigger/collect.txt', '.github/workflows/collect.yml']
