@@ -136,8 +136,8 @@ async def render():
 
 if __name__ == '__main__':
     # 記録するのは夕方〜夜（17:00〜23:59）に動いた分だけ。GitHub の定時実行が何時間も遅れて朝や昼に動いた分は保存しない
-    if NOW.hour < 17:   # 0時を過ぎて遅れて動いた分も記録しない（違う時刻の順位が混ざるため）
-        print(f'{NOW:%H:%M} は記録する時間帯（17時〜24時）の外なので何もしない'); sys.exit(0)
+    if not 17 <= NOW.hour < 22:   # 記録するのは17時〜21時59分に動いた分だけ（遅れた実行で21時台の記録を上書きしない）
+        print(f'{NOW:%H:%M} は記録する時間帯（17時〜21時59分）の外なので何もしない'); sys.exit(0)
     for f in (danime, dmm):
         try: f()
         except Exception as e: print(f'[{f.__name__}] 失敗:', e)

@@ -3,7 +3,7 @@ const REPO = 'nzanke/anime-ranking';
 const ORDER = ['netflix', 'abema', 'prime'];   // DMM TV は GitHub 側で取る
 const TIMES = [[21, 10], [21, 40], [22, 10], [22, 40]];
 const CHECK = [[21, 45], [22, 45]];
-const KICK = [[17, 5], [17, 35], [18, 5], [18, 35], [19, 5], [19, 35], [20, 5], [20, 35], [21, 5]];   // GitHub 側の取得を起動する時刻（最後の21:05の回が残る）   // 9サービスの記録がそろったかを確かめ、欠けがあれば通知する   // 21:10 本番、以降は取れなかった分のやり直し
+const KICK = [[17, 5], [19, 5], [21, 5]];   // GitHub 側の取得を起動する時刻（最後の21:05の回が残る）
 
 function jstNow() { return new Date(Date.now() + 9 * 3600e3); }   // UTCの値として読むと日本時間
 function recordDate() {                                           // 21時台に取る決まり。0時〜6時前は前日分
@@ -15,6 +15,7 @@ function setAlarms() {
     const t = new Date(); t.setHours(h, m, 0, 0); if (t <= new Date()) t.setDate(t.getDate() + 1);
     chrome.alarms.create('run' + i, { when: t.getTime(), periodInMinutes: 1440 });
   });
+  chrome.alarms.getAll(as => as.filter(a => a.name.startsWith('kick')).forEach(a => chrome.alarms.clear(a.name)));   // 古い起動時刻を消す
   KICK.forEach(([h, m], i) => {
     const t = new Date(); t.setHours(h, m, 0, 0); if (t <= new Date()) t.setDate(t.getDate() + 1);
     chrome.alarms.create('kick' + i, { when: t.getTime(), periodInMinutes: 1440 });
