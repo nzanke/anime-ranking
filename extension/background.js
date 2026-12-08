@@ -2,7 +2,8 @@ importScripts('extractors.js');
 const REPO = 'nzanke/anime-ranking';
 const ORDER = ['netflix', 'abema', 'prime'];   // DMM TV は GitHub 側で取る
 const TIMES = [[21, 10], [21, 40], [22, 10], [22, 40]];
-const CHECK = [[21, 45], [22, 45]];   // 9サービスの記録がそろったかを確かめ、欠けがあれば通知する   // 21:10 本番、以降は取れなかった分のやり直し
+const CHECK = [[21, 45], [22, 45]];
+const KICK = [[17, 5], [17, 35], [18, 5], [18, 35], [19, 5], [19, 35], [20, 5], [20, 35], [21, 5]];   // GitHub 側の取得を起動する時刻（最後の21:05の回が残る）   // 9サービスの記録がそろったかを確かめ、欠けがあれば通知する   // 21:10 本番、以降は取れなかった分のやり直し
 
 function jstNow() { return new Date(Date.now() + 9 * 3600e3); }   // UTCの値として読むと日本時間
 function recordDate() {                                           // 21時台に取る決まり。0時〜6時前は前日分
@@ -14,6 +15,10 @@ function setAlarms() {
     const t = new Date(); t.setHours(h, m, 0, 0); if (t <= new Date()) t.setDate(t.getDate() + 1);
     chrome.alarms.create('run' + i, { when: t.getTime(), periodInMinutes: 1440 });
   });
+  KICK.forEach(([h, m], i) => {
+    const t = new Date(); t.setHours(h, m, 0, 0); if (t <= new Date()) t.setDate(t.getDate() + 1);
+    chrome.alarms.create('kick' + i, { when: t.getTime(), periodInMinutes: 1440 });
+  });
   CHECK.forEach(([h, m], i) => {
     const t = new Date(); t.setHours(h, m, 0, 0); if (t <= new Date()) t.setDate(t.getDate() + 1);
     chrome.alarms.create('check' + i, { when: t.getTime(), periodInMinutes: 1440 });
@@ -21,7 +26,13 @@ function setAlarms() {
 }
 chrome.runtime.onInstalled.addListener(setAlarms);
 chrome.runtime.onStartup.addListener(setAlarms);
-chrome.alarms.onAlarm.addListener(a => { if (a.name.startsWith('run')) run({ onlyMissing: a.name !== 'run0' }); if (a.name.startsWith('check')) check(); });
+chrome.alarms.onAlarm.addListener(a => { if (a.name.startsWith('run')) run({ onlyMissing: a.name !== 'run0' }); if (a.name.startsWith('check')) check(); if (a.name.startsWith('kick')) kickOnly(); });
+async function kickOnly() {
+  const { token = '' } = await chrome.storage.local.get('token'); const { date, late } = recordDate();
+  if (!token || late) return; const log = []; await kickGitHub(token, date, true, log);
+  const { history = [] } = await chrome.storage.local.get('history');
+  await chrome.storage.local.set({ history: [`${new Date().toLocaleString('ja-JP')} ${log.join(' ')}`, ...history].slice(0, 30) });
+}
 
 // その日の記録が9サービスそろっているかを確かめ、欠けていれば Chrome の通知で知らせる
 const ALL = { netflix: 'Netflix', prime: 'Prime Video', abema: 'ABEMA', danime: 'dアニメストア', unext: 'U-NEXT', dmm: 'DMM TV', hulu: 'Hulu', tver: 'TVer', nico: 'ニコニコ' };
@@ -79,7 +90,7 @@ async function run({ dry = false, force = false, onlyMissing = false } = {}) {
   const log = [`${new Date().toLocaleString('ja-JP')} 開始（${date}分${dry ? '・保存しない試し' : ''}）`];
   let win;
   try {
-    if (token && !dry && !late) await kickGitHub(token, date, !onlyMissing, log);
+    if (token && !dry && !late) await kickGitHub(token, date, false, log);
     const todo = ORDER.filter(s => force || !onlyMissing || !(done[date] || []).includes(s));
     if (!todo.length) { log.push('全サービス取得済み'); return { log }; }
     if (!token && !dry) { log.push('GitHubの鍵が未設定'); return { log }; }
