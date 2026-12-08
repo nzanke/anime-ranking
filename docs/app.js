@@ -27,9 +27,10 @@ fetch('data.json?' + Date.now()).then(r => r.json()).then(d => {
 }).catch(() => { $('#main').innerHTML = '<p class="empty">データがまだありません。</p>'; });
 
 function route() {
-  const v = (location.hash || '#grid').slice(1);
+  const [v, arg] = (location.hash || '#grid').slice(1).split('=');
   document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.dataset.v === v));
   if (chart) { chart.destroy(); chart = null; }
+  if (v === 'w' && arg && D.works[decodeURIComponent(arg)]) { work(decodeURIComponent(arg)); window.scrollTo(0, 0); return; }
   ({ grid, trend }[v] || grid)();   // 旧「サービス別」「総合順位」は一覧に統合
 }
 
@@ -54,7 +55,7 @@ function delta(date, svc, k, r) {
   if (pr === r) return '<span class="d">→</span>';
   return pr > r ? `<span class="d up">↑${pr - r}</span>` : `<span class="d down">↓${r - pr}</span>`;
 }
-function bindTitles() { document.querySelectorAll('[data-k]').forEach(e => e.onclick = () => { addPick(e.dataset.k); location.hash = '#trend'; }); }
+function bindTitles() { document.querySelectorAll('[data-k]').forEach(e => e.onclick = () => { location.hash = '#w=' + encodeURIComponent(e.dataset.k); }); }
 
 // ── サービス別 ──
 function today() {
@@ -111,6 +112,28 @@ function grid() {
     <p class="note">数字は各サービスでの順位（1〜3位は色付き）。合計Ptは各サービスで1位＝${MAXPT}点〜${MAXPT}位＝1点の合計です（Prime Video・Netflix・U-NEXT は視聴者数が多いため1.5倍）。列の見出しを押すとそのサービスの順位で並べ替え、作品名を押すと推移を見られます。</p>`;
   document.querySelectorAll('[data-sort]').forEach(h => h.onclick = () => { st.sort = h.dataset.sort || null; grid(); });
   bindTitles();
+}
+
+// ── 作品の個別ページ（直近7日の各サービスの順位） ──
+function work(k) {
+  const days = D.dates.slice(-7).reverse();
+  const cols = svcs().filter(s => days.some(d => (D.lists[d] || {})[s]));
+  const head = cols.map(s => `<th class="sv-h" title="${D.services[s]}">${logo(s)}</th>`).join('');
+  const body = days.map(d => {
+    const t = totalOf(d), i = t.findIndex(x => x[0] === k);
+    const [y, m, dd] = d.split('-'); const w = '日月火水木金土'[new Date(d + 'T00:00:00+09:00').getDay()];
+    return `<tr><td class="w-d">${+m}/${+dd}<small>（${w}）</small></td>` + cols.map(s => { const r = rankOf(d, s, k);
+      return `<td class="g-r">${r ? `<i class="${r <= 3 ? 'r' + r : ''}">${r}</i>` : ((D.lists[d] || {})[s] ? '<span class="w-out">–</span>' : '')}</td>`; }).join('') +
+      `<td class="w-t">${i < 0 ? '<span class="w-out">圏外</span>' : i < 3 ? `<b class="md md${i + 1}">${i + 1}</b>` : i + 1}</td><td class="g-p">${i < 0 ? '' : Math.round(t[i][1])}</td></tr>`;
+  }).join('');
+  const img = (D.covers || {})[k];
+  const short = (D.short || {})[k];
+  $('#main').innerHTML = `<a class="w-back" href="#grid">‹ 一覧に戻る</a>
+    <div class="w-hero">${img ? `<img src="${img}" alt="">` : ''}<div class="w-name"><h2>${esc(name(k))}</h2>${short ? `<span>略称：${esc(short)}</span>` : ''}</div></div>
+    <div class="gwrap"><table class="g w-tbl"><thead><tr><th class="w-d">日付</th>${head}<th class="w-t">総合</th><th class="g-p">合計<br>Pt</th></tr></thead><tbody>${body}</tbody></table></div>
+    <p class="note">直近7日の各サービスでの順位です。「–」はその日のランキングに入っていないこと、空欄はその日のデータがないことを表します。</p>
+    <button class="w-trend" id="wtrend">推移グラフで見る ›</button>`;
+  $('#wtrend').onclick = () => { addPick(k); location.hash = '#trend'; };
 }
 
 // ── 総合順位 ──
