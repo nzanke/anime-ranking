@@ -228,3 +228,7 @@ main ul{line-height:1.9}
   .g td.g-t > span,.g td.g-t .bnw span{line-height:1.45;max-height:none;height:auto;padding-bottom:1px}
   .g td.g-t .bnw{height:52px}
 }
+/* 作品名を見やすく：見出しと同じ Zen Kaku Gothic New の太字・少し大きく */
+.g td.g-t{font-family:var(--disp);font-weight:700;font-size:15px;letter-spacing:.01em;color:var(--fg)}
+.mv-i{font-family:var(--disp);font-weight:700}
+@media (max-width:520px){.g td.g-t{font-size:13.5px}}
