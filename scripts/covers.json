@@ -31,6 +31,7 @@
   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx202079-nwBpDUms0Bab.png",
   "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b379471-7uujufMSvWbC.png"
  },
+ "おわっタヌキ": null,
  "それいけアンパンマン": {
   "banner": null,
   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/9446.jpg",
@@ -162,6 +163,11 @@
   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx205909-DM0fAzNQulod.jpg",
   "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b298761-EU6Qgcu9AMQc.png"
  },
+ "ホテルインヒュマンズ": {
+  "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/184034-iqhrtWaMTlwA.jpg",
+  "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx184034-gjIi5TIHJpZv.jpg",
+  "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b357118-D6aj9DxtZboz.png"
+ },
  "ホテルインヒュマンズホテルインヒュマンズ": {
   "banner": null,
   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx199426-0nBgTV9BrcJn.jpg",
@@ -205,6 +211,11 @@
   "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b368107-3LXuJGJ7DkW1.png"
  },
  "冰剣の魔術師が世界を統べるii": {
+  "banner": null,
+  "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx212503-sXBpRZr96c4e.jpg",
+  "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b288007-QpoN6YVsVkW1.jpg"
+ },
+ "冰剣の魔術師が世界を統べる冰剣の魔術師が世界を統べるii": {
   "banner": null,
   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx212503-sXBpRZr96c4e.jpg",
   "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b288007-QpoN6YVsVkW1.jpg"
@@ -354,6 +365,11 @@
   "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/180523-ddHpvzlj9RlP.jpg",
   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx180523-FjvW1XByUNMK.jpg",
   "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b161623-TzQnL3HussOW.jpg"
+ },
+ "陛下わたしを忘れてください": {
+  "banner": null,
+  "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx198312-7FNrHGI29mYt.jpg",
+  "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b374083-qLIrwJ8OU5KU.png"
  },
  "魔法の姉妹ルルットリリィ": {
   "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/178749-55kXPhUDKYvQ.jpg",
