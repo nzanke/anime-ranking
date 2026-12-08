@@ -48,10 +48,25 @@ def covers(works):
     if asked: print(f'AniList に {asked} 件問い合わせ（画像あり {sum(1 for v in cache.values() if v)} 件）')
     out = {}
     for k, v in cache.items():
-        if k not in works or not v: continue
-        if isinstance(v, str): out[k] = {'cover': v}
-        else: out[k] = {x: y for x, y in v.items() if y}
+        if k not in works or not isinstance(v, dict) or not v.get('banner'): continue
+        out[k] = small_banner(v['banner'])
     return out
+
+def small_banner(url):
+    """AniList の横長画像（横1900px前後）を 480x150 の WebP に縮めて docs/img/ に置く。作れないときは元の URL のまま"""
+    import hashlib, io, urllib.request
+    name = 'img/' + hashlib.sha1(url.encode()).hexdigest()[:12] + '.webp'
+    path = 'docs/' + name
+    if os.path.exists(path): return name
+    try:
+        from PIL import Image, ImageOps
+        req = urllib.request.Request(url, headers={'User-Agent': 'anime-ranking/1.0 (+https://nzanke.github.io/anime-ranking/)'})
+        im = Image.open(io.BytesIO(urllib.request.urlopen(req, timeout=30).read())).convert('RGB')
+        im = ImageOps.fit(im, (480, 150), method=Image.LANCZOS, centering=(0.5, 0.35))
+        os.makedirs('docs/img', exist_ok=True); im.save(path, 'WEBP', quality=68, method=6)
+        return name
+    except Exception as e:
+        print('横長画像を縮められない:', str(e)[:80]); return url
 
 SHORT_MANUAL = 'scripts/short_names.json'      # 略称は手で決める {正式名: 略称}（自動取得はしない）
 def short_names(works):

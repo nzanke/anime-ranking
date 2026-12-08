@@ -92,7 +92,7 @@ function grid() {
   const chg = (k, i) => { if (st.sort || !pT) return ''; const j = pT.findIndex(x => x[0] === k); if (j < 0) return '<small class="ch new">NEW</small>';
     const d = j - i; return d > 0 ? `<small class="ch up">↑${d}</small>` : d < 0 ? `<small class="ch down">↓${-d}</small>` : ''; };
   const medal = i => st.sort || i > 2 ? `${st.sort ? '' : i + 1}` : `<b class="md md${i + 1}">${i + 1}</b>`;
-  const body = rows.map(([k, p], i) => `<tr><td class="g-n">${medal(i)}${chg(k, i)}</td><td class="g-t" data-k="${esc(k)}" title="${esc(name(k))}">${i < 10 && (D.covers || {})[k] ? (D.covers[k].banner ? `<div class="bnw"><img class="cv wide" loading="lazy" alt="" src="${D.covers[k].banner}"><span>${esc(sname(k))}</span></div>` : `<span>${esc(sname(k))}</span>`) : `<span>${esc(sname(k))}</span>`}</td>` +
+  const body = rows.map(([k, p], i) => `<tr><td class="g-n">${medal(i)}${chg(k, i)}</td><td class="g-t" data-k="${esc(k)}" title="${esc(name(k))}">${i < 10 && (D.covers || {})[k] ? (D.covers[k] ? `<div class="bnw"><img class="cv wide" loading="lazy" alt="" src="${D.covers[k]}"><span>${esc(sname(k))}</span></div>` : `<span>${esc(sname(k))}</span>`) : `<span>${esc(sname(k))}</span>`}</td>` +
     cols.map(s => { const r = rankOf(st.date, s, k); return `<td class="g-r">${r ? `<i class="${r <= 3 ? 'r' + r : ''}">${r}</i>` : ''}</td>`; }).join('') + `<td class="g-p"><span>${Math.round(p)}</span><u style="width:${Math.round(p / maxP * 100)}%"></u></td></tr>`).join('');
   // きょうの動き（表だけでは読み取りにくいこと）
   const pd = prevDate(st.date), prevT = pd && D.lists[pd] ? totalOf(pd) : null;
@@ -154,7 +154,15 @@ function trend() {
   if (!st.picks.length) totalOf(D.dates[D.dates.length - 1]).slice(0, 3).forEach(([k]) => addPick(k));
   draw();
 }
-function draw() {
+let chartLoading = null;
+function needChart() {   // グラフ部品（約70KB）は推移・比較を開いたときだけ読む
+  if (window.Chart) return Promise.resolve();
+  return chartLoading || (chartLoading = new Promise((ok, ng) => { const sc = document.createElement('script');
+    sc.src = 'https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js'; sc.onload = ok; sc.onerror = ng; document.head.appendChild(sc); }));
+}
+async function draw() {
+  await needChart();
+  if (!document.getElementById('cv')) return;   // 読み込み中に別のタブへ移ったとき
   const allMode = st.metric === 'all';
   if (allMode && st.picks.length > 1) st.picks = st.picks.slice(-1);
   $('#sel').innerHTML = st.picks.map((k, i) => `<span><b style="background:${allMode ? 'var(--muted)' : COLORS[i % 10]}"></b>${esc(name(k))}<i data-x="${esc(k)}">×</i></span>`).join('')
