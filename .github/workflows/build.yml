@@ -11,8 +11,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - run: pip install --break-system-packages pillow || pip install pillow
       - run: python3 scripts/build.py
       - run: |
           git config user.name github-actions; git config user.email actions@github.com
-          git add docs/data.json scripts/covers.json; git commit -m "data.json 更新" || exit 0
+          git add -A docs scripts/covers.json; git commit -m "data.json 更新" || exit 0
           for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
