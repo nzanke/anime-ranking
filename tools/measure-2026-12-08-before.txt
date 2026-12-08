@@ -1,0 +1,22 @@
+測定 2026-12-08 13:00 JST（before）・GitHub Actions 上の Chromium、スマホ幅390px・キャッシュなし・各5回の中央値
+
+■ 一覧
+  表が出るまで（中央値）　    260 ms
+  通信が落ち着くまで　　　   1005 ms
+  読み込む量（転送）合計　 2820.6 KB　（10Mbps での転送の目安 2.31 秒・計算値）
+    書体（Google Fonts）           1399.2 KB　103件
+    画像（AniList）                1321.9 KB　8件
+    グラフ部品（Chart.js）              59.7 KB　1件
+    自前（HTML・JS・CSS・データ）          21.0 KB　4件
+    その他                          13.9 KB　18件
+    閲覧数計測（GoatCounter）            4.7 KB　2件
+
+■ 推移・比較
+  表が出るまで（中央値）　    235 ms
+  通信が落ち着くまで　　　    908 ms
+  読み込む量（転送）合計　  871.2 KB　（10Mbps での転送の目安 0.71 秒・計算値）
+    書体（Google Fonts）            785.5 KB　60件
+    グラフ部品（Chart.js）              59.7 KB　1件
+    自前（HTML・JS・CSS・データ）          21.2 KB　4件
+    閲覧数計測（GoatCounter）            4.7 KB　2件
+
