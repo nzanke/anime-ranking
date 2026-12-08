@@ -10,20 +10,13 @@ function recordDate() {                                           // 21時台に
   const n = jstNow(); if (n.getUTCHours() < 6) n.setUTCDate(n.getUTCDate() - 1);
   return { date: n.toISOString().slice(0, 10), late: jstNow().getUTCHours() < 6 };
 }
-function setAlarms() {
-  TIMES.forEach(([h, m], i) => {
+async function setAlarms() {   // 予約はいったん全部消してから作り直す（古い予約が残ったり、新しい予約を消したりしないように）
+  await chrome.alarms.clearAll();
+  const make = (prefix, list) => list.forEach(([h, m], i) => {
     const t = new Date(); t.setHours(h, m, 0, 0); if (t <= new Date()) t.setDate(t.getDate() + 1);
-    chrome.alarms.create('run' + i, { when: t.getTime(), periodInMinutes: 1440 });
+    chrome.alarms.create(prefix + i, { when: t.getTime(), periodInMinutes: 1440 });
   });
-  chrome.alarms.getAll(as => as.filter(a => a.name.startsWith('kick')).forEach(a => chrome.alarms.clear(a.name)));   // 古い起動時刻を消す
-  KICK.forEach(([h, m], i) => {
-    const t = new Date(); t.setHours(h, m, 0, 0); if (t <= new Date()) t.setDate(t.getDate() + 1);
-    chrome.alarms.create('kick' + i, { when: t.getTime(), periodInMinutes: 1440 });
-  });
-  CHECK.forEach(([h, m], i) => {
-    const t = new Date(); t.setHours(h, m, 0, 0); if (t <= new Date()) t.setDate(t.getDate() + 1);
-    chrome.alarms.create('check' + i, { when: t.getTime(), periodInMinutes: 1440 });
-  });
+  make('run', TIMES); make('kick', KICK); make('check', CHECK);
 }
 chrome.runtime.onInstalled.addListener(setAlarms);
 chrome.runtime.onStartup.addListener(setAlarms);
@@ -52,7 +45,11 @@ async function check() {
     message: missing ? `${date} の記録がないサービス：${missing.map(s => ALL[s]).join('・')}` : 'GitHub に届かず、記録を確かめられませんでした' });
 }
 chrome.action.onClicked.addListener(() => chrome.runtime.openOptionsPage());
-chrome.runtime.onMessage.addListener((msg, _, reply) => { if (msg.type === 'run') { run({ dry: msg.dry, force: true }).then(reply); return true; } });
+chrome.runtime.onMessage.addListener((msg, _, reply) => { if (msg.type === 'run') { run({ dry: msg.dry, force: true }).then(reply); return true; }
+  if (msg.type === 'kick') { (async () => { const { token = '' } = await chrome.storage.local.get('token'); const log = [];
+    await kickGitHub(token, recordDate().date, true, log); const as = await chrome.alarms.getAll();
+    log.push('予約：' + as.map(a => a.name + ' ' + new Date(a.scheduledTime).toLocaleString('ja-JP', { hour: '2-digit', minute: '2-digit' })).sort().join(' / '));
+    reply({ log }); })(); return true; } });
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 function waitLoad(tabId) {
