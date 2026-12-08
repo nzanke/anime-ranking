@@ -8,3 +8,5 @@ const go = dry => { $('out').textContent = '実行中…（別ウィンドウが
   chrome.runtime.sendMessage({ type: 'run', dry }, r => { $('out').textContent = (r && r.log || ['応答なし']).join('\n');
     chrome.storage.local.get('history').then(v => $('hist').textContent = (v.history || []).join('\n\n')); }); };
 $('dry').onclick = () => go(true); $('run').onclick = () => go(false);
+
+$('kick').onclick = () => { $('out').textContent = '起動中…'; chrome.runtime.sendMessage({ type: 'kick' }, r => { $('out').textContent = (r && r.log || ['応答なし']).join('\n'); }); };
