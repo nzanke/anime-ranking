@@ -1,7 +1,8 @@
 importScripts('extractors.js');
 const REPO = 'nzanke/anime-ranking';
 const ORDER = ['netflix', 'abema', 'prime'];   // DMM TV は GitHub 側で取る
-const TIMES = [[21, 10], [21, 40], [22, 10], [22, 40]];   // 21:10 本番、以降は取れなかった分のやり直し
+const TIMES = [[21, 10], [21, 40], [22, 10], [22, 40]];
+const CHECK = [[21, 45], [22, 45]];   // 9サービスの記録がそろったかを確かめ、欠けがあれば通知する   // 21:10 本番、以降は取れなかった分のやり直し
 
 function jstNow() { return new Date(Date.now() + 9 * 3600e3); }   // UTCの値として読むと日本時間
 function recordDate() {                                           // 21時台に取る決まり。0時〜6時前は前日分
@@ -13,10 +14,31 @@ function setAlarms() {
     const t = new Date(); t.setHours(h, m, 0, 0); if (t <= new Date()) t.setDate(t.getDate() + 1);
     chrome.alarms.create('run' + i, { when: t.getTime(), periodInMinutes: 1440 });
   });
+  CHECK.forEach(([h, m], i) => {
+    const t = new Date(); t.setHours(h, m, 0, 0); if (t <= new Date()) t.setDate(t.getDate() + 1);
+    chrome.alarms.create('check' + i, { when: t.getTime(), periodInMinutes: 1440 });
+  });
 }
 chrome.runtime.onInstalled.addListener(setAlarms);
 chrome.runtime.onStartup.addListener(setAlarms);
-chrome.alarms.onAlarm.addListener(a => { if (a.name.startsWith('run')) run({ onlyMissing: a.name !== 'run0' }); });
+chrome.alarms.onAlarm.addListener(a => { if (a.name.startsWith('run')) run({ onlyMissing: a.name !== 'run0' }); if (a.name.startsWith('check')) check(); });
+
+// その日の記録が9サービスそろっているかを確かめ、欠けていれば Chrome の通知で知らせる
+const ALL = { netflix: 'Netflix', prime: 'Prime Video', abema: 'ABEMA', danime: 'dアニメストア', unext: 'U-NEXT', dmm: 'DMM TV', hulu: 'Hulu', tver: 'TVer', nico: 'ニコニコ' };
+async function check() {
+  const { token = '' } = await chrome.storage.local.get('token');
+  const { date, late } = recordDate(); if (late) return;
+  let missing;
+  try {
+    const r = await gh(token, `data/daily/${date}`);
+    const have = r.status === 200 ? r.body.map(f => f.name.replace('.json', '')) : [];
+    missing = Object.keys(ALL).filter(s => !have.includes(s));
+  } catch (e) { missing = null; }
+  if (missing && !missing.length) return;
+  chrome.notifications.create('ar-' + Date.now(), { type: 'basic', iconUrl: 'icon.png', priority: 2, requireInteraction: true,
+    title: 'アニメ配信ランキング：今日の記録に欠けがあります',
+    message: missing ? `${date} の記録がないサービス：${missing.map(s => ALL[s]).join('・')}` : 'GitHub に届かず、記録を確かめられませんでした' });
+}
 chrome.action.onClicked.addListener(() => chrome.runtime.openOptionsPage());
 chrome.runtime.onMessage.addListener((msg, _, reply) => { if (msg.type === 'run') { run({ dry: msg.dry, force: true }).then(reply); return true; } });
 
