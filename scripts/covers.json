@@ -19,6 +19,7 @@
   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx204011-j45RZoqYbdZK.jpg",
   "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b10478-Xxs1Kr8NN20P.png"
  },
+ "riorainbowgate": null,
  "sealook": null,
  "tvアニメ新テニスの王子様u17worldcup決勝メンバ決定戦": null,
  "うちの弟どもがすみません": {
@@ -30,6 +31,11 @@
   "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/202079-oeULOdC1R1AR.jpg",
   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx202079-nwBpDUms0Bab.png",
   "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b379471-7uujufMSvWbC.png"
+ },
+ "おねがいアイプリ": {
+  "banner": null,
+  "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx206523-2IaJCk4R7i63.jpg",
+  "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b392167-48YWOKnmIlAQ.png"
  },
  "おわっタヌキ": null,
  "それいけアンパンマン": {
@@ -74,6 +80,7 @@
  },
  "アニもり": null,
  "アニメ化55周年特別企画ルパン三世傑作選": null,
+ "アニメ幻想水滸伝": null,
  "アンシャリ": {
   "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/184639-fXvQzDPP4bHL.jpg",
   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx184639-tmj8NbTroNeI.jpg",
@@ -90,6 +97,11 @@
   "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/966-J5CwLLTBs4OO.jpg",
   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/b966-QUCdKAk4ls9J.jpg",
   "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b2951-Bs571jmT5Xym.png"
+ },
+ "ケロロ軍曹": {
+  "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/216557-FdbwnWM2oskW.jpg",
+  "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx216557-b72dAqbVEDO7.jpg",
+  "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b1245-FpkLA2JEhOdi.png"
  },
  "ザファブル": {
   "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/166910-hmc3ZVLcnv9x.jpg",
@@ -138,6 +150,7 @@
   "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b404762-CQdyAqmSSkue.png"
  },
  "パウパトロル": null,
+ "パペットスンスン": null,
  "パンどろぼう": {
   "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/194207-6yQitDZ3uOi5.jpg",
   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx194207-7n4M6jOwLdcF.jpg",
@@ -194,6 +207,7 @@
   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx211778-0MXK5HqVFBYH.jpg",
   "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b330951-EUwG9NpLJceL.png"
  },
+ "仮面ライダアギト": null,
  "仮面ライダマイス": null,
  "佐々木とピちゃん": {
   "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/152682-5Lr6NRpiWh43.jpg",
@@ -250,10 +264,20 @@
   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx158898-O3egiBNkxLQO.png",
   "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b162724-MOaS8OsRvdyW.jpg"
  },
+ "天は赤い河のほとり": {
+  "banner": null,
+  "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx207809-cpS7CAyjN7iP.jpg",
+  "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b8939-FaDciXjsFGA5.jpg"
+ },
  "帰還者の魔法は特別です": {
   "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/163142-cQvp27aGlNVU.jpg",
   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx163142-RjFeJrTnDA2B.png",
   "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b141151-flvE2X91gtFN.png"
+ },
+ "幻想水滸伝": {
+  "banner": null,
+  "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx187316-jucYCojVTjSY.jpg",
+  "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b33178-UPXKQXfyxJoG.png"
  },
  "弱気max令嬢なのに辣腕婚約者様の賭けに乗ってしまった": {
   "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/200455-rlIXyuk0jHE3.jpg",
@@ -330,6 +354,11 @@
   "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/200294-PPEwId1xfGNO.jpg",
   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx200294-E6KIgkFaJOfG.jpg",
   "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b326890-lUWlePYGHN26.png"
+ },
+ "転生したらスライムだった件": {
+  "banner": null,
+  "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx217331-iennFNPU2f7K.png",
+  "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b123962-eL9yGV0NLMF7.png"
  },
  "転生したら剣でした": {
   "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/139587-XFbotQOPcLC4.jpg",
