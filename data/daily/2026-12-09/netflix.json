@@ -1,0 +1,44 @@
+{
+ "service": "netflix",
+ "date": "2026-12-09",
+ "fetched_at": "2026-12-09T21:10+09:00",
+ "via": "extension",
+ "items": [
+  {
+   "rank": 1,
+   "title": "ハニートラップ"
+  },
+  {
+   "rank": 2,
+   "title": "南田南弁護士は天才肌"
+  },
+  {
+   "rank": 3,
+   "title": "SixTONES　MILESixTONES（STADIUM）"
+  },
+  {
+   "rank": 4,
+   "title": "フールナイト"
+  },
+  {
+   "rank": 5,
+   "title": "LOST10"
+  },
+  {
+   "rank": 6,
+   "title": "VIVANT"
+  },
+  {
+   "rank": 7,
+   "title": "薬屋のひとりごと"
+  },
+  {
+   "rank": 8,
+   "title": "桃源暗鬼"
+  },
+  {
+   "rank": 9,
+   "title": "ギフト"
+  }
+ ]
+}
