@@ -1,4 +1,9 @@
 {
+ "darkmachine": {
+  "banner": null,
+  "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx179876-Wg62CAzp5WQ1.jpg",
+  "face": "https://s4.anilist.co/file/anilistcdn/character/medium/default.jpg"
+ },
  "dreamland": {
   "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/114466-b7gWJOZxyPyB.jpg",
   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/b114466-Em9HW2bfLpBm.png",
