@@ -13,7 +13,12 @@ const SERVICES = {
       let h = find();
       for (let i = 0; i < 30 && !h; i++) { window.scrollBy(0, 900); await sleep(900); h = find(); }
       if (h) { h.scrollIntoView({ block: 'center' }); await sleep(1500); }
-      if (!h) return { error: '「今日のシリーズTOP10」が見つからない（ログインやプロフィールを確認）' };
+      if (!h) {   // 原因を突き止めるため、その場の状態を書き出す
+        const heads = [...document.querySelectorAll('h2')].map(e => clean(e.innerText)).filter(Boolean);
+        return { error: `「今日のシリーズTOP10」が見つからない\nURL：${location.href}\n画面の状態：${document.visibilityState}（hidden なら画面が消えていた・隠れていた）\n` +
+          `プロフィール選択の画面：${/どなたが観ますか/.test(document.body.innerText) ? 'はい' : 'いいえ'}\nページの高さ：${document.documentElement.scrollHeight}px\n` +
+          `列名(${heads.length})：${heads.slice(0, 25).join(' / ')}\n冒頭の文字：${clean(document.body.innerText).slice(0, 150).replace(/\n/g, ' ')}` };
+      }
       let s = h; for (let i = 0; i < 6 && s; i++) { if (s.querySelectorAll('a[aria-label]').length >= 5) break; s = s.parentElement; }
       const out = []; s.querySelectorAll('a[aria-label]').forEach(a => { const t = clean(a.getAttribute('aria-label')); if (t && !out.includes(t)) out.push(t); });
       return { items: out.slice(0, 10) };
