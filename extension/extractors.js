@@ -8,8 +8,11 @@ const SERVICES = {
       await sleep(4000);
       const pick = [...document.querySelectorAll('a,button,[role=link]')].find(e => clean(e.innerText) === profile);
       if (pick) { pick.click(); await sleep(7000); }
-      for (let i = 0; i < 8; i++) { window.scrollBy(0, 1500); await sleep(800); }
-      const h = [...document.querySelectorAll('h2')].find(h => /シリーズTOP10/.test(clean(h.innerText)));
+      // 1段ずつ下へ送りながら「今日のシリーズTOP10」の列を探す（見つかるまで最大30回）
+      const find = () => [...document.querySelectorAll('h2')].find(h => /シリーズTOP10/.test(clean(h.innerText)));
+      let h = find();
+      for (let i = 0; i < 30 && !h; i++) { window.scrollBy(0, 900); await sleep(900); h = find(); }
+      if (h) { h.scrollIntoView({ block: 'center' }); await sleep(1500); }
       if (!h) return { error: '「今日のシリーズTOP10」が見つからない（ログインやプロフィールを確認）' };
       let s = h; for (let i = 0; i < 6 && s; i++) { if (s.querySelectorAll('a[aria-label]').length >= 5) break; s = s.parentElement; }
       const out = []; s.querySelectorAll('a[aria-label]').forEach(a => { const t = clean(a.getAttribute('aria-label')); if (t && !out.includes(t)) out.push(t); });
