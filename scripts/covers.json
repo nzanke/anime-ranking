@@ -121,6 +121,11 @@
   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx216557-b72dAqbVEDO7.jpg",
   "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b1245-FpkLA2JEhOdi.png"
  },
+ "ゴルデンカムイ": {
+  "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/142343-NT4jnwUvBsY7.jpg",
+  "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx142343-o8gkjIF434qZ.jpg",
+  "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b124704-bndQyaj7X9dv.png"
+ },
  "ザファブル": {
   "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/166910-hmc3ZVLcnv9x.jpg",
   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx166910-wI4LacRXICtI.png",
@@ -336,6 +341,12 @@
   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx152677-gtJbgjE94lCN.png",
   "coverXL": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx152677-gtJbgjE94lCN.png",
   "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b161741-vkQIscqFltd9.png"
+ },
+ "新テニスの王子様u17worldcup決勝メンバ決定戦": {
+  "banner": null,
+  "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx199068-2afNaytl50Ko.png",
+  "coverXL": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx199068-2afNaytl50Ko.png",
+  "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b324-PEf2pMfTqx96.png"
  },
  "朱色の仮面": {
   "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/195571-UkdB06UpyL8k.jpg",
