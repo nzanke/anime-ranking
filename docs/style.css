@@ -249,3 +249,20 @@ main ul{line-height:1.9}
 @media (min-width:521px){.w-tbl{width:100%}}
 @media (max-width:520px){.w-name h2{font-size:17px}.w-tbl td.w-d,.w-tbl th.w-d{padding-left:8px;width:auto}.w-tbl td.w-t,.w-tbl th.w-t{width:32px}}
 @media (min-width:521px){.w-hero img{aspect-ratio:auto;height:200px}}
+
+/* デイリー／週間の切り替えと週間表 */
+.seg{display:inline-flex;background:var(--card);border-radius:999px;box-shadow:var(--shadow);padding:3px;margin:0 0 14px}
+.seg button{font-family:var(--disp);font-size:14px;border:0;background:none;color:var(--sub);padding:6px 18px;border-radius:999px;cursor:pointer}
+.seg button.on{background:var(--accent);color:#fff;font-weight:700}
+.dctl button[disabled]{opacity:.35;cursor:default}
+.wchips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.wchip{display:inline-grid;place-items:center;min-width:40px;height:36px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-family:var(--disp);font-size:13px;color:var(--fg)}
+.wchip img.logo{width:22px;height:22px;border-radius:6px}
+.wchip span{writing-mode:horizontal-tb !important;font-size:12px}
+.wchip.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.wk th.dh{font-family:var(--disp);font-size:12px;line-height:1.2;width:36px}
+.wk th.dh small{display:block;font-family:var(--num);font-weight:500;font-size:10px;color:var(--muted)}
+.wk th.dh.nodata{opacity:.4}
+@media (max-width:520px){.wchip{min-width:34px;height:32px;padding:0 6px}.wchip img.logo{width:18px;height:18px}.wk th.dh{width:22px;font-size:11px}}
+.seg{box-shadow:none;border:1px solid var(--line)}
+@media (max-width:520px){.wk th.dh small{display:none}.wk th.dh,.wk td.g-r{width:21px;min-width:21px;padding:5px 1px}.wk td.g-p,.wk th.g-p{width:34px}}

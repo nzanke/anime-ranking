@@ -83,6 +83,7 @@ const logo = s => `<img class="logo" alt="${D.services[s]}" src="https://www.goo
 const SHORT = { danime: ['dアニメ', '#e4573d'], unext: ['U-NEXT', '#222'], netflix: ['Netflix', '#e50914'], prime: ['Prime', '#1a98ff'],
   dmm: ['DMM', '#3d6fd9'], abema: ['ABEMA', '#3a3a3a'], hulu: ['Hulu', '#0f9d58'], tver: ['TVer', '#1a6cd8'], nico: ['ニコニコ', '#555'] };
 function grid() {
+  if (st.mode === 'week') return weekly();
   const day = D.lists[st.date] || {};
   const cols = svcs().filter(s => day[s]);
   let rows = totalOf(st.date);
@@ -108,9 +109,55 @@ function grid() {
     fresh.length && `<div class="mv"><b class="mv-h new">初登場</b>${fresh.map(([k]) => pill(k, '総合' + (tr.findIndex(x => x[0] === k) + 1) + '位')).join('')}</div>`,
   ].filter(Boolean);
   const kpi = blocks.length ? `<div class="moves">${blocks.join('')}</div>` : '';
-  $('#main').innerHTML = dateBar(grid) + kpi + `<div class="gwrap"><table class="g"><thead><tr><th class="g-n">順位</th><th class="g-t">${md(st.date)}付　作品</th>${head}<th class="g-p sv-h ${st.sort ? '' : 'on'}" data-sort="">合計<br>Pt</th></tr></thead><tbody>${body || ''}</tbody></table></div>
+  $('#main').innerHTML = modeBar() + dateBar(grid) + kpi + `<div class="gwrap"><table class="g"><thead><tr><th class="g-n">順位</th><th class="g-t">${md(st.date)}付　作品</th>${head}<th class="g-p sv-h ${st.sort ? '' : 'on'}" data-sort="">合計<br>Pt</th></tr></thead><tbody>${body || ''}</tbody></table></div>
     <p class="note">数字は各サービスでの順位（1〜3位は色付き）。合計Ptは各サービスで1位＝${MAXPT}点〜${MAXPT}位＝1点の合計です（Prime Video・Netflix・U-NEXT は視聴者数が多いため1.5倍）。列の見出しを押すとそのサービスの順位で並べ替え、作品名を押すと推移を見られます。</p>`;
   document.querySelectorAll('[data-sort]').forEach(h => h.onclick = () => { st.sort = h.dataset.sort || null; grid(); });
+  bindTitles();
+}
+
+// ── デイリー／週間の切り替え ──
+function modeBar() {
+  setTimeout(() => document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { st.mode = b.dataset.mode; if (st.mode === 'week' && !st.week) st.week = mondayOf(st.date); grid(); }));
+  return `<div class="seg">${[['day', 'デイリー'], ['week', '週間']].map(([v, t]) => `<button data-mode="${v}" class="${(st.mode || 'day') === v ? 'on' : ''}">${t}</button>`).join('')}</div>`;
+}
+const ymd = dt => dt.toISOString().slice(0, 10);
+const addDays = (d, n) => { const t = new Date(d + 'T00:00:00Z'); t.setUTCDate(t.getUTCDate() + n); return ymd(t); };
+const mondayOf = d => { const w = new Date(d + 'T00:00:00Z').getUTCDay(); return addDays(d, -((w + 6) % 7)); };
+
+// ── 週間ランキング（横軸は曜日） ──
+function weekly() {
+  if (!st.week) st.week = mondayOf(D.dates[D.dates.length - 1]);
+  const days = [0, 1, 2, 3, 4, 5, 6].map(i => addDays(st.week, i));
+  const have = days.filter(d => D.lists[d]);
+  const sv = st.wsvc && st.wsvc !== 'total' && D.services[st.wsvc] ? st.wsvc : 'total';
+  // 各日の順位と、週の点数
+  const rankOn = {}, score = {};
+  for (const d of have) {
+    if (sv === 'total') {
+      totalOf(d).forEach(([k, p], i) => { (rankOn[k] = rankOn[k] || {})[d] = i + 1; score[k] = (score[k] || 0) + p; });
+    } else {
+      ((D.lists[d] || {})[sv] || []).forEach((k, i) => { if (!k) return; (rankOn[k] = rankOn[k] || {})[d] = i + 1; if (i < MAXPT) score[k] = (score[k] || 0) + (MAXPT - i); });
+    }
+  }
+  const rows = Object.entries(score).sort((a, b) => b[1] - a[1]);
+  const maxP = rows.length ? rows[0][1] : 1;
+  const first = D.dates[0] ? mondayOf(D.dates[0]) : st.week, last = mondayOf(D.dates[D.dates.length - 1]);
+  const [, m1, d1] = days[0].split('-'), [, m2, d2] = days[6].split('-');
+  const chips = [['total', '総合']].concat(svcs().map(s => [s, D.services[s]])).map(([v, t]) =>
+    `<button class="wchip ${sv === v ? 'on' : ''}" data-ws="${v}" title="${t}">${v === 'total' ? '総合' : logo(v)}</button>`).join('');
+  const head = days.map((d, i) => `<th class="dh ${D.lists[d] ? '' : 'nodata'}">${'月火水木金土日'[i]}<small>${+d.split('-')[1]}/${+d.split('-')[2]}</small></th>`).join('');
+  const medal = i => i > 2 ? `${i + 1}` : `<b class="md md${i + 1}">${i + 1}</b>`;
+  const body = rows.map(([k, p], i) => `<tr><td class="g-n">${medal(i)}</td><td class="g-t" data-k="${esc(k)}" title="${esc(name(k))}">${i < 10 && (D.covers || {})[k] ? `<div class="bnw"><img class="cv wide" loading="lazy" alt="" src="${D.covers[k]}"><span>${esc(sname(k))}</span></div>` : `<span>${esc(sname(k))}</span>`}</td>` +
+    days.map(d => { const r = (rankOn[k] || {})[d]; return `<td class="g-r">${r ? `<i class="${r <= 3 ? 'r' + r : ''}">${r}</i>` : ''}</td>`; }).join('') +
+    `<td class="g-p"><span>${Math.round(p)}</span><u style="width:${Math.round(p / maxP * 100)}%"></u></td></tr>`).join('');
+  $('#main').innerHTML = modeBar() + `<div class="dbar"><div class="dday"><span>週間</span>${+m1}月${+d1}日〜${+m2}月${+d2}日</div>
+    <div class="dctl"><button id="wprev" aria-label="前の週" ${st.week <= first ? 'disabled' : ''}>‹</button><button id="wnext" aria-label="次の週" ${st.week >= last ? 'disabled' : ''}>›</button></div></div>
+    <div class="wchips">${chips}</div>
+    <div class="gwrap"><table class="g wk"><thead><tr><th class="g-n">順位</th><th class="g-t">${sv === 'total' ? '総合' : D.services[sv]}　作品</th>${head}<th class="g-p">週間<br>Pt</th></tr></thead><tbody>${body || ''}</tbody></table></div>
+    <p class="note">${sv === 'total' ? '各日の総合順位を並べています。週間Ptは各日の合計Ptを足したものです。' : `${D.services[sv]}での各日の順位を並べています。週間Ptは、各日の順位を1位＝${MAXPT}点〜${MAXPT}位＝1点にして足したものです。`}データのない日は、その日の欄が空いています（${have.length}日分）。作品名を押すと個別ページを見られます。</p>`;
+  document.querySelectorAll('[data-ws]').forEach(b => b.onclick = () => { st.wsvc = b.dataset.ws; weekly(); });
+  $('#wprev').onclick = () => { st.week = addDays(st.week, -7); weekly(); };
+  $('#wnext').onclick = () => { st.week = addDays(st.week, 7); weekly(); };
   bindTitles();
 }
 
