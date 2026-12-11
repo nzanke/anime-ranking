@@ -1,7 +1,7 @@
 name: build
 on:
   push:
-    paths: ['data/daily/**', 'scripts/build.py', 'scripts/aliases.json', 'scripts/anime_extra.json', 'scripts/short_names.json']
+    paths: ['data/daily/**', 'scripts/build.py', 'scripts/aliases.json', 'scripts/anime_extra.json', 'scripts/short_names.json', 'scripts/cover_crop.json']
 permissions:
   contents: write
 concurrency: { group: data-write }
