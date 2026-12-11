@@ -46,23 +46,44 @@ def covers(works):
         time.sleep(0.8)
     json.dump(cache, open(COVERS, 'w', encoding='utf-8'), ensure_ascii=False, indent=1, sort_keys=True)
     if asked: print(f'AniList に {asked} 件問い合わせ（画像あり {sum(1 for v in cache.values() if v)} 件）')
+    # 横長画像のない作品は、縦長の表紙（大きいサイズ）を取り直して、上の方を横長に切り出す
+    xl_q = 'query($s:String){Page(perPage:5){media(search:$s,type:ANIME,sort:SEARCH_MATCH){title{native romaji}coverImage{extraLarge}}}}'
+    asked_xl = 0
+    for k, v in cache.items():
+        if k not in works or not isinstance(v, dict) or v.get('banner') or 'coverXL' in v or asked_xl >= 30: continue
+        try:
+            req = urllib.request.Request('https://graphql.anilist.co', method='POST',
+                data=json.dumps({'query': xl_q, 'variables': {'s': works[k]}}).encode(),
+                headers={'Content-Type': 'application/json', 'Accept': 'application/json',
+                         'User-Agent': 'anime-ranking/1.0 (+https://nzanke.github.io/anime-ranking/)'})
+            ms = json.load(urllib.request.urlopen(req, timeout=20))['data']['Page']['media']
+        except Exception as e:
+            print('AniList に届かない:', str(e)[:80]); break
+        asked_xl += 1
+        hit = pick(ms, k) or (pick(ms, key(works[k].split(' ')[0])) if ' ' in works[k] else None)
+        v['coverXL'] = hit['coverImage']['extraLarge'] if hit else None
+        time.sleep(0.8)
+    json.dump(cache, open(COVERS, 'w', encoding='utf-8'), ensure_ascii=False, indent=1, sort_keys=True)
+    crop = json.load(open(COVER_CROP, encoding='utf-8')) if os.path.exists(COVER_CROP) else {}
     out = {}
     for k, v in cache.items():
-        if k not in works or not isinstance(v, dict) or not v.get('banner'): continue
-        out[k] = small_banner(v['banner'])
+        if k not in works or not isinstance(v, dict): continue
+        if v.get('banner'): out[k] = small_banner(v['banner'])
+        elif v.get('coverXL'): out[k] = small_banner(v['coverXL'], centering=(0.5, crop.get(works[k], crop.get(k, 0.22))))
     return out
 
-def small_banner(url):
+COVER_CROP = 'scripts/cover_crop.json'   # 表紙から切り出す高さ {作品名: 0〜1（0=いちばん上）}。既定は0.22
+def small_banner(url, centering=(0.5, 0.35)):
     """AniList の横長画像（横1900px前後）を 480x150 の WebP に縮めて docs/img/ に置く。作れないときは元の URL のまま"""
     import hashlib, io, urllib.request
-    name = 'img/' + hashlib.sha1(url.encode()).hexdigest()[:12] + '.webp'
+    name = 'img/' + hashlib.sha1((url + ('' if centering == (0.5, 0.35) else str(centering))).encode()).hexdigest()[:12] + '.webp'
     path = 'docs/' + name
     if os.path.exists(path): return name
     try:
         from PIL import Image, ImageOps
         req = urllib.request.Request(url, headers={'User-Agent': 'anime-ranking/1.0 (+https://nzanke.github.io/anime-ranking/)'})
         im = Image.open(io.BytesIO(urllib.request.urlopen(req, timeout=30).read())).convert('RGB')
-        im = ImageOps.fit(im, (480, 150), method=Image.LANCZOS, centering=(0.5, 0.35))
+        im = ImageOps.fit(im, (480, 150), method=Image.LANCZOS, centering=centering)
         os.makedirs('docs/img', exist_ok=True); im.save(path, 'WEBP', quality=68, method=6)
         return name
     except Exception as e:
