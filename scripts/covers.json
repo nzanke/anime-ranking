@@ -111,6 +111,12 @@
   "coverXL": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx188034-oRwVKBMezOOk.jpg",
   "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b62939-WXOAXdfAhHrF.png"
  },
+ "クッキングパパ": {
+  "banner": null,
+  "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx8123-wJO9M6IqTl4I.png",
+  "coverXL": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx8123-wJO9M6IqTl4I.png",
+  "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b291355-miidchUTKPt3.jpg"
+ },
  "クレヨンしんちゃん": {
   "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/966-J5CwLLTBs4OO.jpg",
   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/b966-QUCdKAk4ls9J.jpg",
