@@ -85,6 +85,7 @@
   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx207191-VgkIzfH92WoZ.jpg",
   "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b333958-UBRMP6RcZNBH.png"
  },
+ "アイカツアンコル": null,
  "アオのハコ": {
   "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/170942-v2GO5YNO0Q5I.jpg",
   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx170942-KKcLfQzV57nG.jpg",
@@ -294,6 +295,11 @@
   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx180082-IZAlf06G2VVm.png",
   "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b208618-ee8AUzoLPh8K.png"
  },
+ "千歳くんはラムネ瓶のなか千歳くんはラムネ瓶のなか2クル目": {
+  "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/180082-EoMpR2lHsD73.jpg",
+  "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx180082-IZAlf06G2VVm.png",
+  "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b208618-ee8AUzoLPh8K.png"
+ },
  "名探偵コナン": {
   "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/235-MTmiz0uB0fMd.jpg",
   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx235-MyYT7K3chBdO.jpg",
@@ -398,11 +404,13 @@
   "coverXL": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx186541-caYpLsLmbCh7.jpg",
   "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b303042-4OAPc4EL9Fmh.png"
  },
+ "総集編薬屋のひとりごと": null,
  "自称悪役令嬢な婚約者の観察記録": {
   "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/192808-iaS1GnOo5l3G.jpg",
   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx192808-tfrX4Gn2Y1Ye.jpg",
   "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b157124-BSGgYeG2kbkk.jpg"
  },
+ "蒼き伝承ウェルシュ&シェダ": null,
  "薬屋のひとりごと": {
   "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/161645-oqzTZYIvviWI.jpg",
   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx161645-QLbzHXiYRgV2.jpg",
