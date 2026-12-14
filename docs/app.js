@@ -40,7 +40,7 @@ function route() {
 function rankOf(date, svc, k) { const l = (D.lists[date] || {})[svc]; if (!l) return null; const i = k == null ? -1 : l.indexOf(k); return i < 0 ? null : i + 1; }
 function prevDate(date) { const i = D.dates.indexOf(date); return i > 0 ? D.dates[i - 1] : null; }
 
-function dateBar(onchange) {
+function dateBar(onchange, extra = '') {
   const opts = D.dates.slice().reverse().map(d => `<option ${d === st.date ? 'selected' : ''} value="${d}">${d}</option>`).join('');
   setTimeout(() => {
     $('#dsel').onchange = e => { st.date = e.target.value; onchange(); };
@@ -49,7 +49,7 @@ function dateBar(onchange) {
   });
   const [y, m, d] = st.date.split('-'); const w = '日月火水木金土'[new Date(st.date + 'T00:00:00+09:00').getDay()];
   // 日付の見出しそのものを、日付を選ぶボタンにする（見た目は見出し、押すと一覧が開く）
-  return `<div class="dbar"><label class="dday dpick"><span>${y}</span>${+m}月${+d}日<small>（${w}）</small><em>▾</em><select id="dsel" aria-label="日付を選ぶ">${opts}</select></label><div class="dctl"><button id="dprev" aria-label="前日">‹</button><button id="dnext" aria-label="翌日">›</button></div></div>`;
+  return `<div class="dbar"><label class="dday dpick"><span>${y}</span>${+m}月${+d}日<small>（${w}）</small><em>▾</em><select id="dsel" aria-label="日付を選ぶ">${opts}</select></label><div class="dctl"><button id="dprev" aria-label="前日">‹</button><button id="dnext" aria-label="翌日">›</button>${extra}</div></div>`;
 }
 function delta(date, svc, k, r) {
   const p = prevDate(date); if (!p || !(D.lists[p] || {})[svc]) return '<span class="d"></span>';
@@ -111,7 +111,7 @@ function grid() {
     fresh.length && `<div class="mv"><b class="mv-h new">初登場</b>${fresh.map(([k]) => pill(k, '総合' + (tr.findIndex(x => x[0] === k) + 1) + '位')).join('')}</div>`,
   ].filter(Boolean);
   const kpi = blocks.length ? `<div class="moves">${blocks.join('')}</div>` : '';
-  $('#main').innerHTML = modeBar() + dateBar(grid) + kpi + `<div class="gwrap"><table class="g"><thead><tr><th class="g-n">順位</th><th class="g-ch">変動</th><th class="g-t">${md(st.date)}付　作品</th>${head}<th class="g-p sv-h ${st.sort ? '' : 'on'}" data-sort="">PT</th></tr></thead><tbody>${body || ''}</tbody></table></div>
+  $('#main').innerHTML = dateBar(grid, modeBar()) + kpi + `<div class="gwrap"><table class="g"><thead><tr><th class="g-n">順位</th><th class="g-ch">変動</th><th class="g-t">${md(st.date)}付　作品</th>${head}<th class="g-p sv-h ${st.sort ? '' : 'on'}" data-sort="">PT</th></tr></thead><tbody>${body || ''}</tbody></table></div>
     <p class="note">数字は各サービスでの順位（1〜3位は色付き）。合計Ptは各サービスで1位＝${MAXPT}点〜${MAXPT}位＝1点の合計です（Prime Video・Netflix・U-NEXT は視聴者数が多いため1.5倍）。列の見出しを押すとそのサービスの順位で並べ替え、作品名を押すと推移を見られます。</p>`;
   document.querySelectorAll('[data-sort]').forEach(h => h.onclick = () => { st.sort = h.dataset.sort || null; grid(); });
   bindTitles();
@@ -127,9 +127,8 @@ function modeBar() {   // デイリー／週間の切り替えと「表示方法
     $('#wbtn').onclick = () => { view.wrap = !view.wrap; saveView(); };
   });
   const opt = (id, on, t) => `<button id="${id}" class="vopt${on ? ' act' : ''}" aria-pressed="${on}">${t}</button>`;
-  return `<div class="tools">
-    <div class="vwrap"><button id="vbtn" class="pbtn${!view.img || view.wrap ? ' act' : ''}" aria-haspopup="true" aria-expanded="false">表示方法</button>
-    <div id="vpanel" class="vpanel" hidden>${opt('ibtn', view.img, '画像表示')}${opt('wbtn', view.wrap, 'タイトル全表示')}</div></div></div>`;
+  return `<div class="vwrap"><button id="vbtn" class="pbtn${!view.img || view.wrap ? ' act' : ''}" aria-haspopup="true" aria-expanded="false">表示方法</button>
+    <div id="vpanel" class="vpanel" hidden>${opt('ibtn', view.img, '画像表示')}${opt('wbtn', view.wrap, 'タイトル全表示')}</div></div>`;
 }
 // 表示方法（画像・タイトルの折り返し）。ブラウザーに覚えさせる
 const view = { img: true, wrap: false };
@@ -175,8 +174,8 @@ function weekly() {
     `<td class="g-p"><span>${Math.round(p)}</span></td></tr>`).join('');
   const weeks = []; for (let w = last; w >= first; w = addDays(w, -7)) weeks.push(w);
   const wopts = weeks.map(w => { const e = addDays(w, 6); return `<option value="${w}" ${w === st.week ? 'selected' : ''}>${+w.split('-')[1]}/${+w.split('-')[2]}〜${+e.split('-')[1]}/${+e.split('-')[2]}</option>`; }).join('');
-  $('#main').innerHTML = modeBar() + `<div class="dbar"><label class="dday dpick"><span>週間</span>${+m1}月${+d1}日〜${+m2}月${+d2}日<em>▾</em><select id="wsel" aria-label="週を選ぶ">${wopts}</select></label>
-    <div class="dctl"><button id="wprev" aria-label="前の週" ${st.week <= first ? 'disabled' : ''}>‹</button><button id="wnext" aria-label="次の週" ${st.week >= last ? 'disabled' : ''}>›</button></div></div>
+  $('#main').innerHTML = `<div class="dbar"><label class="dday dpick"><span>週間</span>${+m1}月${+d1}日〜${+m2}月${+d2}日<em>▾</em><select id="wsel" aria-label="週を選ぶ">${wopts}</select></label>
+    <div class="dctl"><button id="wprev" aria-label="前の週" ${st.week <= first ? 'disabled' : ''}>‹</button><button id="wnext" aria-label="次の週" ${st.week >= last ? 'disabled' : ''}>›</button>${modeBar()}</div></div>
     <div class="wchips">${chips}</div>
     <div class="gwrap"><table class="g wk"><thead><tr><th class="g-n">順位</th><th class="g-t">${sv === 'total' ? '総合' : D.services[sv]}　作品</th>${head}<th class="g-p">PT</th></tr></thead><tbody>${body || ''}</tbody></table></div>
     <p class="note">${sv === 'total' ? '各日の総合順位を並べています。週間Ptは各日の合計Ptを足したものです。' : `${D.services[sv]}での各日の順位を並べています。週間Ptは、各日の順位を1位＝${MAXPT}点〜${MAXPT}位＝1点にして足したものです。`}データのない日は、その日の欄が空いています（${have.length}日分）。作品名を押すと個別ページを見られます。</p>`;

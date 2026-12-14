@@ -361,3 +361,7 @@ body.noimg .g td.g-t .bnw{min-height:0}
 .dpick em{font-style:normal;font-size:.55em;color:var(--muted);margin-left:6px;vertical-align:.25em}
 .dpick select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
 .dpick:hover em{color:var(--fg)}
+
+.dctl .vwrap{margin-left:4px}
+.dctl .pbtn{height:40px}
+@media (max-width:520px){.dctl{gap:6px}.dctl .pbtn{padding:0 12px;font-size:13px}.dctl button{width:36px;height:36px}.dctl .pbtn{width:auto;height:36px}}
