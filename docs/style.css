@@ -347,3 +347,9 @@ body.noimg .g td.g-t .bnw{min-height:0}
 .g td.g-p u{display:none}
 .g td.g-n{width:52px}
 @media (max-width:520px){.g td.g-n{width:auto;padding:4px 3px}.g td.g-n small.ch{font-size:9px;margin-left:2px;letter-spacing:-.03em}}
+
+/* 変動は順位と別の列に */
+.g td.g-n{width:40px}
+.g td.g-ch,.g th.g-ch{width:40px;text-align:center;white-space:nowrap}
+.g td.g-ch small.ch{display:inline;margin:0;font-size:11px;vertical-align:0}
+@media (max-width:520px){.g td.g-n{width:22px;padding:4px 2px}.g td.g-ch,.g th.g-ch{width:26px;padding:4px 1px;font-size:10px}.g td.g-ch small.ch{font-size:9px;letter-spacing:-.04em}}
