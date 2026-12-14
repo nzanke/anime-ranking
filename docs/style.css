@@ -365,3 +365,7 @@ body.noimg .g td.g-t .bnw{min-height:0}
 .dctl .vwrap{margin-left:4px}
 .dctl .pbtn{height:40px}
 @media (max-width:520px){.dctl{gap:6px}.dctl .pbtn{padding:0 12px;font-size:13px}.dctl button{width:36px;height:36px}.dctl .pbtn{width:auto;height:36px}}
+/* 日付の行の「表示方法」と小窓の選択肢は、丸いボタンの指定を受けない */
+.dctl .pbtn,.dctl .pbtn.act{width:auto;height:40px;border-radius:20px;padding:0 16px;font-size:14px;white-space:nowrap;line-height:1}
+.dctl .vpanel .vopt{width:100%;height:auto;border-radius:4px;font-size:14px;line-height:1.5;padding:8px 12px}
+@media (max-width:520px){.dctl .pbtn,.dctl .pbtn.act{height:36px;padding:0 12px;font-size:13px}}
