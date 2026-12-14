@@ -420,3 +420,4 @@ body.noimg .g td.g-t .bnw{min-height:0}
 @media (max-width:520px){.g th,.g td{padding:4px 2px}.g td.g-t{padding:4px}.g th.g-t{padding-left:4px}.g th.g-p,.g td.g-p{padding-right:4px}}
 .sv-h.on::after{margin:4px auto 0}
 .g th.g-p.on::after{margin:4px 0 0 auto}
+@media (max-width:520px){.moves{display:none}}
