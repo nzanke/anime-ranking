@@ -369,3 +369,8 @@ body.noimg .g td.g-t .bnw{min-height:0}
 .dctl .pbtn,.dctl .pbtn.act{width:auto;height:40px;border-radius:20px;padding:0 16px;font-size:14px;white-space:nowrap;line-height:1}
 .dctl .vpanel .vopt{width:100%;height:auto;border-radius:4px;font-size:14px;line-height:1.5;padding:8px 12px}
 @media (max-width:520px){.dctl .pbtn,.dctl .pbtn.act{height:36px;padding:0 12px;font-size:13px}}
+/* サイト全体を角に近づける（角の丸みは 2px にそろえる） */
+*,*::before,*::after{border-radius:2px !important}
+@media (max-width:520px){.dbar{flex-wrap:nowrap}.wkbar .dday{font-size:17px;white-space:nowrap}.wkbar .dctl{gap:4px}.wkbar .dctl button{width:32px;height:32px}.wkbar .dctl .pbtn{height:32px;padding:0 8px;font-size:12px}}
+@media (max-width:520px){.wkbar .dday{font-size:15px}.wkbar .dday span{font-size:11px}.wkbar .dctl button{width:30px;height:30px}.wkbar .dctl .pbtn{height:30px;padding:0 8px}}
+@media (max-width:520px){.wkbar .dctl button.pbtn{width:auto}}

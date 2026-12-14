@@ -174,7 +174,7 @@ function weekly() {
     `<td class="g-p"><span>${Math.round(p)}</span></td></tr>`).join('');
   const weeks = []; for (let w = last; w >= first; w = addDays(w, -7)) weeks.push(w);
   const wopts = weeks.map(w => { const e = addDays(w, 6); return `<option value="${w}" ${w === st.week ? 'selected' : ''}>${+w.split('-')[1]}/${+w.split('-')[2]}〜${+e.split('-')[1]}/${+e.split('-')[2]}</option>`; }).join('');
-  $('#main').innerHTML = `<div class="dbar"><label class="dday dpick"><span>週間</span>${+m1}月${+d1}日〜${+m2}月${+d2}日<em>▾</em><select id="wsel" aria-label="週を選ぶ">${wopts}</select></label>
+  $('#main').innerHTML = `<div class="dbar wkbar"><label class="dday dpick"><span>週間</span>${+m1}月${+d1}日〜${+m2}月${+d2}日<em>▾</em><select id="wsel" aria-label="週を選ぶ">${wopts}</select></label>
     <div class="dctl"><button id="wprev" aria-label="前の週" ${st.week <= first ? 'disabled' : ''}>‹</button><button id="wnext" aria-label="次の週" ${st.week >= last ? 'disabled' : ''}>›</button>${modeBar()}</div></div>
     <div class="wchips">${chips}</div>
     <div class="gwrap"><table class="g wk"><thead><tr><th class="g-n">順位</th><th class="g-t">${sv === 'total' ? '総合' : D.services[sv]}　作品</th>${head}<th class="g-p">PT</th></tr></thead><tbody>${body || ''}</tbody></table></div>
