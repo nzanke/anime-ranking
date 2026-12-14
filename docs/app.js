@@ -95,7 +95,7 @@ function grid() {
     const d = j - i; return d > 0 ? `<small class="ch up">↑${d}</small>` : d < 0 ? `<small class="ch down">↓${-d}</small>` : ''; };
   const medal = i => st.sort || i > 2 ? `${st.sort ? '' : i + 1}` : `<b class="md md${i + 1}">${i + 1}</b>`;
   const body = rows.map(([k, p], i) => `<tr${i >= 10 ? ' class="one"' : ''}><td class="g-n">${medal(i)}${chg(k, i)}</td><td class="g-t" data-k="${esc(k)}" title="${esc(name(k))}">${i < 10 && (D.covers || {})[k] ? (D.covers[k] ? `<div class="bnw"><img class="cv wide" loading="lazy" alt="" src="${D.covers[k]}"><span>${esc(sname(k))}</span></div>` : `<span>${esc(sname(k))}</span>`) : `<span>${esc(sname(k))}</span>`}</td>` +
-    cols.map(s => { const r = rankOf(st.date, s, k); return `<td class="g-r">${r ? `<i class="${r <= 3 ? 'r' + r : ''}">${r}</i>` : ''}</td>`; }).join('') + `<td class="g-p"><span>${Math.round(p)}</span><u style="width:${Math.round(p / maxP * 100)}%"></u></td></tr>`).join('');
+    cols.map(s => { const r = rankOf(st.date, s, k); return `<td class="g-r">${r ? `<i class="${r <= 3 ? 'r' + r : ''}">${r}</i>` : ''}</td>`; }).join('') + `<td class="g-p"><span>${Math.round(p)}</span></td></tr>`).join('');
   // きょうの動き（表だけでは読み取りにくいこと）
   const pd = prevDate(st.date), prevT = pd && D.lists[pd] ? totalOf(pd) : null;
   const prevRank = k => { if (!prevT) return null; const i = prevT.findIndex(x => x[0] === k); return i < 0 ? null : i + 1; };
@@ -170,7 +170,7 @@ function weekly() {
   const medal = i => i > 2 ? `${i + 1}` : `<b class="md md${i + 1}">${i + 1}</b>`;
   const body = rows.map(([k, p], i) => `<tr${i >= 10 ? ' class="one"' : ''}><td class="g-n">${medal(i)}</td><td class="g-t" data-k="${esc(k)}" title="${esc(name(k))}">${i < 10 && (D.covers || {})[k] ? `<div class="bnw"><img class="cv wide" loading="lazy" alt="" src="${D.covers[k]}"><span>${esc(sname(k))}</span></div>` : `<span>${esc(sname(k))}</span>`}</td>` +
     days.map(d => { const r = (rankOn[k] || {})[d]; return `<td class="g-r">${r ? `<i class="${r <= 3 ? 'r' + r : ''}">${r}</i>` : ''}</td>`; }).join('') +
-    `<td class="g-p"><span>${Math.round(p)}</span><u style="width:${Math.round(p / maxP * 100)}%"></u></td></tr>`).join('');
+    `<td class="g-p"><span>${Math.round(p)}</span></td></tr>`).join('');
   $('#main').innerHTML = modeBar() + `<div class="dbar"><div class="dday"><span>週間</span>${+m1}月${+d1}日〜${+m2}月${+d2}日</div>
     <div class="dctl"><button id="wprev" aria-label="前の週" ${st.week <= first ? 'disabled' : ''}>‹</button><button id="wnext" aria-label="次の週" ${st.week >= last ? 'disabled' : ''}>›</button></div></div>
     <div class="wchips">${chips}</div>
