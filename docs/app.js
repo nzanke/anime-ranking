@@ -48,7 +48,8 @@ function dateBar(onchange) {
     $('#dnext').onclick = () => { const i = D.dates.indexOf(st.date); if (i < D.dates.length - 1) { st.date = D.dates[i + 1]; onchange(); } };
   });
   const [y, m, d] = st.date.split('-'); const w = '日月火水木金土'[new Date(st.date + 'T00:00:00+09:00').getDay()];
-  return `<div class="dbar"><div class="dday"><span>${y}</span>${+m}月${+d}日<small>（${w}）</small></div><div class="dctl"><button id="dprev" aria-label="前日">‹</button><select id="dsel">${opts}</select><button id="dnext" aria-label="翌日">›</button></div></div>`;
+  // 日付の見出しそのものを、日付を選ぶボタンにする（見た目は見出し、押すと一覧が開く）
+  return `<div class="dbar"><label class="dday dpick"><span>${y}</span>${+m}月${+d}日<small>（${w}）</small><em>▾</em><select id="dsel" aria-label="日付を選ぶ">${opts}</select></label><div class="dctl"><button id="dprev" aria-label="前日">‹</button><button id="dnext" aria-label="翌日">›</button></div></div>`;
 }
 function delta(date, svc, k, r) {
   const p = prevDate(date); if (!p || !(D.lists[p] || {})[svc]) return '<span class="d"></span>';
@@ -172,12 +173,15 @@ function weekly() {
   const body = rows.map(([k, p], i) => `<tr${i >= 10 ? ' class="one"' : ''}><td class="g-n">${medal(i)}</td><td class="g-t" data-k="${esc(k)}" title="${esc(name(k))}">${i < 10 && (D.covers || {})[k] ? `<div class="bnw"><img class="cv wide" loading="lazy" alt="" src="${D.covers[k]}"><span>${esc(sname(k))}</span></div>` : `<span>${esc(sname(k))}</span>`}</td>` +
     days.map(d => { const r = (rankOn[k] || {})[d]; return `<td class="g-r">${r ? `<i class="${r <= 3 ? 'r' + r : ''}">${r}</i>` : ''}</td>`; }).join('') +
     `<td class="g-p"><span>${Math.round(p)}</span></td></tr>`).join('');
-  $('#main').innerHTML = modeBar() + `<div class="dbar"><div class="dday"><span>週間</span>${+m1}月${+d1}日〜${+m2}月${+d2}日</div>
+  const weeks = []; for (let w = last; w >= first; w = addDays(w, -7)) weeks.push(w);
+  const wopts = weeks.map(w => { const e = addDays(w, 6); return `<option value="${w}" ${w === st.week ? 'selected' : ''}>${+w.split('-')[1]}/${+w.split('-')[2]}〜${+e.split('-')[1]}/${+e.split('-')[2]}</option>`; }).join('');
+  $('#main').innerHTML = modeBar() + `<div class="dbar"><label class="dday dpick"><span>週間</span>${+m1}月${+d1}日〜${+m2}月${+d2}日<em>▾</em><select id="wsel" aria-label="週を選ぶ">${wopts}</select></label>
     <div class="dctl"><button id="wprev" aria-label="前の週" ${st.week <= first ? 'disabled' : ''}>‹</button><button id="wnext" aria-label="次の週" ${st.week >= last ? 'disabled' : ''}>›</button></div></div>
     <div class="wchips">${chips}</div>
     <div class="gwrap"><table class="g wk"><thead><tr><th class="g-n">順位</th><th class="g-t">${sv === 'total' ? '総合' : D.services[sv]}　作品</th>${head}<th class="g-p">PT</th></tr></thead><tbody>${body || ''}</tbody></table></div>
     <p class="note">${sv === 'total' ? '各日の総合順位を並べています。週間Ptは各日の合計Ptを足したものです。' : `${D.services[sv]}での各日の順位を並べています。週間Ptは、各日の順位を1位＝${MAXPT}点〜${MAXPT}位＝1点にして足したものです。`}データのない日は、その日の欄が空いています（${have.length}日分）。作品名を押すと個別ページを見られます。</p>`;
   document.querySelectorAll('[data-ws]').forEach(b => b.onclick = () => { st.wsvc = b.dataset.ws; weekly(); });
+  $('#wsel').onchange = e => { st.week = e.target.value; weekly(); };
   $('#wprev').onclick = () => { st.week = addDays(st.week, -7); weekly(); };
   $('#wnext').onclick = () => { st.week = addDays(st.week, 7); weekly(); };
   bindTitles();
