@@ -337,7 +337,7 @@ body.wrapt .g td.g-t{height:auto}
 body.wrapt .g td.g-t .bnw{height:auto;min-height:52px}
 @media (max-width:520px){
   body.noimg .g td.g-t:has(.bnw){padding:4px}
-  body.wrapt .g td.g-t .bnw span{padding:6px 8px}
+  body.wrapt:not(.noimg) .g td.g-t .bnw span{padding:6px 8px}
 }
 body.noimg .g td.g-t .bnw{min-height:0}
 
