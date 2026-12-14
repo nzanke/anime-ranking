@@ -424,3 +424,9 @@ body.noimg .g td.g-t .bnw{min-height:0}
 /* 画像オフ（タイトル全表示オフ）のときは、上位10も作品名を1行に */
 body.noimg:not(.wrapt) .g td.g-t{height:auto}
 body.noimg:not(.wrapt) .g td.g-t span{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;max-height:none;height:auto;word-break:break-all}
+/* スマホ：各サービスの列に余裕を持たせる */
+@media (max-width:520px){
+  .g td.g-r,.g th.sv-h,.wk th.dh,.wk td.g-r{width:26px;min-width:26px;padding:4px 2px}
+  .g td.g-r i{min-width:20px;height:20px}
+  .sv-h img.logo{width:18px;height:18px}
+}
