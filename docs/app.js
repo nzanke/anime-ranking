@@ -97,7 +97,7 @@ function grid() {
   const chg = (k, i) => { if (st.sort || !pT) return ''; const j = pT.findIndex(x => x[0] === k); if (j < 0) return '<small class="ch new">NEW</small>';
     const d = j - i; return d > 0 ? `<small class="ch up">↑${d}</small>` : d < 0 ? `<small class="ch down">↓${-d}</small>` : ''; };
   const medal = i => st.sort || i > 2 ? `${st.sort ? '' : i + 1}` : `<b class="md md${i + 1}">${i + 1}</b>`;
-  const body = rows.map(([k, p], i) => `<tr${i >= 10 ? ' class="one"' : ''}><td class="g-n">${medal(i)}</td><td class="g-ch">${chg(k, i)}</td><td class="g-t" data-k="${esc(k)}" title="${esc(name(k))}">${i < 10 && (D.covers || {})[k] ? (D.covers[k] ? `<div class="bnw"><img class="cv wide" loading="lazy" alt="" src="${D.covers[k]}"><span>${esc(sname(k))}</span></div>` : `<span>${esc(sname(k))}</span>`) : `<span>${esc(sname(k))}</span>`}</td>` +
+  const body = rows.map(([k, p], i) => `<tr${i >= 10 ? ' class="one"' : ''}><td class="g-n">${medal(i)}</td><td class="g-t" data-k="${esc(k)}" title="${esc(name(k))}">${i < 10 && (D.covers || {})[k] ? (D.covers[k] ? `<div class="bnw"><img class="cv wide" loading="lazy" alt="" src="${D.covers[k]}"><span>${esc(sname(k))}</span></div>` : `<span>${esc(sname(k))}</span>`) : `<span>${esc(sname(k))}</span>`}</td>` +
     cols.map(s => { const r = rankOf(st.date, s, k); return `<td class="g-r">${r ? `<i class="${r <= 3 ? 'r' + r : ''}">${r}</i>` : ''}</td>`; }).join('') + `<td class="g-p"><span>${Math.round(p)}</span></td></tr>`).join('');
   // きょうの動き（表だけでは読み取りにくいこと）
   const pd = prevDate(st.date), prevT = pd && D.lists[pd] ? totalOf(pd) : null;
@@ -111,7 +111,7 @@ function grid() {
     fresh.length && `<div class="mv"><b class="mv-h new">初登場</b>${fresh.map(([k]) => pill(k, '総合' + (tr.findIndex(x => x[0] === k) + 1) + '位')).join('')}</div>`,
   ].filter(Boolean);
   const kpi = blocks.length ? `<div class="moves">${blocks.join('')}</div>` : '';
-  $('#main').innerHTML = dateBar(grid, modeBar()) + kpi + `<div class="gwrap"><table class="g"><thead><tr><th class="g-n">順位</th><th class="g-ch">変動</th><th class="g-t">${md(st.date)}付　作品</th>${head}<th class="g-p sv-h ${st.sort ? '' : 'on'}" data-sort="">PT</th></tr></thead><tbody>${body || ''}</tbody></table></div>
+  $('#main').innerHTML = dateBar(grid, modeBar()) + kpi + `<div class="gwrap"><table class="g"><thead><tr><th class="g-n">順位</th><th class="g-t">${md(st.date)}付　作品</th>${head}<th class="g-p sv-h ${st.sort ? '' : 'on'}" data-sort="">PT</th></tr></thead><tbody>${body || ''}</tbody></table></div>
     <p class="note">数字は各サービスでの順位（1〜3位は色付き）。合計Ptは各サービスで1位＝${MAXPT}点〜${MAXPT}位＝1点の合計です（Prime Video・Netflix・U-NEXT は視聴者数が多いため1.5倍）。列の見出しを押すとそのサービスの順位で並べ替え、作品名を押すと推移を見られます。</p>`;
   document.querySelectorAll('[data-sort]').forEach(h => h.onclick = () => { st.sort = h.dataset.sort || null; grid(); });
   bindTitles();

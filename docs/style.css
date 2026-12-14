@@ -376,3 +376,47 @@ body.noimg .g td.g-t .bnw{min-height:0}
 @media (max-width:520px){.wkbar .dctl button.pbtn{width:auto}}
 /* スマホ幅のときだけページ全体を85％に縮める */
 @media (max-width:520px){html{zoom:.85}}
+
+/* ===== 間隔と揃えの基本（2026-12） =====
+   間隔は 4・8・12・16・24px の5段階だけを使う。ブロックどうしの間隔は PC 16px／スマホ 12px。
+   上部の帯・本文・表の左右の端をそろえ、並んだものは上下の中央でそろえる。ボタンの高さは PC 40px／スマホ 32px。 */
+:root{--gap:16px;--pad:24px;--btn:40px}
+@media (max-width:520px){:root{--gap:12px;--pad:12px;--btn:32px}}
+.top-in,.wrap,.foot{max-width:880px;padding-left:var(--pad);padding-right:var(--pad)}
+.top-in{padding-top:var(--gap)}
+.wrap{padding-top:var(--gap);padding-bottom:24px}
+.foot{padding-top:var(--gap);padding-bottom:24px}
+/* 上部の帯：サイト名と「このサイトについて」を上下中央でそろえる */
+.brand{min-height:40px;padding-right:180px}
+.info{top:var(--gap);right:var(--pad);height:40px;display:flex;align-items:center}
+.nav{margin-top:var(--gap);gap:4px}
+.nav a{padding:12px 16px}
+@media (max-width:520px){.brand{padding-right:40px}.nav a{padding:8px 16px}}
+/* ブロックどうしの間隔をそろえる（下側だけで取る） */
+.dbar,.moves,.wchips,.tools,.chips,.bar,.sel{margin:0 0 var(--gap)}
+.gwrap+.note{margin-top:var(--gap)}
+.note{margin-bottom:0}
+.moves{gap:8px}
+.mv{padding:8px 12px;gap:8px}
+.mv-h{margin-right:4px}
+/* 日付の行：見出しとボタンを上下中央でそろえる */
+.dbar{align-items:center}
+.dctl{gap:8px;align-items:center}
+.dctl button{width:var(--btn);height:var(--btn)}
+.dctl .pbtn,.dctl .pbtn.act,.dctl button.pbtn{width:auto;height:var(--btn);padding:0 16px}
+@media (max-width:520px){.dctl{gap:4px}.dctl .pbtn,.dctl .pbtn.act,.dctl button.pbtn{padding:0 12px}
+  .wkbar .dctl button{width:var(--btn);height:var(--btn)}.wkbar .dctl button.pbtn{width:auto;height:var(--btn)}}
+/* 週間のサービス選び：同じ大きさの四角を1行に */
+.wchips{gap:8px;flex-wrap:wrap}
+.wchip{height:var(--btn);min-width:var(--btn);padding:0 8px}
+@media (max-width:520px){.wchips{gap:4px;flex-wrap:nowrap}.wchip{flex:1 1 0;min-width:0;padding:0}.wchip img.logo{width:18px;height:18px}}
+/* 表：マスの中身は上下中央。数字は中央、PT は右、作品名は左。見出しも同じ揃え */
+.g th,.g td{vertical-align:middle}
+.g th.g-n,.g td.g-n,.g th.g-ch,.g td.g-ch,.g td.g-r,.g th.sv-h,.wk th.dh{text-align:center}
+.g th.g-t,.g td.g-t{text-align:left}
+.g th.g-p,.g td.g-p{text-align:right}
+.g thead th{padding-top:8px;padding-bottom:8px}
+@media (min-width:521px){.g th,.g td{padding:8px}.g th.g-p,.g td.g-p{padding-right:12px}}
+@media (max-width:520px){.g th,.g td{padding:4px 2px}.g td.g-t{padding:4px}.g th.g-t{padding-left:4px}.g th.g-p,.g td.g-p{padding-right:4px}}
+.sv-h.on::after{margin:4px auto 0}
+.g th.g-p.on::after{margin:4px 0 0 auto}
