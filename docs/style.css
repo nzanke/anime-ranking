@@ -266,3 +266,41 @@ main ul{line-height:1.9}
 @media (max-width:520px){.wchip{min-width:34px;height:32px;padding:0 6px}.wchip img.logo{width:18px;height:18px}.wk th.dh{width:22px;font-size:11px}}
 .seg{box-shadow:none;border:1px solid var(--line)}
 @media (max-width:520px){.wk th.dh small{display:none}.wk th.dh,.wk td.g-r{width:21px;min-width:21px;padding:5px 1px}.wk td.g-p,.wk th.g-p{width:34px}}
+
+/* ===== 黒基調・セル風（ラノベ注目度ランキングにそろえる 2026-12） ===== */
+:root{--fg:#16181d;--sub:#4b5160;--muted:#7a8090;--bg:#f4f5f7;--card:#fff;
+  --line:#d5d9e0;--line-strong:#b9bfca;--head:#eceef2;--row-alt:#fafbfc;--hover:#fff6ec;
+  --navy:#0d0d0d;--navy2:#0d0d0d;--accent:#e8590c;--accent-soft:#fff0e6;
+  --hot1:#e03131;--hot2:#f76707;--hot3:#fcc419;--shadow:none}
+@media (prefers-color-scheme:dark){:root{--fg:#e9ebf1;--sub:#b3b9c6;--muted:#8a90a0;--bg:#101114;--card:#181a1f;
+  --line:#30343d;--line-strong:#454b57;--head:#20232a;--row-alt:#1b1d22;--hover:#2a2118;--navy:#000;--navy2:#000;--accent:#ff922b;--accent-soft:#2a2118}}
+.top{background:var(--navy)}
+/* 影をやめて枠線に */
+.gwrap,.card,.mv,.chip,.sel span,.chart,.w-hero,.dctl button,.dctl select,.seg,.wchip,.w-trend,.sugg{box-shadow:none}
+.mv,.chart,.w-hero,.dctl button,.dctl select,.chip{border:1px solid var(--line)}
+/* 表：すべてのマスに線 */
+.gwrap{border:1px solid var(--line-strong);border-radius:8px}
+table.g{border-collapse:collapse}
+.g th,.g td{border:1px solid var(--line)}
+.g tr>*:first-child{border-left:0}.g tr>*:last-child{border-right:0}
+.g thead tr:first-child>*{border-top:0}.g tbody tr:last-child>*{border-bottom:0}
+.g thead th{background:var(--head);border-bottom:1px solid var(--line-strong);color:var(--sub)}
+.g tbody tr:nth-child(even){background:var(--row-alt)}
+.g tbody tr:hover{background:var(--hover)}
+.g td.g-n,.g td.g-p{background:transparent}
+@media (min-width:521px){.g th,.g td{padding:8px}}
+/* 上位の色：赤・オレンジ・黄 */
+.g td.g-r i.r1{background:var(--hot1);color:#fff}
+.g td.g-r i.r2{background:var(--hot2);color:#fff}
+.g td.g-r i.r3{background:var(--hot3);color:#3d2c00}
+.g td.g-p u{background:var(--hot2);opacity:.45}
+/* 選択中は黒地 */
+.seg{border:1px solid var(--line);border-radius:20px}
+.seg button.on{background:var(--fg);color:var(--card)}
+.wchip.on{border-color:var(--fg);box-shadow:0 0 0 1px var(--fg)}
+.chip.on{background:var(--fg);border-color:var(--fg);color:var(--card)}
+.sv-h.on{color:var(--fg)}.sv-h.on::after{background:var(--fg)}
+.mv-h.new{background:var(--hot2)}
+.w-trend{background:var(--fg);color:var(--card)}
+.mark{background:#ffd166;color:#0d0d0d}
+.g td.g-t:has(img.cv){display:table-cell}
