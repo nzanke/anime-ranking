@@ -374,3 +374,5 @@ body.noimg .g td.g-t .bnw{min-height:0}
 @media (max-width:520px){.dbar{flex-wrap:nowrap}.wkbar .dday{font-size:17px;white-space:nowrap}.wkbar .dctl{gap:4px}.wkbar .dctl button{width:32px;height:32px}.wkbar .dctl .pbtn{height:32px;padding:0 8px;font-size:12px}}
 @media (max-width:520px){.wkbar .dday{font-size:15px}.wkbar .dday span{font-size:11px}.wkbar .dctl button{width:30px;height:30px}.wkbar .dctl .pbtn{height:30px;padding:0 8px}}
 @media (max-width:520px){.wkbar .dctl button.pbtn{width:auto}}
+/* スマホ幅のときだけページ全体を85％に縮める */
+@media (max-width:520px){html{zoom:.85}}
