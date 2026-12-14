@@ -313,3 +313,30 @@ table.g{border-collapse:collapse}
 /* 11位以下は作品名を1行に（収まらない分は「…」） */
 .g tr.one td.g-t{height:auto}
 .g tr.one td.g-t > span{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;max-height:none;word-break:break-all}
+
+/* 「表示方法」ボタンと選択肢の窓（ラノベ注目度ランキングと同じ） */
+.tools{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.tools .seg{margin:0}
+.vwrap{position:relative;display:inline-block}
+.pbtn{height:40px;font:14px/1 var(--disp);padding:0 16px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+.pbtn.act{background:var(--fg);border-color:var(--fg);color:var(--card);font-weight:700}
+.vpanel{position:absolute;top:calc(100% + 8px);right:0;z-index:30;min-width:180px;padding:8px;display:flex;flex-direction:column;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:4px}
+.vpanel[hidden]{display:none}
+.vpanel .vopt{display:flex;align-items:center;gap:8px;width:100%;padding:8px 12px;border:0;border-radius:4px;background:none;color:var(--fg);font:14px/1.5 var(--disp);text-align:left;white-space:nowrap;cursor:pointer}
+.vpanel .vopt::before{content:"";flex:0 0 auto;width:16px;height:16px;border:1px solid var(--line-strong);border-radius:2px;background:var(--card)}
+.vpanel .vopt.act::before{background:var(--fg);border-color:var(--fg);box-shadow:inset 0 0 0 3px var(--card)}
+.vpanel .vopt:hover{background:var(--hover)}
+/* 画像オフ：画像を出さず、作品名だけにする */
+body.noimg .g td.g-t img.cv{display:none}
+body.noimg .g td.g-t .bnw{display:block;height:auto;border-radius:0}
+body.noimg .g td.g-t .bnw::after{display:none}
+body.noimg .g td.g-t .bnw span{color:inherit;text-shadow:none;padding:0;font-weight:inherit}
+/* タイトル全表示：省かずに最後まで折り返す */
+body.wrapt .g td.g-t span,body.wrapt .g tr.one td.g-t > span{display:block;-webkit-line-clamp:unset;max-height:none;height:auto;overflow:visible}
+body.wrapt .g td.g-t{height:auto}
+body.wrapt .g td.g-t .bnw{height:auto;min-height:52px}
+@media (max-width:520px){
+  body.noimg .g td.g-t:has(.bnw){padding:4px}
+  body.wrapt .g td.g-t .bnw span{padding:6px 8px}
+}
+body.noimg .g td.g-t .bnw{min-height:0}

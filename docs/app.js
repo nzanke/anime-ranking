@@ -115,10 +115,32 @@ function grid() {
 }
 
 // ── デイリー／週間の切り替え ──
-function modeBar() {
-  setTimeout(() => document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { st.mode = b.dataset.mode; if (st.mode === 'week' && !st.week) st.week = mondayOf(st.date); grid(); }));
-  return `<div class="seg">${[['day', 'デイリー'], ['week', '週間']].map(([v, t]) => `<button data-mode="${v}" class="${(st.mode || 'day') === v ? 'on' : ''}">${t}</button>`).join('')}</div>`;
+function modeBar() {   // デイリー／週間の切り替えと「表示方法」ボタン
+  setTimeout(() => {
+    document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { st.mode = b.dataset.mode; if (st.mode === 'week' && !st.week) st.week = mondayOf(st.date); grid(); });
+    const vb = $('#vbtn'), vp = $('#vpanel');
+    vb.onclick = e => { e.stopPropagation(); vp.hidden = !vp.hidden; vb.setAttribute('aria-expanded', !vp.hidden); };
+    vp.onclick = e => e.stopPropagation();
+    $('#ibtn').onclick = () => { view.img = !view.img; saveView(); };
+    $('#wbtn').onclick = () => { view.wrap = !view.wrap; saveView(); };
+  });
+  const opt = (id, on, t) => `<button id="${id}" class="vopt${on ? ' act' : ''}" aria-pressed="${on}">${t}</button>`;
+  return `<div class="tools"><div class="seg">${[['day', 'デイリー'], ['week', '週間']].map(([v, t]) => `<button data-mode="${v}" class="${(st.mode || 'day') === v ? 'on' : ''}">${t}</button>`).join('')}</div>
+    <div class="vwrap"><button id="vbtn" class="pbtn${!view.img || view.wrap ? ' act' : ''}" aria-haspopup="true" aria-expanded="false">表示方法</button>
+    <div id="vpanel" class="vpanel" hidden>${opt('ibtn', view.img, '画像表示')}${opt('wbtn', view.wrap, 'タイトル全表示')}</div></div></div>`;
 }
+// 表示方法（画像・タイトルの折り返し）。ブラウザーに覚えさせる
+const view = { img: true, wrap: false };
+try { const v = JSON.parse(localStorage.getItem('ar-view') || '{}'); if ('img' in v) view.img = v.img; if ('wrap' in v) view.wrap = v.wrap; } catch (e) {}
+function applyView() { document.body.classList.toggle('noimg', !view.img); document.body.classList.toggle('wrapt', view.wrap); }
+function saveView() {
+  try { localStorage.setItem('ar-view', JSON.stringify(view)); } catch (e) {}
+  applyView();
+  for (const [id, on] of [['ibtn', view.img], ['wbtn', view.wrap]]) { const b = $('#' + id); if (b) { b.classList.toggle('act', on); b.setAttribute('aria-pressed', on); } }
+  const vb = $('#vbtn'); if (vb) vb.classList.toggle('act', !view.img || view.wrap);
+}
+applyView();
+document.addEventListener('click', () => { const vp = $('#vpanel'); if (vp) vp.hidden = true; });
 const ymd = dt => dt.toISOString().slice(0, 10);
 const addDays = (d, n) => { const t = new Date(d + 'T00:00:00Z'); t.setUTCDate(t.getUTCDate() + n); return ymd(t); };
 const mondayOf = d => { const w = new Date(d + 'T00:00:00Z').getUTCDay(); return addDays(d, -((w + 6) % 7)); };
