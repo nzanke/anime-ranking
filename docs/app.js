@@ -110,7 +110,7 @@ function grid() {
     fresh.length && `<div class="mv"><b class="mv-h new">初登場</b>${fresh.map(([k]) => pill(k, '総合' + (tr.findIndex(x => x[0] === k) + 1) + '位')).join('')}</div>`,
   ].filter(Boolean);
   const kpi = blocks.length ? `<div class="moves">${blocks.join('')}</div>` : '';
-  $('#main').innerHTML = modeBar() + dateBar(grid) + kpi + `<div class="gwrap"><table class="g"><thead><tr><th class="g-n">順位</th><th class="g-ch">変動</th><th class="g-t">${md(st.date)}付　作品</th>${head}<th class="g-p sv-h ${st.sort ? '' : 'on'}" data-sort="">合計<br>Pt</th></tr></thead><tbody>${body || ''}</tbody></table></div>
+  $('#main').innerHTML = modeBar() + dateBar(grid) + kpi + `<div class="gwrap"><table class="g"><thead><tr><th class="g-n">順位</th><th class="g-ch">変動</th><th class="g-t">${md(st.date)}付　作品</th>${head}<th class="g-p sv-h ${st.sort ? '' : 'on'}" data-sort="">PT</th></tr></thead><tbody>${body || ''}</tbody></table></div>
     <p class="note">数字は各サービスでの順位（1〜3位は色付き）。合計Ptは各サービスで1位＝${MAXPT}点〜${MAXPT}位＝1点の合計です（Prime Video・Netflix・U-NEXT は視聴者数が多いため1.5倍）。列の見出しを押すとそのサービスの順位で並べ替え、作品名を押すと推移を見られます。</p>`;
   document.querySelectorAll('[data-sort]').forEach(h => h.onclick = () => { st.sort = h.dataset.sort || null; grid(); });
   bindTitles();
@@ -175,7 +175,7 @@ function weekly() {
   $('#main').innerHTML = modeBar() + `<div class="dbar"><div class="dday"><span>週間</span>${+m1}月${+d1}日〜${+m2}月${+d2}日</div>
     <div class="dctl"><button id="wprev" aria-label="前の週" ${st.week <= first ? 'disabled' : ''}>‹</button><button id="wnext" aria-label="次の週" ${st.week >= last ? 'disabled' : ''}>›</button></div></div>
     <div class="wchips">${chips}</div>
-    <div class="gwrap"><table class="g wk"><thead><tr><th class="g-n">順位</th><th class="g-t">${sv === 'total' ? '総合' : D.services[sv]}　作品</th>${head}<th class="g-p">週間<br>Pt</th></tr></thead><tbody>${body || ''}</tbody></table></div>
+    <div class="gwrap"><table class="g wk"><thead><tr><th class="g-n">順位</th><th class="g-t">${sv === 'total' ? '総合' : D.services[sv]}　作品</th>${head}<th class="g-p">PT</th></tr></thead><tbody>${body || ''}</tbody></table></div>
     <p class="note">${sv === 'total' ? '各日の総合順位を並べています。週間Ptは各日の合計Ptを足したものです。' : `${D.services[sv]}での各日の順位を並べています。週間Ptは、各日の順位を1位＝${MAXPT}点〜${MAXPT}位＝1点にして足したものです。`}データのない日は、その日の欄が空いています（${have.length}日分）。作品名を押すと個別ページを見られます。</p>`;
   document.querySelectorAll('[data-ws]').forEach(b => b.onclick = () => { st.wsvc = b.dataset.ws; weekly(); });
   $('#wprev').onclick = () => { st.week = addDays(st.week, -7); weekly(); };
@@ -199,7 +199,7 @@ function work(k) {
   const short = (D.short || {})[k];
   $('#main').innerHTML = `<a class="w-back" href="#grid">‹ 一覧に戻る</a>
     <div class="w-hero">${img ? `<img src="${img}" alt="">` : ''}<div class="w-name"><h2>${esc(name(k))}</h2>${short ? `<span>略称：${esc(short)}</span>` : ''}</div></div>
-    <div class="gwrap"><table class="g w-tbl"><thead><tr><th class="w-d">日付</th>${head}<th class="w-t">総合</th><th class="g-p">合計<br>Pt</th></tr></thead><tbody>${body}</tbody></table></div>
+    <div class="gwrap"><table class="g w-tbl"><thead><tr><th class="w-d">日付</th>${head}<th class="w-t">総合</th><th class="g-p">PT</th></tr></thead><tbody>${body}</tbody></table></div>
     <p class="note">直近7日の各サービスでの順位です。「–」はその日のランキングに入っていないこと、空欄はその日のデータがないことを表します。</p>
     <button class="w-trend" id="wtrend">推移グラフで見る ›</button>`;
   $('#wtrend').onclick = () => { addPick(k); location.hash = '#trend'; };
