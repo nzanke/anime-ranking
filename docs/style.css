@@ -421,3 +421,6 @@ body.noimg .g td.g-t .bnw{min-height:0}
 .sv-h.on::after{margin:4px auto 0}
 .g th.g-p.on::after{margin:4px 0 0 auto}
 @media (max-width:520px){.moves{display:none}}
+/* 画像オフ（タイトル全表示オフ）のときは、上位10も作品名を1行に */
+body.noimg:not(.wrapt) .g td.g-t{height:auto}
+body.noimg:not(.wrapt) .g td.g-t span{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;max-height:none;height:auto;word-break:break-all}
