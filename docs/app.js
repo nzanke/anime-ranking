@@ -31,6 +31,8 @@ function route() {
   document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.dataset.v === v));
   if (chart) { chart.destroy(); chart = null; }
   if (v === 'w' && arg && D.works[decodeURIComponent(arg)]) { work(decodeURIComponent(arg)); window.scrollTo(0, 0); return; }
+  if (v === 'week') { st.mode = 'week'; if (!st.week) st.week = mondayOf(D.dates[D.dates.length - 1]); return grid(); }
+  if (v !== 'trend') st.mode = 'day';
   ({ grid, trend }[v] || grid)();   // 旧「サービス別」「総合順位」は一覧に統合
 }
 
@@ -117,7 +119,6 @@ function grid() {
 // ── デイリー／週間の切り替え ──
 function modeBar() {   // デイリー／週間の切り替えと「表示方法」ボタン
   setTimeout(() => {
-    document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { st.mode = b.dataset.mode; if (st.mode === 'week' && !st.week) st.week = mondayOf(st.date); grid(); });
     const vb = $('#vbtn'), vp = $('#vpanel');
     vb.onclick = e => { e.stopPropagation(); vp.hidden = !vp.hidden; vb.setAttribute('aria-expanded', !vp.hidden); };
     vp.onclick = e => e.stopPropagation();
@@ -125,7 +126,7 @@ function modeBar() {   // デイリー／週間の切り替えと「表示方法
     $('#wbtn').onclick = () => { view.wrap = !view.wrap; saveView(); };
   });
   const opt = (id, on, t) => `<button id="${id}" class="vopt${on ? ' act' : ''}" aria-pressed="${on}">${t}</button>`;
-  return `<div class="tools"><div class="seg">${[['day', 'デイリー'], ['week', '週間']].map(([v, t]) => `<button data-mode="${v}" class="${(st.mode || 'day') === v ? 'on' : ''}">${t}</button>`).join('')}</div>
+  return `<div class="tools">
     <div class="vwrap"><button id="vbtn" class="pbtn${!view.img || view.wrap ? ' act' : ''}" aria-haspopup="true" aria-expanded="false">表示方法</button>
     <div id="vpanel" class="vpanel" hidden>${opt('ibtn', view.img, '画像表示')}${opt('wbtn', view.wrap, 'タイトル全表示')}</div></div></div>`;
 }
