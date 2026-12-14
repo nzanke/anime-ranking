@@ -105,7 +105,6 @@ function grid() {
   const fresh = D.dates[0] < st.date ? tr.filter(([k]) => !seenBefore.has(k)).slice(0, 3) : [];
   const pill = (k, sub) => `<span class="mv-i" data-k="${esc(k)}" title="${esc(name(k))}">${esc(sname(k))}<em>${sub}</em></span>`;
   const blocks = [
-    rise.length && `<div class="mv"><b class="mv-h up">急上昇</b>${rise.map(([k, d]) => pill(k, '↑' + d)).join('')}</div>`,
     fresh.length && `<div class="mv"><b class="mv-h new">初登場</b>${fresh.map(([k]) => pill(k, '総合' + (tr.findIndex(x => x[0] === k) + 1) + '位')).join('')}</div>`,
   ].filter(Boolean);
   const kpi = blocks.length ? `<div class="moves">${blocks.join('')}</div>` : '';
