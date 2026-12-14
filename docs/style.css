@@ -430,3 +430,9 @@ body.noimg:not(.wrapt) .g td.g-t span{display:-webkit-box;-webkit-line-clamp:1;-
   .g td.g-r i{min-width:20px;height:20px}
   .sv-h img.logo{width:18px;height:18px}
 }
+/* 順位列：PCは「順位」、スマホは「#」と灰色の背景で細く控えめに */
+.g th.g-n .han{display:none}
+@media (max-width:520px){
+  .g th.g-n .zen{display:none}.g th.g-n .han{display:inline}
+  .g th.g-n,.g td.g-n{width:18px;min-width:18px;padding:4px 1px;background:var(--head);font-size:11px;letter-spacing:-.04em;color:var(--muted)}
+}
