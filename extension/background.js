@@ -83,9 +83,10 @@ async function run({ dry = false, force = false, onlyMissing = false } = {}) {
   if (running) return { log: ['実行中のためスキップ'] };
   running = true;
   const keep = setInterval(() => chrome.runtime.getPlatformInfo(() => {}), 20000);   // 長い処理の途中で止まらないように
-  const { token = '', profile = 'NETFLIX_PROFILE', done = {} } = await chrome.storage.local.get(['token', 'profile', 'done']);
+  const { token = '', profile = '', done = {} } = await chrome.storage.local.get(['token', 'profile', 'done']);
   const { date, late } = recordDate();
   const log = [`${new Date().toLocaleString('ja-JP')} 開始（${date}分${dry ? '・保存しない試し' : ''}）`];
+  if (!profile) log.push('Netflix のプロフィール名が未設定です（設定画面で入れて保存してください）');
   let win;
   try {
     if (token && !dry && !late) await kickGitHub(token, date, false, log);

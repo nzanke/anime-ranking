@@ -1,10 +1,10 @@
 // Chrome（ログイン済み・日本の回線）で読むサービス用。各ページを開いてから、そのサービスの関数の中身を実行する。
 // 戻り値は作品名の配列（順位順）。
 const EXTRACT = {
-  // Netflix：https://www.netflix.com/browse（プロフィール NETFLIX_PROFILE を選んだあと）の「今日のシリーズTOP10（日本）」
-  netflix: async () => {
+  // Netflix：https://www.netflix.com/browse（使うプロフィールを選んだあと。名前は引数 profile で渡す）の「今日のシリーズTOP10（日本）」
+  netflix: async (profile = '') => {
     const clean = s => (s || '').replace(/[​-‍﻿]/g, '').trim();
-    const pick = [...document.querySelectorAll('a,button,[role=link]')].find(e => clean(e.innerText) === 'NETFLIX_PROFILE');
+    const pick = [...document.querySelectorAll('a,button,[role=link]')].find(e => clean(e.innerText) === profile);
     if (pick) { pick.click(); await new Promise(r => setTimeout(r, 6000)); }
     for (let i = 0; i < 6; i++) { window.scrollBy(0, 1500); await new Promise(r => setTimeout(r, 700)); }
     const h = [...document.querySelectorAll('h2')].find(h => /シリーズTOP10/.test(clean(h.innerText)));
