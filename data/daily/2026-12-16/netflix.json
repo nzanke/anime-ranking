@@ -1,0 +1,44 @@
+{
+ "service": "netflix",
+ "date": "2026-12-16",
+ "fetched_at": "2026-12-16T21:10+09:00",
+ "via": "extension",
+ "items": [
+  {
+   "rank": 1,
+   "title": "南田南弁護士は天才肌"
+  },
+  {
+   "rank": 2,
+   "title": "ハニートラップ"
+  },
+  {
+   "rank": 3,
+   "title": "朝のSTARTO"
+  },
+  {
+   "rank": 4,
+   "title": "LOST10"
+  },
+  {
+   "rank": 5,
+   "title": "薬屋のひとりごと"
+  },
+  {
+   "rank": 6,
+   "title": "ラッキーセブン"
+  },
+  {
+   "rank": 7,
+   "title": "フールナイト"
+  },
+  {
+   "rank": 8,
+   "title": "VIVANT"
+  },
+  {
+   "rank": 9,
+   "title": "桃源暗鬼"
+  }
+ ]
+}
