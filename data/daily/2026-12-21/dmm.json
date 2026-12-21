@@ -1,7 +1,7 @@
 {
  "service": "dmm",
  "date": "2026-12-21",
- "fetched_at": "2026-12-21T17:05+09:00",
+ "fetched_at": "2026-12-21T19:05+09:00",
  "via": "github",
  "items": [
   {
@@ -10,11 +10,11 @@
   },
   {
    "rank": 2,
-   "title": "薬屋のひとりごと 第3期"
+   "title": "テムパル～アイテムの力～"
   },
   {
    "rank": 3,
-   "title": "テムパル～アイテムの力～"
+   "title": "薬屋のひとりごと 第3期"
   },
   {
    "rank": 4,
@@ -30,11 +30,11 @@
   },
   {
    "rank": 7,
-   "title": "帰還者の魔法は特別です 第2期"
+   "title": "どうも、好きな人に惚れ薬を依頼された魔女です。"
   },
   {
    "rank": 8,
-   "title": "どうも、好きな人に惚れ薬を依頼された魔女です。"
+   "title": "帰還者の魔法は特別です 第2期"
   },
   {
    "rank": 9,
@@ -70,11 +70,11 @@
   },
   {
    "rank": 17,
-   "title": "弱気MAX令嬢なのに、辣腕婚約者様の賭けに乗ってしまった"
+   "title": "氷の城壁"
   },
   {
    "rank": 18,
-   "title": "氷の城壁"
+   "title": "弱気MAX令嬢なのに、辣腕婚約者様の賭けに乗ってしまった"
   },
   {
    "rank": 19,
@@ -106,23 +106,23 @@
   },
   {
    "rank": 26,
-   "title": "ダイヤのA actⅡ -Second Season-"
+   "title": "てつりょー！meet with 鉄道むすめ"
   },
   {
    "rank": 27,
-   "title": "NARUTO-ナルト- 疾風伝"
+   "title": "ダイヤのA actⅡ -Second Season-"
   },
   {
    "rank": 28,
-   "title": "アオアシ Season2"
+   "title": "NARUTO-ナルト- 疾風伝"
   },
   {
    "rank": 29,
-   "title": "朱色の仮面"
+   "title": "アオアシ Season2"
   },
   {
    "rank": 30,
-   "title": "てつりょー！meet with 鉄道むすめ"
+   "title": "朱色の仮面"
   }
  ]
 }
