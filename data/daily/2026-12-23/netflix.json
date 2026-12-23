@@ -1,0 +1,44 @@
+{
+ "service": "netflix",
+ "date": "2026-12-23",
+ "fetched_at": "2026-12-23T21:10+09:00",
+ "via": "extension",
+ "items": [
+  {
+   "rank": 1,
+   "title": "国民クイズ"
+  },
+  {
+   "rank": 2,
+   "title": "南田南弁護士は天才肌"
+  },
+  {
+   "rank": 3,
+   "title": "ハニートラップ"
+  },
+  {
+   "rank": 4,
+   "title": "鍵のかかった部屋"
+  },
+  {
+   "rank": 5,
+   "title": "薬屋のひとりごと"
+  },
+  {
+   "rank": 6,
+   "title": "LOST10"
+  },
+  {
+   "rank": 7,
+   "title": "ポリティカルパン"
+  },
+  {
+   "rank": 8,
+   "title": "絶叫"
+  },
+  {
+   "rank": 9,
+   "title": "桃源暗鬼"
+  }
+ ]
+}
