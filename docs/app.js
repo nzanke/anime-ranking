@@ -112,7 +112,7 @@ function grid() {
   ].filter(Boolean);
   const kpi = blocks.length ? `<div class="moves">${blocks.join('')}</div>` : '';
   $('#main').innerHTML = dateBar(grid, modeBar()) + kpi + `<div class="gwrap"><table class="g"><thead><tr><th class="g-n"><span class="zen">順位</span><span class="han">#</span></th><th class="g-t">${md(st.date)}付　作品</th>${head}<th class="g-p sv-h ${st.sort ? '' : 'on'}" data-sort="">PT</th></tr></thead><tbody>${body || ''}</tbody></table></div>
-    <p class="note">数字は各サービスでの順位（1〜3位は色付き）。合計Ptは各サービスで1位＝${MAXPT}点〜${MAXPT}位＝1点の合計です（${MAXPT + 1}位以下は0点）（Prime Video・Netflix・U-NEXT・TVer は視聴者数が多いため2倍）。Netflix と Prime Video はアニメ以外も含むランキングなので、アニメだけを元の順位のまま載せています。列の見出しを押すとそのサービスの順位で並べ替え、作品名を押すと推移を見られます。</p>`;
+    <p class="note">数字は各サービスでの順位（1〜3位は色付き）。合計Ptは各サービスで1位＝${MAXPT}点〜${MAXPT}位＝1点の合計で、${MAXPT + 1}位以下は0点です（Prime Video・Netflix・U-NEXT・TVer は視聴者数が多いため2倍）。Netflix と Prime Video はアニメ以外も含むランキングなので、アニメだけを元の順位のまま載せています。列の見出しを押すとそのサービスの順位で並べ替え、作品名を押すと推移を見られます。</p>`;
   document.querySelectorAll('[data-sort]').forEach(h => h.onclick = () => { st.sort = h.dataset.sort || null; grid(); });
   bindTitles();
 }
