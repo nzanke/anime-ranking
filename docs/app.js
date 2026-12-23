@@ -112,7 +112,7 @@ function grid() {
   ].filter(Boolean);
   const kpi = blocks.length ? `<div class="moves">${blocks.join('')}</div>` : '';
   $('#main').innerHTML = dateBar(grid, modeBar()) + kpi + `<div class="gwrap"><table class="g"><thead><tr><th class="g-n"><span class="zen">順位</span><span class="han">#</span></th><th class="g-t">${md(st.date)}付　作品</th>${head}<th class="g-p sv-h ${st.sort ? '' : 'on'}" data-sort="">PT</th></tr></thead><tbody>${body || ''}</tbody></table></div>
-    <p class="note">数字は各サービスでの順位（1〜3位は色付き）。合計Ptは各サービスで1位＝${MAXPT}点〜${MAXPT}位＝1点の合計です（Prime Video・Netflix・U-NEXT は視聴者数が多いため2倍）。列の見出しを押すとそのサービスの順位で並べ替え、作品名を押すと推移を見られます。</p>`;
+    <p class="note">数字は各サービスでの順位（1〜3位は色付き）。合計Ptは各サービスで1位＝${MAXPT}点〜${MAXPT}位＝1点の合計です（Prime Video・Netflix・U-NEXT は視聴者数が多いため2倍）。Netflix と Prime Video はアニメ以外も含むランキングなので、アニメだけを元の順位のまま載せています。列の見出しを押すとそのサービスの順位で並べ替え、作品名を押すと推移を見られます。</p>`;
   document.querySelectorAll('[data-sort]').forEach(h => h.onclick = () => { st.sort = h.dataset.sort || null; grid(); });
   bindTitles();
 }
@@ -178,7 +178,7 @@ function weekly() {
     <div class="dctl"><button id="wprev" aria-label="前の週" ${st.week <= first ? 'disabled' : ''}>‹</button><button id="wnext" aria-label="次の週" ${st.week >= last ? 'disabled' : ''}>›</button>${modeBar()}</div></div>
     <div class="wchips">${chips}</div>
     <div class="gwrap"><table class="g wk"><thead><tr><th class="g-n"><span class="zen">順位</span><span class="han">#</span></th><th class="g-t">${sv === 'total' ? '総合' : D.services[sv]}　作品</th>${head}<th class="g-p">PT</th></tr></thead><tbody>${body || ''}</tbody></table></div>
-    <p class="note">${sv === 'total' ? '各日の総合順位を並べています。週間Ptは各日の合計Ptを足したものです。' : `${D.services[sv]}での各日の順位を並べています。週間Ptは、各日の順位を1位＝${MAXPT}点〜${MAXPT}位＝1点にして足したものです。`}データのない日は、その日の欄が空いています（${have.length}日分）。作品名を押すと個別ページを見られます。</p>`;
+    <p class="note">${sv === 'total' ? '各日の総合順位を並べています。週間Ptは各日の合計Ptを足したものです。Netflix と Prime Video はアニメ以外も含むランキングなので、アニメだけを元の順位のまま数えています。' : `${D.services[sv]}での各日の順位を並べています。週間Ptは、各日の順位を1位＝${MAXPT}点〜${MAXPT}位＝1点にして足したものです。`}データのない日は、その日の欄が空いています（${have.length}日分）。作品名を押すと個別ページを見られます。</p>`;
   document.querySelectorAll('[data-ws]').forEach(b => b.onclick = () => { st.wsvc = b.dataset.ws; weekly(); });
   $('#wsel').onchange = e => { st.week = e.target.value; weekly(); };
   $('#wprev').onclick = () => { st.week = addDays(st.week, -7); weekly(); };
