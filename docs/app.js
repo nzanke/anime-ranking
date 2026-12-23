@@ -131,7 +131,7 @@ function modeBar() {   // デイリー／週間の切り替えと「表示方法
     <div id="vpanel" class="vpanel" hidden>${opt('ibtn', view.img, '画像表示')}${opt('wbtn', view.wrap, 'タイトル全表示')}</div></div>`;
 }
 // 表示方法（画像・タイトルの折り返し）。ブラウザーに覚えさせる
-const view = { img: true, wrap: false };
+const view = { img: !matchMedia('(max-width:520px)').matches, wrap: false };   // スマホは画像オフが初期値
 try { const v = JSON.parse(localStorage.getItem('ar-view') || '{}'); if ('img' in v) view.img = v.img; if ('wrap' in v) view.wrap = v.wrap; } catch (e) {}
 function applyView() { document.body.classList.toggle('noimg', !view.img); document.body.classList.toggle('wrapt', view.wrap); }
 function saveView() {
