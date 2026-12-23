@@ -4,7 +4,7 @@ let chart = null;
 const ORDER = ['prime', 'netflix', 'unext', 'tver', 'hulu', 'abema', 'dmm', 'danime', 'nico'];
 const COLORS = ['#1f77b4', '#d62728', '#2ca02c', '#9467bd', '#ff7f0e', '#17becf', '#8c564b', '#e377c2', '#7f7f7f', '#bcbd22'];
 const MAXPT = 30;             // 総合点：1位=30点、30位=1点
-const WEIGHT = { prime: 2, netflix: 2, unext: 2 };   // 視聴者数が段違いのサービスは2倍
+const WEIGHT = { prime: 2, netflix: 2, unext: 2, tver: 2 };   // 視聴者数が段違いのサービスは2倍
 const st = { date: null, svcs: null, picks: [], metric: 'total', span: '30' };
 try { Object.assign(st, JSON.parse(localStorage.getItem('ar-state') || '{}')); } catch (e) {}
 const save = () => { try { localStorage.setItem('ar-state', JSON.stringify({ svcs: st.svcs, picks: st.picks, metric: st.metric, span: st.span })); } catch (e) {} };
@@ -112,7 +112,7 @@ function grid() {
   ].filter(Boolean);
   const kpi = blocks.length ? `<div class="moves">${blocks.join('')}</div>` : '';
   $('#main').innerHTML = dateBar(grid, modeBar()) + kpi + `<div class="gwrap"><table class="g"><thead><tr><th class="g-n"><span class="zen">順位</span><span class="han">#</span></th><th class="g-t">${md(st.date)}付　作品</th>${head}<th class="g-p sv-h ${st.sort ? '' : 'on'}" data-sort="">PT</th></tr></thead><tbody>${body || ''}</tbody></table></div>
-    <p class="note">数字は各サービスでの順位（1〜3位は色付き）。合計Ptは各サービスで1位＝${MAXPT}点〜${MAXPT}位＝1点の合計です（Prime Video・Netflix・U-NEXT は視聴者数が多いため2倍）。Netflix と Prime Video はアニメ以外も含むランキングなので、アニメだけを元の順位のまま載せています。列の見出しを押すとそのサービスの順位で並べ替え、作品名を押すと推移を見られます。</p>`;
+    <p class="note">数字は各サービスでの順位（1〜3位は色付き）。合計Ptは各サービスで1位＝${MAXPT}点〜${MAXPT}位＝1点の合計です（Prime Video・Netflix・U-NEXT・TVer は視聴者数が多いため2倍）。Netflix と Prime Video はアニメ以外も含むランキングなので、アニメだけを元の順位のまま載せています。列の見出しを押すとそのサービスの順位で並べ替え、作品名を押すと推移を見られます。</p>`;
   document.querySelectorAll('[data-sort]').forEach(h => h.onclick = () => { st.sort = h.dataset.sort || null; grid(); });
   bindTitles();
 }
@@ -302,7 +302,7 @@ function about() {   // 右上の「このサイトについて」の小窓の�
   $('#infoPop').innerHTML = `<h2>取得元</h2><ul>${svcs().map(s => `<li><a href="${src[s]}" target="_blank" rel="noopener">${D.services[s]}</a></li>`).join('')}</ul>
   <h2>決まりごと</h2><ul class="muted">
   <li>毎日21時台の順位を、その日の記録にしています（遅れて0時を過ぎた取得は使いません）。</li>
-  <li>合計Ptは各サービスで1位＝30点〜30位＝1点の合計です。Prime Video・Netflix・U-NEXT は視聴者数が多いため2倍にしています。</li>
+  <li>合計Ptは各サービスで1位＝30点〜30位＝1点の合計です。Prime Video・Netflix・U-NEXT・TVer は視聴者数が多いため2倍にしています。</li>
   <li>同じ作品の別シーズン・別表記（「第3期」「Season 2」「【規制解除版】」など）は1つの作品にまとめ、そのサービスで一番上の順位を残しています。</li>
   <li>Netflix と Prime Video はアニメ以外も含むランキングなので、ほかのアニメ配信ランキングに出た作品だけを残し、元の順位のまま載せています。</li>
   <li>TVer は話数ごとのランキングなので、作品ごとに最初に出た順位を使っています。</li>
