@@ -1,0 +1,44 @@
+{
+ "service": "netflix",
+ "date": "2026-12-26",
+ "fetched_at": "2026-12-26T21:10+09:00",
+ "via": "extension",
+ "items": [
+  {
+   "rank": 1,
+   "title": "国民クイズ"
+  },
+  {
+   "rank": 2,
+   "title": "ハニートラップ"
+  },
+  {
+   "rank": 3,
+   "title": "エミリー、パリへ行く"
+  },
+  {
+   "rank": 4,
+   "title": "氷の城壁"
+  },
+  {
+   "rank": 5,
+   "title": "鍵のかかった部屋"
+  },
+  {
+   "rank": 6,
+   "title": "南田南弁護士は天才肌"
+  },
+  {
+   "rank": 7,
+   "title": "薬屋のひとりごと"
+  },
+  {
+   "rank": 8,
+   "title": "朝のSTARTO"
+  },
+  {
+   "rank": 9,
+   "title": "LOST10"
+  }
+ ]
+}
