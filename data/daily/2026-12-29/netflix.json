@@ -1,0 +1,44 @@
+{
+ "service": "netflix",
+ "date": "2026-12-29",
+ "fetched_at": "2026-12-29T21:10+09:00",
+ "via": "extension",
+ "items": [
+  {
+   "rank": 1,
+   "title": "国民クイズ"
+  },
+  {
+   "rank": 2,
+   "title": "ハニートラップ"
+  },
+  {
+   "rank": 3,
+   "title": "転生した大聖女は、聖女であることをひた隠す"
+  },
+  {
+   "rank": 4,
+   "title": "鍵のかかった部屋"
+  },
+  {
+   "rank": 5,
+   "title": "南田南弁護士は天才肌"
+  },
+  {
+   "rank": 6,
+   "title": "エミリー、パリへ行く"
+  },
+  {
+   "rank": 7,
+   "title": "VIVANT"
+  },
+  {
+   "rank": 8,
+   "title": "警視庁麻薬取締課 MOGURA"
+  },
+  {
+   "rank": 9,
+   "title": "薬屋のひとりごと"
+  }
+ ]
+}
