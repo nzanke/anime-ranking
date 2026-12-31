@@ -65,6 +65,12 @@
   "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b392167-48YWOKnmIlAQ.png"
  },
  "おわっタヌキ": null,
+ "しまじろうのわお": {
+  "banner": null,
+  "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/18941.jpg",
+  "coverXL": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/18941.jpg",
+  "face": "https://s4.anilist.co/file/anilistcdn/character/medium/37800.jpg"
+ },
  "それいけアンパンマン": {
   "banner": null,
   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/9446.jpg",
@@ -585,5 +591,11 @@
   "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/178868-l7VyM7j7LRtH.jpg",
   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx178868-mfp0HIHNJNAm.jpg",
   "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b518-6f794qZNytCx.png"
+ },
+ "魔術を極めて旅に出た転生エルフ持て余した寿命で生ける伝説となる": {
+  "banner": null,
+  "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx202503-JaapiDgTKFy8.png",
+  "coverXL": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx202503-JaapiDgTKFy8.png",
+  "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b380094-MIu6YgcMTeTP.jpg"
  }
 }
