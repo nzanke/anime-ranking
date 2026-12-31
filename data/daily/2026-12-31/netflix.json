@@ -1,0 +1,44 @@
+{
+ "service": "netflix",
+ "date": "2026-12-31",
+ "fetched_at": "2026-12-31T21:10+09:00",
+ "via": "extension",
+ "items": [
+  {
+   "rank": 1,
+   "title": "国民クイズ"
+  },
+  {
+   "rank": 2,
+   "title": "南田南弁護士は天才肌"
+  },
+  {
+   "rank": 3,
+   "title": "ハニートラップ"
+  },
+  {
+   "rank": 4,
+   "title": "ザ・ファブル"
+  },
+  {
+   "rank": 5,
+   "title": "凶乱令嬢ニア・リストン 病弱令嬢に転生した神殺しの武人の華麗なる無双録"
+  },
+  {
+   "rank": 6,
+   "title": "九条の大罪"
+  },
+  {
+   "rank": 7,
+   "title": "VIVANT"
+  },
+  {
+   "rank": 8,
+   "title": "朝のSTARTO"
+  },
+  {
+   "rank": 9,
+   "title": "鍵のかかった部屋"
+  }
+ ]
+}
