@@ -16,6 +16,11 @@
   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx206401-8cAebkI0i8BA.png",
   "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b387339-0fOrbizSkzGH.jpg"
  },
+ "hunter×hunter": {
+  "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/136-uHALFo2vGOGd.jpg",
+  "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx136-gj0bbCpDNrKG.jpg",
+  "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b27-Z5O02kQUydpT.jpg"
+ },
  "narutoナルト疾風伝": {
   "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/1735.jpg",
   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx1735-kGfVm0YqCPcu.png",
@@ -33,6 +38,11 @@
  },
  "riorainbowgate": null,
  "sealook": null,
+ "sekironodefeat": {
+  "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/197620-G1ENu89amdst.jpg",
+  "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx197620-COEsbB1otIdR.png",
+  "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b372929-klhz1FyjoDWK.png"
+ },
  "tankchair戦車椅子": {
   "banner": null,
   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx209499-S0sWFrCpft85.jpg",
@@ -76,6 +86,12 @@
   "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b392167-48YWOKnmIlAQ.png"
  },
  "おわっタヌキ": null,
+ "おデブ悪女に転生したらなぜかラスボス王子様に執着されています": {
+  "banner": null,
+  "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx207782-jmxrbTF1tLob.jpg",
+  "coverXL": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx207782-jmxrbTF1tLob.jpg",
+  "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b390600-jvBmWB6J5v6C.png"
+ },
  "しまじろうのわお": {
   "banner": null,
   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/18941.jpg",
@@ -114,6 +130,7 @@
   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx207191-VgkIzfH92WoZ.jpg",
   "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b333958-UBRMP6RcZNBH.png"
  },
+ "はぐれアイドル地獄変": null,
  "ふつつかな悪女ではございますが": {
   "banner": null,
   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx217070-Muh7Kjw4RQsi.jpg",
@@ -132,10 +149,17 @@
   "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b133818-esSz80xzp25D.png"
  },
  "アニもり": null,
+ "アニメゾンビのあふれた世界で俺だけが襲われない": null,
  "アニメダマ": null,
  "アニメリラックマ": null,
  "アニメ化55周年特別企画ルパン三世傑作選": null,
  "アニメ幻想水滸伝": null,
+ "アラフォ賢者の異世界生活日記": {
+  "banner": null,
+  "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx211258-fVTbozNEWTJ1.jpg",
+  "coverXL": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx211258-fVTbozNEWTJ1.jpg",
+  "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b162377-2RktlQbBq6f7.jpg"
+ },
  "アンシャリ": {
   "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/184639-fXvQzDPP4bHL.jpg",
   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx184639-tmj8NbTroNeI.jpg",
@@ -144,6 +168,7 @@
  "アンパンマンチャンネル": null,
  "ウルトラマン80": null,
  "ウルトラマンテオ": null,
+ "カラダにイイ男": null,
  "ガルズ&パンツァもっとらぶらぶ作戦です": {
   "banner": null,
   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx188034-oRwVKBMezOOk.jpg",
@@ -175,6 +200,11 @@
   "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/166910-hmc3ZVLcnv9x.jpg",
   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx166910-wI4LacRXICtI.png",
   "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b173771-wgOorCDjqQhR.png"
+ },
+ "ジャイアントお嬢様": {
+  "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/187303-6lRTHqeEueUO.jpg",
+  "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx187303-WjiSJzIFrNff.jpg",
+  "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b314656-a0lzayMIHgOu.png"
  },
  "スティルボルランジョジョの奇妙な冒険": {
   "banner": null,
@@ -238,6 +268,11 @@
   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx194207-7n4M6jOwLdcF.jpg",
   "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b366490-aCWaroWa1Ggt.png"
  },
+ "パンプキンシザズ": {
+  "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/n1538-SWBgaU80YPXK.jpg",
+  "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx1538-8KjoV3x9Jhlk.jpg",
+  "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b663-H8zxwte4VxmC.png"
+ },
  "ヒロイン聖女いいえオルワクスメイドです": {
   "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/192800-1EhTN0zOxQsW.jpg",
   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx192800-r8zlO0VY0jJP.jpg",
@@ -292,20 +327,42 @@
   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx151801-XxVf22Le6C8o.png",
   "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b172075-aOsZuM7D0bcW.jpg"
  },
+ "マリッジトキシン": {
+  "banner": null,
+  "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx213752-YfDpYySkg9ZM.jpg",
+  "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b297787-rwC5bbsQcbPN.png"
+ },
+ "メラ×デス死神と僕の異常な恋": {
+  "banner": null,
+  "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx217433-VXjZRnGfZLE6.jpg",
+  "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b409726-f0B3VoNr3A1M.png"
+ },
  "ルックバック": {
   "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/174788-0ZM9g7npJH8X.jpg",
   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx174788-9LsUnn0oEppv.jpg",
   "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b286677-AXLCzHTcBGYr.jpg"
+ },
+ "ルパン三世プリズンオブザパスト": {
+  "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/112658-lL8p93bvzwpu.jpg",
+  "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx112658-ZH4Dk3cHTcJp.jpg",
+  "face": "https://s4.anilist.co/file/anilistcdn/character/medium/1044-UriNGSc2CKPO.jpg"
  },
  "ロメリア戦記": {
   "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/180894-msSUHJ5Qejvf.jpg",
   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx180894-o3pz4DWFm3je.png",
   "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b344617-U8k4usaDs8rR.png"
  },
+ "ワンパンマン": null,
+ "不死身な僕の日常": null,
  "世界最強の魔女始めました": {
   "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/211778-ZbXEhqfFkj62.jpg",
   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx211778-0MXK5HqVFBYH.jpg",
   "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b330951-EUwG9NpLJceL.png"
+ },
+ "世界最高の暗殺者異世界貴族に転生する": {
+  "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/129898-Qp41lxD3wU9e.jpg",
+  "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx129898-FRUzDtPhRigt.jpg",
+  "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b157687-F64XEDMqU9hX.png"
  },
  "人付き合いが苦手な未亡人の雪女さんと呪いの指輪": null,
  "仮面ライダアギト": null,
@@ -353,6 +410,7 @@
   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx206949-4HYI3YuP0eLI.png",
   "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b325674-CUrlRnBxhdWo.png"
  },
+ "劇場版仮面ライダ電王俺誕生ファイナルカット版": null,
  "劇場版僕の心のヤバイやつ": {
   "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/182317-zrOrc3AapwmI.jpg",
   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx182317-zzpOnAECrM2o.png",
@@ -368,6 +426,7 @@
   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx180082-IZAlf06G2VVm.png",
   "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b208618-ee8AUzoLPh8K.png"
  },
+ "同居している剣聖の女師匠が可愛すぎて毎日幸せです": null,
  "名探偵コナン": {
   "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/235-MTmiz0uB0fMd.jpg",
   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx235-MyYT7K3chBdO.jpg",
@@ -409,6 +468,11 @@
   "coverXL": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx207809-cpS7CAyjN7iP.jpg",
   "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b8939-FaDciXjsFGA5.jpg"
  },
+ "姫騎士様のヒモ": {
+  "banner": null,
+  "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx186741-jfAFI71jie1x.jpg",
+  "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b355413-L20IAdQG1JQd.png"
+ },
  "帰還者の魔法は特別です": {
   "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/163142-cQvp27aGlNVU.jpg",
   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx163142-RjFeJrTnDA2B.png",
@@ -432,6 +496,7 @@
   "coverXL": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx209463-Yxk2q10RXgg8.jpg",
   "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b16571-K8yhgfw8eFGT.png"
  },
+ "恋姫†無双": null,
  "恐怖コレクタ": {
   "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/203473-KCGlCZL2ApjB.jpg",
   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/b203473-pzyaqV432Qko.jpg",
@@ -454,6 +519,12 @@
   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx199068-2afNaytl50Ko.png",
   "coverXL": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx199068-2afNaytl50Ko.png",
   "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b324-PEf2pMfTqx96.png"
+ },
+ "新美味しんぼ": {
+  "banner": null,
+  "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx217008-F5nigq5dj2hI.png",
+  "coverXL": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx217008-F5nigq5dj2hI.png",
+  "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b26080-drFNgFdFXnVR.png"
  },
  "朱色の仮面": {
   "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/195571-UkdB06UpyL8k.jpg",
@@ -491,6 +562,11 @@
   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx186497-uwPrNPphXvjP.jpg",
   "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b354440-baufwO1gkKDE.jpg"
  },
+ "猫と竜": {
+  "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/186863-hRsC2yxvILTx.jpg",
+  "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx186863-AO4efoB8HuzA.png",
+  "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b379625-sZJ5q8XlTC5N.png"
+ },
  "獣王武神ダンデヴァイン": {
   "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/213068-EQba2gbIKAy5.jpg",
   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx213068-aFSedkY5bQ4m.png",
@@ -521,6 +597,8 @@
   "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b139307-8KDivfW7nd1O.jpg"
  },
  "紫禁御猫房": null,
+ "結婚指輪物語": null,
+ "結婚指輪物語ii": null,
  "結婚指輪物語結婚指輪物語ii": null,
  "総集編薬屋のひとりごと": null,
  "美人な妹と私": null,
@@ -529,6 +607,11 @@
   "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/192808-iaS1GnOo5l3G.jpg",
   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx192808-tfrX4Gn2Y1Ye.jpg",
   "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b157124-BSGgYeG2kbkk.jpg"
+ },
+ "茉莉花官吏伝": {
+  "banner": null,
+  "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx199590-bqlV0VQajBkN.jpg",
+  "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b311522-pMK5f04nEjkE.png"
  },
  "葬送のフリレン": {
   "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/154587-ivXNJ23SM1xB.jpg",
@@ -607,6 +690,12 @@
   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx198312-7FNrHGI29mYt.jpg",
   "coverXL": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx198312-7FNrHGI29mYt.jpg",
   "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b374083-qLIrwJ8OU5KU.png"
+ },
+ "雑用付与術師が自分の最強に気付くまで": {
+  "banner": null,
+  "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx209661-zEjpDrMrMWw7.png",
+  "coverXL": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx209661-zEjpDrMrMWw7.png",
+  "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b316868-ELk6JE6po5Z1.png"
  },
  "魔法の姉妹ルルットリリィ": {
   "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/178749-55kXPhUDKYvQ.jpg",
