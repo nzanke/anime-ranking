@@ -330,11 +330,13 @@
  "マリッジトキシン": {
   "banner": null,
   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx213752-YfDpYySkg9ZM.jpg",
+  "coverXL": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx213752-YfDpYySkg9ZM.jpg",
   "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b297787-rwC5bbsQcbPN.png"
  },
  "メラ×デス死神と僕の異常な恋": {
   "banner": null,
   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx217433-VXjZRnGfZLE6.jpg",
+  "coverXL": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx217433-VXjZRnGfZLE6.jpg",
   "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b409726-f0B3VoNr3A1M.png"
  },
  "ルックバック": {
@@ -471,6 +473,7 @@
  "姫騎士様のヒモ": {
   "banner": null,
   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx186741-jfAFI71jie1x.jpg",
+  "coverXL": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx186741-jfAFI71jie1x.jpg",
   "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b355413-L20IAdQG1JQd.png"
  },
  "帰還者の魔法は特別です": {
@@ -611,6 +614,7 @@
  "茉莉花官吏伝": {
   "banner": null,
   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx199590-bqlV0VQajBkN.jpg",
+  "coverXL": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx199590-bqlV0VQajBkN.jpg",
   "face": "https://s4.anilist.co/file/anilistcdn/character/medium/b311522-pMK5f04nEjkE.png"
  },
  "葬送のフリレン": {
